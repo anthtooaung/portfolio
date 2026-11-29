@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f4e8" />
+  <meta name="description" content="Mr.Ant — Full-Stack Developer. Building modern web experiences with clean code and thoughtful design." />
+  <title>Mr.Ant — Full-Stack Developer | Field Notes & Portfolio</title>
+
+  <!-- Storybook editorial typography with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. Watercolor Storybook Theme Tokens (Derived from docs/assets/ant-*.png)
+       ========================================================================== */
+    :root {
+      /* Paper & Surface */
+      --paper: #f8f4e8;
+      --paper-warm: #f2ecda;
+      --paper-card: #fffdf7;
+      --paper-tint: #eaeed9;
+      --paper-amber: #f5ebd2;
+      --paper-dusk: #ebe8dc;
+
+      /* Ink & Typography */
+      --ink: #2f261d;
+      --ink-soft: #594f43;
+      --ink-muted: #766c5e;
+
+      /* Nature Palette from Illustrations */
+      --moss: #4d673f;
+      --moss-dark: #384e2d;
+      --moss-light: #7c9462;
+      --moss-pale: #e3ead5;
+      --terracotta: #b55d35;
+      --terracotta-pale: #f6e4d9;
+      --dandelion: #d89b28;
+      --dandelion-pale: #fbf0cf;
+      --stream: #4e6e7d;
+      --stream-pale: #dfeaee;
+      --chestnut: #8c5a37;
+
+      /* Borders & Shadows */
+      --border: #d5cfb9;
+      --border-strong: #b9b196;
+      --shadow-ink: 4px 4px 0 #d9d3bc;
+      --shadow-ink-hover: 6px 6px 0 #c8c1a5;
+      --shadow-moss: 4px 4px 0 #384e2d;
+
+      /* Typography */
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Layout */
+      --container: 1120px;
+      --radius-organic: 18px 12px 20px 10px;
+      --radius-card: 16px 10px 18px 12px;
+      --radius-pill: 999px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. Reset & Base Styles
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(232, 184, 56, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 24%, rgba(124, 148, 98, 0.10), transparent 40%),
+        radial-gradient(circle at 20% 70%, rgba(181, 93, 53, 0.06), transparent 38%),
+        var(--paper);
+      min-height: 100vh;
+    }
+
+    /* Subtle watercolor paper grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' fill='%238c734b' opacity='0.28' filter='url(%23grain)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: #dce4be;
+      color: var(--ink);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--moss);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 200;
+      width: auto;
+      height: auto;
+      clip: auto;
+      padding: 10px 16px;
+      background: var(--paper-card);
+      border: 2px solid var(--moss);
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: var(--shadow-ink);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    /* Watercolor illustration blending */
+    .illustration {
+      mix-blend-mode: multiply;
+      user-select: none;
+      filter: contrast(1.02) saturate(1.03);
+    }
+
+    /* ==========================================================================
+       3. Typography & Reusable Storybook Elements
+       ========================================================================== */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: var(--moss-light);
+      border-radius: 2px;
+    }
+
+    .hand-note {
+      font-family: var(--font-hand);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--moss);
+      line-height: 1.25;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.12;
+    }
+
+    .section-subtitle {
+      margin-top: 14px;
+      max-width: 560px;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px 10px 14px 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), border-color var(--transition);
+      border: 1.5px solid var(--ink);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--moss);
+      color: var(--paper-card);
+      border-color: var(--moss-dark);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--moss-dark);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .btn-primary:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn-outline {
+      background: var(--paper-card);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--moss);
+      color: var(--moss-dark);
+      background: var(--moss-pale);
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--border);
+    }
+
+    .btn-icon {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    /* Washi tape decoration */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: rgba(216, 180, 108, 0.52);
+      border-left: 2px dotted rgba(140, 90, 55, 0.28);
+      border-right: 2px dotted rgba(140, 90, 55, 0.28);
+      backdrop-filter: blur(1px);
+      pointer-events: none;
+    }
+
+    /* Dashed ant-trail divider */
+    .trail-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 0;
+      color: var(--moss);
+      opacity: 0.78;
+    }
+
+    .trail-divider::before,
+    .trail-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 240px;
+      border-top: 2px dashed var(--border-strong);
+    }
+
+    /* Tag chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      border-radius: 8px;
+      background: var(--moss-pale);
+      color: var(--moss-dark);
+      border: 1px solid rgba(77, 103, 63, 0.22);
+    }
+
+    /* ==========================================================================
+       4. Sticky Navigation Header
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 244, 232, 0.90);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--moss-pale);
+      border: 1.5px solid var(--moss);
+      color: var(--moss-dark);
+      box-shadow: 2px 2px 0 var(--border);
+      transition: transform var(--transition);
+    }
+
+    .brand:hover .brand-badge {
+      transform: rotate(-10deg) scale(1.06);
+    }
+
+    .brand-dot {
+      color: var(--terracotta);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 247, 0.85);
+      border: 1.5px solid var(--border);
+    }
+
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--moss-dark);
+      background: var(--moss-pale);
+    }
+
+    .nav-link.active {
+      background: var(--moss);
+      color: var(--paper-card);
+    }
+
+    .header-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--moss-dark);
+      background: var(--moss-pale);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(77, 103, 63, 0.25);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--moss);
+      box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.22);
+      animation: pulse-dot 2.4s ease-in-out infinite;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--paper-card);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--paper-card);
+      padding: 16px 24px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer-links a {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .mobile-drawer-links a:hover,
+    .mobile-drawer-links a.active {
+      background: var(--moss-pale);
+      color: var(--moss-dark);
+    }
+
+    /* ==========================================================================
+       5. Hero Section ("Crossing the Woodland Stream")
+       ========================================================================== */
+    .hero {
+      padding: 56px 0 42px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--dandelion-pale);
+      border: 1.5px solid rgba(216, 155, 40, 0.45);
+      color: #7c5210;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.7rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-title .accent {
+      color: var(--moss);
+      font-style: italic;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .accent::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 4px;
+      height: 10px;
+      background: rgba(216, 155, 40, 0.28);
+      border-radius: 99px;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    .hero-role {
+      margin-top: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      margin-top: 16px;
+      max-width: 470px;
+      font-size: 1.06rem;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-meta {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1.5px dashed var(--border-strong);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-art-frame {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      animation: gentle-float 6s ease-in-out infinite;
+    }
+
+    .hero-caption {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      transform: rotate(-5deg);
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      padding: 6px 14px;
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    /* Field Principles Ribbon */
+    .principles-bar {
+      margin: 26px auto 0;
+      padding: 18px 24px;
+      border-top: 1.5px dashed var(--border-strong);
+      border-bottom: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 40px;
+      color: var(--moss-dark);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .principle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* ==========================================================================
+       6. About Section ("Beneath the Mushroom")
+       ========================================================================== */
+    .about-section {
+      padding: 84px 0;
+      background: linear-gradient(180deg, rgba(227, 234, 213, 0.34), rgba(248, 244, 232, 0.25));
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.15fr;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .about-figure {
+      position: relative;
+      text-align: center;
+    }
+
+    .about-figure img {
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .about-figure figcaption {
+      margin-top: 8px;
+      display: inline-block;
+      transform: rotate(-2deg);
+    }
+
+    .about-cards {
+      margin-top: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-ink);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .field-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-ink-hover);
+    }
+
+    .field-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .field-card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--terracotta-pale);
+      color: var(--terracotta);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .field-card h3 {
+      font-size: 1.18rem;
+      line-height: 1.3;
+    }
+
+    .field-card p {
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      line-height: 1.68;
+    }
+
+    /* ==========================================================================
+       7. Projects Section ("Along the Trail")
+       ========================================================================== */
+    .projects-section {
+      padding: 88px 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-organic);
+      overflow: hidden;
+      box-shadow: var(--shadow-ink);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 6px 8px 0 #cfc8ae;
+    }
+
+    .project-stage {
+      position: relative;
+      height: 256px;
+      padding: 26px 28px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .project-stage.moss-stage {
+      background: radial-gradient(circle at 80% 20%, #f4f1df, #e2e8d2);
+    }
+
+    .project-stage.amber-stage {
+      background: radial-gradient(circle at 20% 20%, #faf3e1, #ebdcb9);
+    }
+
+    .mini-browser {
+      width: 100%;
+      max-width: 390px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      box-shadow: 6px 8px 0 rgba(56, 78, 45, 0.14);
+      overflow: hidden;
+      transition: transform var(--transition);
+    }
+
+    .project-card:hover .mini-browser {
+      transform: translateY(-4px) rotate(0deg);
+    }
+
+    .mini-browser.tilt-left {
+      transform: rotate(-2deg) translateY(4px);
+    }
+
+    .mini-browser.tilt-right {
+      transform: rotate(2deg) translateY(4px);
+    }
+
+    .mini-browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper-card);
+    }
+
+    .mini-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.2px solid var(--moss);
+    }
+
+    .mini-url {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+    }
+
+    .mini-portfolio-body {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 16px 18px;
+      height: 184px;
+      gap: 8px;
+    }
+
+    .mini-portfolio-copy h4 {
+      font-size: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .mini-portfolio-copy h4 em {
+      color: var(--moss);
+    }
+
+    .mini-portfolio-copy span {
+      display: inline-block;
+      margin-top: 10px;
+      width: 54px;
+      height: 10px;
+      border-radius: 4px;
+      background: var(--moss);
+    }
+
+    .mini-dashboard-body {
+      padding: 16px 18px;
+      height: 184px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini-kpi {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .mini-kpi-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .mini-kpi-val {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--moss-dark);
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 86px;
+      padding-top: 10px;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    .mini-bar {
+      flex: 1;
+      border-radius: 6px 6px 0 0;
+      background: linear-gradient(180deg, var(--moss-light), var(--moss));
+      border: 1px solid var(--moss-dark);
+      border-bottom: none;
+    }
+
+    .mini-bar.warm {
+      background: linear-gradient(180deg, #e5b349, var(--terracotta));
+      border-color: #8b4222;
+    }
+
+    .stage-sticker {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      transform: rotate(4deg);
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 11px;
+      font-family: var(--font-hand);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--moss-dark);
+      box-shadow: 2px 2px 0 rgba(47, 38, 29, 0.14);
+    }
+
+    .project-body {
+      padding: 26px 28px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--terracotta);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .project-title {
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .project-tags {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       8. Skills, Toolkit & Certificates Section ("Climbing the Dandelion")
+       ========================================================================== */
+    .skills-section {
+      padding: 88px 0;
+      background: linear-gradient(180deg, rgba(251, 240, 207, 0.28), rgba(248, 244, 232, 0.35));
+      border-top: 1.5px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .skills-top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .toolkit-sheet {
+      position: relative;
+      margin-top: 28px;
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow-ink);
+      transform: rotate(-0.6deg);
+    }
+
+    .toolkit-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1.5px dashed var(--border);
+      align-items: start;
+    }
+
+    .toolkit-row:first-of-type {
+      padding-top: 4px;
+    }
+
+    .toolkit-row:last-of-type {
+      padding-bottom: 4px;
+      border-bottom: none;
+    }
+
+    .toolkit-cat {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--moss-dark);
+    }
+
+    .toolkit-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dandelion-figure {
+      text-align: center;
+    }
+
+    .dandelion-figure img {
+      max-width: 390px;
+      margin-inline: auto;
+    }
+
+    /* Certificates Subsection */
+    .certs-block {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1.5px dashed var(--border-strong);
+    }
+
+    .certs-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--paper-card);
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+    }
+
+    .filter-tab {
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .filter-tab:hover {
+      color: var(--moss-dark);
+      background: var(--moss-pale);
+    }
+
+    .filter-tab.active {
+      background: var(--moss);
+      color: var(--paper-card);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cert-card {
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px 10px 16px 10px;
+      padding: 18px 20px;
+      box-shadow: 3px 3px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .cert-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--border);
+    }
+
+    .cert-card.hidden {
+      display: none;
+    }
+
+    .cert-badge {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cert-badge.anthropic {
+      background: var(--terracotta-pale);
+      color: var(--terracotta);
+    }
+
+    .cert-badge.git-github {
+      background: var(--stream-pale);
+      color: var(--stream);
+    }
+
+    .cert-title {
+      font-size: 1.1rem;
+    }
+
+    .cert-date {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: auto;
+    }
+
+    /* ==========================================================================
+       9. Experience & Education Journal Timeline
+       ========================================================================== */
+    .journey-section {
+      padding: 88px 0;
+    }
+
+    .timeline-grid {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .timeline-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-period {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--moss-dark);
+      background: var(--moss-pale);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-card h3 {
+      font-size: 1.32rem;
+      line-height: 1.25;
+    }
+
+    .timeline-org {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .timeline-list {
+      margin-top: 16px;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      font-size: 0.91rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-list li::marker {
+      color: var(--moss);
+    }
+
+    /* ==========================================================================
+       10. Contact Section ("By the Campfire")
+       ========================================================================== */
+    .contact-section {
+      padding: 24px 0 80px;
+    }
+
+    .campfire-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 28px;
+      padding: 44px 48px;
+      border-radius: 24px 16px 26px 14px;
+      border: 1.5px solid var(--border-strong);
+      background:
+        radial-gradient(circle at 76% 64%, rgba(232, 160, 56, 0.22), transparent 44%),
+        radial-gradient(circle at 80% 25%, rgba(136, 166, 181, 0.18), transparent 42%),
+        var(--paper-dusk);
+      box-shadow: 6px 6px 0 #d4ceba;
+      overflow: hidden;
+    }
+
+    .contact-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .email-display {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 253, 247, 0.85);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--ink);
+      word-break: break-all;
+    }
+
+    .copy-status {
+      margin-top: 10px;
+      min-height: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--moss-dark);
+    }
+
+    .campfire-art {
+      max-width: 420px;
+      margin-inline: auto;
+    }
+
+    /* ==========================================================================
+       11. Night Sky Closing Band & Footer ("Rest. Dream. Build again.")
+       ========================================================================== */
+    .dreaming-band {
+      padding: 20px 0 56px;
+    }
+
+    .dreaming-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      max-width: 880px;
+      margin-inline: auto;
+      padding: 24px 32px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(78, 110, 125, 0.11), rgba(248, 244, 232, 0.7));
+      border: 1.5px solid rgba(78, 110, 125, 0.26);
+    }
+
+    .dreaming-art {
+      width: 190px;
+      flex-shrink: 0;
+    }
+
+    .dreaming-copy h2 {
+      font-size: 1.9rem;
+      margin-top: 4px;
+    }
+
+    .dreaming-copy p {
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+
+    .site-footer {
+      border-top: 1.5px solid var(--border);
+      padding: 28px 0 36px;
+      background: rgba(242, 236, 218, 0.55);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       12. Project Detail Modal
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(47, 38, 29, 0.52);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: 20px 14px 22px 14px;
+      padding: 32px;
+      box-shadow: 8px 8px 0 rgba(47, 38, 29, 0.25);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+      background: var(--paper);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--terracotta-pale);
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .modal-features {
+      margin: 18px 0 22px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .modal-features li::marker {
+      color: var(--moss);
+    }
+
+    /* ==========================================================================
+       13. Scroll Reveal & Animations
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 550ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.22); }
+      50% { box-shadow: 0 0 0 6px rgba(77, 103, 63, 0.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-art-frame, .status-dot { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ==========================================================================
+       14. Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .skills-top-grid,
+      .campfire-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-art-frame {
+        max-width: 380px;
+      }
+
+      .about-figure {
+        order: 2;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .certs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header-status {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .toolkit-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .campfire-card {
+        padding: 28px 22px;
+      }
+
+      .dreaming-inner {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+      }
+
+      .certs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="sr-only skip-link">Skip to main content</a>
+
+  <!-- ======================================================================
+       Header Navigation
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Mr.Ant Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            <path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            <path d="M12 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+            <path d="M9 9 5 7"/><path d="M15 9l4-2"/>
+            <path d="M9 14l-4 1"/><path d="M15 14l4 1"/>
+            <path d="M9 18l-3 3"/><path d="M15 18l3 3"/>
+          </svg>
+        </span>
+        <span>mr.ant<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Open to opportunities</span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills & Certificates</a>
+        <a href="#journey">Experience & Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ====================================================================
+         Hero Section — Crossing the Woodland Stream (ant-bridge.png)
+         ==================================================================== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal visible">
+            <div class="hero-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+              Field Notes &amp; Portfolio
+            </div>
+
+            <h1 class="hero-title">
+              Small steps.<br />
+              <span class="accent">Thoughtful</span><br />
+              web things.
+            </h1>
+
+            <p class="hero-role">Mr.Ant — Full-Stack Developer</p>
+
+            <p class="hero-desc">
+              Building modern web experiences with clean code and thoughtful design.
+              I craft responsive, accessible interfaces with React, TypeScript, and
+              Tailwind CSS — turning curious ideas into real, working products.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                View My Work
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-outline">Say Hello</a>
+            </div>
+
+            <div class="hero-meta">
+              <span class="hero-meta-item"><strong>React &amp; TypeScript</strong> Focus</span>
+              <span class="hero-meta-item"><strong>6</strong> Verified Certificates</span>
+              <span class="hero-meta-item"><strong>2022 — Present</strong> Building</span>
+            </div>
+          </div>
+
+          <figure class="hero-visual reveal visible">
+            <div class="hero-art-frame">
+              <img
+                src="./assets/ant-bridge.png"
+                alt="Illustration of an adventurous ant crossing a woodland stream on a fallen branch"
+                class="illustration"
+                width="1024"
+                height="1024"
+                fetchpriority="high"
+              />
+              <figcaption class="hero-caption hand-note">
+                One little step at a time.
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <div class="principles-bar" aria-label="Core craft values">
+          <span class="principle-item">✦ Clean, Maintainable Code</span>
+          <span class="principle-item">✦ Intuitive User Experience</span>
+          <span class="principle-item">✦ Continuous Learning</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         About Section — Quiet Moment Beneath the Mushroom (ant-mushroom.png)
+         ==================================================================== -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <figure class="about-figure reveal">
+            <img
+              src="./assets/ant-mushroom.png"
+              alt="Illustration of the ant resting beneath a terracotta mushroom in the rain beside a friendly snail"
+              class="illustration"
+              width="1024"
+              height="1024"
+              loading="lazy"
+            />
+            <figcaption class="hand-note">
+              "There's always something to learn along the way."
+            </figcaption>
+          </figure>
+
+          <div class="reveal">
+            <span class="eyebrow">About the Explorer</span>
+            <h2 class="section-title">Curiosity is my compass.</h2>
+            <p class="section-subtitle">
+              As a frontend developer, I focus on building clean, responsive, and
+              user-friendly web applications. I work with modern technologies like
+              React, JavaScript, and Tailwind CSS to create fast and scalable interfaces.
+            </p>
+
+            <div class="about-cards">
+              <article class="field-card">
+                <div class="field-card-head">
+                  <span class="field-card-num">01</span>
+                  <h3>Code Quality &amp; User Experience</h3>
+                </div>
+                <p>
+                  I care about writing maintainable code and designing experiences that
+                  are simple, intuitive, and actually useful — not just visually appealing.
+                </p>
+              </article>
+
+              <article class="field-card">
+                <div class="field-card-head">
+                  <span class="field-card-num">02</span>
+                  <h3>From Ideas to Real Products</h3>
+                </div>
+                <p>
+                  I've built several projects that helped me strengthen my problem-solving
+                  skills and understand how to turn ideas into real, working products.
+                </p>
+              </article>
+
+              <article class="field-card">
+                <div class="field-card-head">
+                  <span class="field-card-num">03</span>
+                  <h3>Growth &amp; Meaningful Contribution</h3>
+                </div>
+                <p>
+                  I'm currently looking for opportunities to grow as a developer, contribute
+                  to meaningful projects, and work with people who value quality and
+                  continuous improvement.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Featured Projects Section — Trail Adventures (ant-explorer.png)
+         ==================================================================== -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="eyebrow">Selected Work</span>
+            <h2 class="section-title">A few little adventures.</h2>
+          </div>
+          <p class="section-subtitle" style="margin-top: 0; max-width: 360px;">
+            Ideas explored, problems untangled, and lessons collected along the trail.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Portfolio Website -->
+          <article class="project-card reveal">
+            <div class="project-stage moss-stage" aria-hidden="true">
+              <div class="mini-browser tilt-left">
+                <div class="mini-browser-bar">
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-url">mr.ant / portfolio</span>
+                </div>
+                <div class="mini-portfolio-body">
+                  <div class="mini-portfolio-copy">
+                    <h4>A little curious.<br /><em>Always building.</em></h4>
+                    <span></span>
+                  </div>
+                  <img
+                    src="./assets/ant-explorer.png"
+                    alt=""
+                    class="illustration"
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <span class="stage-sticker">Markdown-driven</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Featured Project</span>
+                <span>July 2026</span>
+              </div>
+              <h3 class="project-title">Portfolio Website</h3>
+              <p class="project-desc">
+                This portfolio website you're looking at! Built with a markdown-driven
+                approach for easy content management, responsive layouts, and fast Vite builds.
+              </p>
+
+              <div class="project-tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Vite</span>
+                <span class="tag">Tailwind</span>
+              </div>
+
+              <div class="project-footer">
+                <button class="btn btn-outline" data-project="0">
+                  Read Field Notes
+                </button>
+                <div class="project-links">
+                  <a href="https://github.com/mrant/portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-icon" aria-label="Portfolio Website GitHub Repository" title="View Repository">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                      <path d="M9 18c-4.51 2-5-2-7-2"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Analytics Dashboard -->
+          <article class="project-card reveal">
+            <div class="project-stage amber-stage" aria-hidden="true">
+              <div class="mini-browser tilt-right">
+                <div class="mini-browser-bar">
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-url">demo.mrant.dev/dashboard</span>
+                </div>
+                <div class="mini-dashboard-body">
+                  <div class="mini-kpis">
+                    <div class="mini-kpi">
+                      <div class="mini-kpi-label">Active</div>
+                      <div class="mini-kpi-val">2.4k</div>
+                    </div>
+                    <div class="mini-kpi">
+                      <div class="mini-kpi-label">Growth</div>
+                      <div class="mini-kpi-val">+18%</div>
+                    </div>
+                    <div class="mini-kpi">
+                      <div class="mini-kpi-label">Uptime</div>
+                      <div class="mini-kpi-val">99.9%</div>
+                    </div>
+                  </div>
+                  <div class="mini-bars">
+                    <div class="mini-bar" style="height: 36%;"></div>
+                    <div class="mini-bar" style="height: 62%;"></div>
+                    <div class="mini-bar" style="height: 48%;"></div>
+                    <div class="mini-bar warm" style="height: 82%;"></div>
+                    <div class="mini-bar" style="height: 68%;"></div>
+                    <div class="mini-bar warm" style="height: 94%;"></div>
+                  </div>
+                </div>
+              </div>
+              <span class="stage-sticker">Real-time charts</span>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span>Featured Project</span>
+                <span>March 2026</span>
+              </div>
+              <h3 class="project-title">Analytics Dashboard</h3>
+              <p class="project-desc">
+                A real-time analytics dashboard with interactive charts and clear data
+                visualization — turning a busy world of numbers into a calm, useful overview.
+              </p>
+
+              <div class="project-tags">
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Chart.js</span>
+                <span class="tag">Tailwind</span>
+              </div>
+
+              <div class="project-footer">
+                <button class="btn btn-outline" data-project="1">
+                  Read Field Notes
+                </button>
+                <div class="project-links">
+                  <a href="https://demo.mrant.dev/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-icon" aria-label="Analytics Dashboard Live Demo" title="Live Demo">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                      <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                    </svg>
+                  </a>
+                  <a href="https://github.com/mrant/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-icon" aria-label="Analytics Dashboard GitHub Repository" title="View Repository">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                      <path d="M9 18c-4.51 2-5-2-7-2"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Skills, Toolkit & Certificates — Climbing the Dandelion (ant-dandelion.png)
+         ==================================================================== -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="skills-top-grid">
+          <div class="reveal">
+            <span class="eyebrow">Packed for the Journey</span>
+            <h2 class="section-title">A small but mighty toolkit.</h2>
+            <p class="section-subtitle">
+              I work with modern web technologies to build fast, accessible, and
+              beautiful applications.
+            </p>
+
+            <div class="toolkit-sheet">
+              <span class="washi-tape" aria-hidden="true"></span>
+
+              <div class="toolkit-row">
+                <div class="toolkit-cat">Frontend</div>
+                <div class="toolkit-pills">
+                  <span class="tag">React</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">Tailwind CSS</span>
+                  <span class="tag">shadcn/ui</span>
+                  <span class="tag">Vite</span>
+                </div>
+              </div>
+
+              <div class="toolkit-row">
+                <div class="toolkit-cat">Backend</div>
+                <div class="toolkit-pills">
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Express</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">REST APIs</span>
+                </div>
+              </div>
+
+              <div class="toolkit-row">
+                <div class="toolkit-cat">Everyday Tools</div>
+                <div class="toolkit-pills">
+                  <span class="tag">Git</span>
+                  <span class="tag">GitHub</span>
+                  <span class="tag">Linux</span>
+                  <span class="tag">VS Code</span>
+                  <span class="tag">Figma</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="dandelion-figure reveal">
+            <img
+              src="./assets/ant-dandelion.png"
+              alt="Illustration of the ant climbing a bright yellow dandelion among floating seeds"
+              class="illustration"
+              width="1024"
+              height="1024"
+              loading="lazy"
+            />
+            <figcaption class="hand-note" style="display: inline-block; transform: rotate(-3deg);">
+              A little higher, a little wiser.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Certificates Showcase -->
+        <div class="certs-block reveal">
+          <div class="certs-header">
+            <div>
+              <span class="eyebrow">Collected Milestones</span>
+              <h3 style="font-size: 1.85rem;">Certificates &amp; Achievements</h3>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Filter certificates by skill">
+              <button class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All (6)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="anthropic">Anthropic (3)</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="git-github">Git &amp; GitHub (3)</button>
+            </div>
+          </div>
+
+          <div class="certs-grid" id="certsGrid">
+            <article class="cert-card" data-skill="anthropic">
+              <span class="cert-badge anthropic">Anthropic</span>
+              <h4 class="cert-title">Certificate 1</h4>
+              <p class="cert-date">Issued · Jan 15, 2024</p>
+            </article>
+            <article class="cert-card" data-skill="anthropic">
+              <span class="cert-badge anthropic">Anthropic</span>
+              <h4 class="cert-title">Certificate 2</h4>
+              <p class="cert-date">Issued · Jan 20, 2024</p>
+            </article>
+            <article class="cert-card" data-skill="git-github">
+              <span class="cert-badge git-github">Git &amp; GitHub</span>
+              <h4 class="cert-title">Certificate 3</h4>
+              <p class="cert-date">Issued · Feb 01, 2024</p>
+            </article>
+            <article class="cert-card" data-skill="git-github">
+              <span class="cert-badge git-github">Git &amp; GitHub</span>
+              <h4 class="cert-title">Certificate 4</h4>
+              <p class="cert-date">Issued · Feb 10, 2024</p>
+            </article>
+            <article class="cert-card" data-skill="git-github">
+              <span class="cert-badge git-github">Git &amp; GitHub</span>
+              <h4 class="cert-title">Certificate 5</h4>
+              <p class="cert-date">Issued · Feb 15, 2024</p>
+            </article>
+            <article class="cert-card" data-skill="anthropic">
+              <span class="cert-badge anthropic">Anthropic</span>
+              <h4 class="cert-title">Certificate 6</h4>
+              <p class="cert-date">Issued · Feb 20, 2024</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Experience & Education Section (From src/content/resume.md)
+         ==================================================================== -->
+    <section id="journey" class="journey-section">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Trail Log &amp; Resume</span>
+          <h2 class="section-title">Experience &amp; Education.</h2>
+          <p class="section-subtitle">
+            Full-stack developer with a passion for building modern web experiences.
+          </p>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="timeline-card reveal">
+            <span class="timeline-period">2023 — Present</span>
+            <h3>Full-Stack Developer</h3>
+            <p class="timeline-org">Freelance / Personal Projects</p>
+            <ul class="timeline-list">
+              <li>Built and deployed multiple web applications using React, TypeScript, and Node.js.</li>
+              <li>Designed responsive UIs with Tailwind CSS and shadcn/ui component libraries.</li>
+              <li>Implemented REST APIs, database schemas, and authentication flows.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <span class="timeline-period">2022 — Present</span>
+            <h3>Frontend Developer</h3>
+            <p class="timeline-org">Open Source Contributions</p>
+            <ul class="timeline-list">
+              <li>Contributed to React-based projects and developer tooling.</li>
+              <li>Built reusable component libraries with CVA variant patterns.</li>
+              <li>Improved accessibility and performance in existing codebases.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <span class="timeline-period">2019 — 2023</span>
+            <h3>Bachelor's Degree</h3>
+            <p class="timeline-org">University · CS / Software Engineering</p>
+            <ul class="timeline-list">
+              <li>Computer Science &amp; Software Engineering foundation.</li>
+              <li>Relevant coursework: Data Structures, Algorithms, Web Development.</li>
+              <li>Hands-on project work bridging theory with clean web engineering.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Contact Section — A Place by the Campfire (ant-campfire.png)
+         ==================================================================== -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="campfire-card reveal">
+          <div>
+            <span class="eyebrow">A Place by the Campfire</span>
+            <h2 class="section-title">
+              Good things begin<br />with a <em style="color: var(--terracotta);">hello.</em>
+            </h2>
+            <p class="section-subtitle">
+              Let's build something great together. Whether it's a project, an
+              opportunity, or a good conversation — pull up a little rock and say hi.
+            </p>
+
+            <div class="contact-actions">
+              <a href="mailto:anthtooaung2792005@gmail.com" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                Send Email
+              </a>
+              <button type="button" class="btn btn-outline" id="copyEmailBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <span id="copyEmailLabel">Copy Email</span>
+              </button>
+              <a href="https://github.com/anthtooaung" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/ant-htoo-aung-460006395/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                LinkedIn
+              </a>
+            </div>
+
+            <div class="email-display">
+              <span>anthtooaung2792005@gmail.com</span>
+            </div>
+            <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <figure class="campfire-art">
+            <img
+              src="./assets/ant-campfire.png"
+              alt="Illustration of the ant sitting by a warm campfire beside a leaf tent surrounded by glowing fireflies"
+              class="illustration"
+              width="1024"
+              height="1024"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Closing Band — Starry Night Acorn (ant-dreaming.png)
+         ==================================================================== -->
+    <section class="dreaming-band" aria-label="Until the next adventure">
+      <div class="container">
+        <div class="dreaming-inner reveal">
+          <img
+            src="./assets/ant-dreaming.png"
+            alt="Illustration of the ant sleeping peacefully in an acorn bed beneath a starry crescent moon sky"
+            class="illustration dreaming-art"
+            width="1024"
+            height="1024"
+            loading="lazy"
+          />
+          <div class="dreaming-copy">
+            <span class="eyebrow" style="color: var(--stream); margin-bottom: 6px;">Until the Next Adventure</span>
+            <h2>Rest. Dream. Build again.</h2>
+            <p>Thanks for wandering through my little corner of the internet.</p>
+          </div>
+          <a href="#home" class="btn btn-outline btn-icon" aria-label="Back to top" title="Back to top">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">mr.ant<span class="brand-dot">.</span></span>
+      <span>Made with care, clean code &amp; a little curiosity.</span>
+      <span>&copy; <span id="year"></span> Mr.Ant</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Project Field Notes Modal
+       ====================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close project details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <span class="eyebrow" id="modalMeta">Featured Project</span>
+      <h3 id="modalTitle" style="font-size: 1.85rem;"></h3>
+      <p id="modalSummary" style="margin-top: 12px; color: var(--ink-soft); line-height: 1.72;"></p>
+      <ul class="modal-features" id="modalFeatures"></ul>
+      <div class="project-tags" id="modalTags" style="margin-bottom: 22px;"></div>
+      <div id="modalActions" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Interactive Prototype Script (Zero external JS dependencies)
+       ====================================================================== -->
+  <script>
+    (function () {
+      // 1. Dynamic footer year
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Mobile drawer toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          mobileBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileDrawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. Scroll reveal animations
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 4. Scroll-spy active nav highlighting
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link, .mobile-drawer-links a');
+      if ('IntersectionObserver' in window) {
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach((link) => {
+                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -55% 0px' }
+        );
+        sections.forEach((sec) => spyObserver.observe(sec));
+      }
+
+      // 5. Certificate skill filter tabs
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const certCards = document.querySelectorAll('.cert-card');
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const selected = tab.getAttribute('data-filter');
+          filterTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          certCards.forEach((card) => {
+            const match = selected === 'all' || card.getAttribute('data-skill') === selected;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // 6. Copy email with clipboard fallback
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const copyLabel = document.getElementById('copyEmailLabel');
+      const copyStatus = document.getElementById('copyStatus');
+      const email = 'anthtooaung2792005@gmail.com';
+      if (copyBtn && copyLabel && copyStatus) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(email);
+            copyLabel.textContent = 'Copied!';
+            copyStatus.textContent = 'Email copied to clipboard — say hello anytime!';
+            setTimeout(() => {
+              copyLabel.textContent = 'Copy Email';
+            }, 2400);
+          } catch {
+            copyStatus.textContent = 'Copy the address above, or use "Send Email".';
+          }
+        });
+      }
+
+      // 7. Project detail modal
+      const projectData = [
+        {
+          meta: 'Featured Project · July 2026',
+          title: 'Portfolio Website',
+          summary:
+            "This portfolio website you're looking at! Built with a markdown-driven approach for easy content management, paired with a hand-painted watercolor storybook design theme.",
+          features: [
+            'Markdown-driven content architecture',
+            'Dark/light theme flexibility & thoughtful typography',
+            'Responsive design across mobile, tablet, and desktop',
+            'Fast builds and developer workflow with Vite'
+          ],
+          tags: ['React', 'TypeScript', 'Vite', 'Tailwind'],
+          repo: 'https://github.com/mrant/portfolio',
+          demo: null
+        },
+        {
+          meta: 'Featured Project · March 2026',
+          title: 'Analytics Dashboard',
+          summary:
+            'A real-time analytics dashboard with interactive charts and data visualization designed to turn busy operational metrics into clear, actionable insights.',
+          features: [
+            'Real-time data updates and live metric cards',
+            'Interactive charts built with Chart.js',
+            'Responsive multi-screen dashboard layout',
+            'Dark mode support for comfortable viewing'
+          ],
+          tags: ['React', 'TypeScript', 'Chart.js', 'Tailwind'],
+          repo: 'https://github.com/mrant/dashboard',
+          demo: 'https://demo.mrant.dev/dashboard'
+        }
+      ];
+
+      const modal = document.getElementById('projectModal');
+      const modalClose = document.getElementById('modalCloseBtn');
+      const modalMeta = document.getElementById('modalMeta');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSummary = document.getElementById('modalSummary');
+      const modalFeatures = document.getElementById('modalFeatures');
+      const modalTags = document.getElementById('modalTags');
+      const modalActions = document.getElementById('modalActions');
+
+      function openProjectModal(index) {
+        const item = projectData[index];
+        if (!item || !modal) return;
+        modalMeta.textContent = item.meta;
+        modalTitle.textContent = item.title;
+        modalSummary.textContent = item.summary;
+        modalFeatures.innerHTML = item.features.map((f) => '<li>' + f + '</li>').join('');
+        modalTags.innerHTML = item.tags.map((t) => '<span class="tag">' + t + '</span>').join('');
+        let linksHtml = '';
+        if (item.demo) {
+          linksHtml += '<a href="' + item.demo + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>';
+        }
+        if (item.repo) {
+          linksHtml += '<a href="' + item.repo + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Repository</a>';
+        }
+        modalActions.innerHTML = linksHtml;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        modalClose.focus();
+      }
+
+      function closeProjectModal() {
+        if (!modal) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('[data-project]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openProjectModal(Number(btn.getAttribute('data-project')));
+        });
+      });
+
+      if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeProjectModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+          closeProjectModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

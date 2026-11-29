@@ -43,7 +43,9 @@ docs/
 
 ## Cartoon design reference
 
-Open `docs/cartoon-prototype.html` directly, or visit `/docs/cartoon-prototype.html` on the Vite development server. Keep its `assets/` folder beside it. This standalone HTML concept uses the supplied watercolor ant illustration. The React application has not yet been converted to that theme; implement the eventual redesign with the UI conventions above. The prototype is not included in the production app build.
+Run `npm run dev` and visit `/docs/cartoon-prototype.html`. The HTML entry loads a dedicated React prototype, sharing the application's shadcn/ui components, Phosphor icons, and Tailwind foundation. Its woodland palette is scoped to `docs/cartoon-prototype.css`; all six supplied illustrations are preserved in `docs/assets/`. The prototype requires Vite rather than opening the HTML directly from disk.
+
+The live React application remains separate from this design exploration. Use `npm run build:prototype` to build a separately shareable preview in `dist-prototype/`; serve that directory and open `/docs/cartoon-prototype.html`.
 
 ## Content
 
