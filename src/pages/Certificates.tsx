@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Download, ArrowSquareOut, Trophy } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { PdfViewer } from '@/components/PdfViewer';
+import { ArrowLeft, Download, ArrowSquareOut, Trophy, SquaresFour, GithubLogo, Sparkle, Code } from '@phosphor-icons/react';
+import { Card } from '@/components/ui/card';
+import { IconButton } from '@/components/shared/IconButton';
+import { PdfViewer } from '@/components/shared/PdfViewer';
 import { getCertificates, getSkills, getCertificatesBySkill, type Certificate } from '@/lib/certs';
 
 export function CertificatesPage() {
@@ -13,26 +14,14 @@ export function CertificatesPage() {
   const activeSkill = skill ? skills.find((s) => s.slug === skill) : null;
   const certs = skill ? getCertificatesBySkill(skill) : getCertificates();
 
-  const handleDownload = (cert: Certificate) => {
-    const link = document.createElement('a');
-    link.href = cert.pdf;
-    link.download = cert.title;
-    link.target = '_blank';
-    link.rel = 'noopener,noreferrer';
-    link.click();
-  };
 
   return (
     <div className="min-h-screen bg-background py-20 md:py-28">
       <div className="max-w-6xl mx-auto px-4">
         {/* Back link */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
-        >
-          <ArrowLeft weight="bold" className="size-4" />
-          Back to Home
-        </Link>
+        <IconButton label="Back to home" className="mb-8" asChild>
+          <Link to="/"><ArrowLeft aria-hidden="true" /></Link>
+        </IconButton>
 
         {/* Header */}
         <div className="mb-10">
@@ -50,32 +39,23 @@ export function CertificatesPage() {
           </p>
         </div>
 
-        {/* Skill filter chips */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          <Link
-            to="/certificates"
-            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-              !skill
-                ? 'bg-primary text-primary-foreground border-primary'
-                : 'bg-card text-muted-foreground border-border hover:border-primary/30'
-            }`}
-          >
-            All
-          </Link>
-          {skills.map((s) => (
-            <Link
-              key={s.slug}
-              to={`/certificates/${s.slug}`}
-              className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
-                skill === s.slug
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-card text-muted-foreground border-border hover:border-primary/30'
-              }`}
-            >
-              {s.name}
+        <nav aria-label="Filter certificates by skill" className="mb-8 flex flex-wrap gap-2">
+          <IconButton label="All certificates" variant={!skill ? 'default' : 'outline'} asChild>
+            <Link to="/certificates" aria-current={!skill ? 'page' : undefined}>
+              <SquaresFour aria-hidden="true" />
             </Link>
-          ))}
-        </div>
+          </IconButton>
+          {skills.map((item) => {
+            const Icon = item.slug === 'git-github' ? GithubLogo : item.slug === 'anthropic' ? Sparkle : Code;
+            return (
+              <IconButton key={item.slug} label={`${item.name} certificates`} variant={skill === item.slug ? 'default' : 'outline'} asChild>
+                <Link to={`/certificates/${item.slug}`} aria-current={skill === item.slug ? 'page' : undefined}>
+                  <Icon aria-hidden="true" />
+                </Link>
+              </IconButton>
+            );
+          })}
+        </nav>
 
         {/* Certificate grid */}
         {certs.length === 0 ? (
@@ -85,23 +65,12 @@ export function CertificatesPage() {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {certs.map((cert) => (
-              <div
+              <Card
                 key={cert.id}
                 className="group rounded-xl border bg-card p-3 flex flex-col hover:border-primary/30 hover:bg-card/80 transition-all duration-200"
               >
                 {/* PDF Preview */}
-                <div
-                  className="w-full aspect-[4/3] rounded-lg overflow-hidden border border-border bg-muted cursor-pointer mb-3"
-                  onClick={() => setViewerCert(cert)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setViewerCert(cert);
-                    }
-                  }}
-                >
+                <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-lg border bg-muted">
                   <object
                     data={cert.pdf}
                     type="application/pdf"
@@ -120,25 +89,14 @@ export function CertificatesPage() {
 
                 {/* Action buttons */}
                 <div className="flex items-center gap-2 mt-auto">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="flex-1"
-                    onClick={() => setViewerCert(cert)}
-                  >
-                    <ArrowSquareOut weight="bold" className="size-3.5 mr-1" />
-                    Open
-                  </Button>
-                  <Button
-                    size="sm"
-                    className="flex-1"
-                    onClick={() => handleDownload(cert)}
-                  >
-                    <Download weight="bold" className="size-3.5 mr-1" />
-                    Download
-                  </Button>
+                  <IconButton label={`Open ${cert.title}`} variant="outline" onClick={() => setViewerCert(cert)}>
+                    <ArrowSquareOut aria-hidden="true" />
+                  </IconButton>
+                  <IconButton label={`Download ${cert.title}`} variant="default" asChild>
+                    <a href={cert.pdf} download><Download aria-hidden="true" /></a>
+                  </IconButton>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         )}

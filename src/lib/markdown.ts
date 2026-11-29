@@ -37,7 +37,7 @@ const modules: Record<string, string> = {
 function parseYamlValue(value: string): unknown {
   if (value === '' || value === '[]') return [];
   if (value.startsWith('[') && value.endsWith(']')) {
-    return value.slice(1, -1).split(',').map(s => s.trim());
+    return value.slice(1, -1).split(',').map(s => parseYamlValue(s.trim()));
   }
   if (value.startsWith('"') && value.endsWith('"')) return value.slice(1, -1);
   if (value === 'true') return true;
@@ -105,18 +105,8 @@ function parseYamlSimple(yaml: string): Record<string, unknown> {
     if (value === '' || value === '[]') {
       result[key] = [];
       isArray = true;
-    } else if (value.startsWith('[') && value.endsWith(']')) {
-      result[key] = value.slice(1, -1).split(',').map(s => s.trim());
-    } else if (value.startsWith('"') && value.endsWith('"')) {
-      result[key] = value.slice(1, -1);
-    } else if (value === 'true') {
-      result[key] = true;
-    } else if (value === 'false') {
-      result[key] = false;
-    } else if (!isNaN(Number(value))) {
-      result[key] = Number(value);
     } else {
-      result[key] = value;
+      result[key] = parseYamlValue(value);
     }
   }
   return result;
@@ -134,9 +124,7 @@ export function parseFrontmatter(raw: string): MarkdownFile {
 
 /**
  * Get a singleton section by its content path (e.g., 'home/hero.md').
- * Returns null if the file doesn't * @param path
- * @returns
- * exist. Results are cached after first parse.
+ * Returns null if the file does not exist. Results are cached after first parse.
  */
 const sectionCache = new Map<string, MarkdownFile | null>();
 

@@ -1,8 +1,8 @@
 import { useState, type ElementType } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ArrowSquareOut, FileText, GraduationCap, Briefcase, GearSix, Trophy } from '@phosphor-icons/react';
-import { Button } from '@/components/ui/button';
-import { PdfViewer } from '@/components/PdfViewer';
+import { IconButton } from '@/components/shared/IconButton';
+import { PdfViewer } from '@/components/shared/PdfViewer';
 import { getSection } from '@/lib/markdown';
 
 interface ResumeItem {
@@ -34,27 +34,14 @@ export function ResumePage() {
   const pdf = resume.meta.pdf ? String(resume.meta.pdf) : null;
   const sections = (resume.meta.sections as ResumeSection[]) || [];
 
-  const handleDownload = () => {
-    if (!pdf) return;
-    const link = document.createElement('a');
-    link.href = pdf;
-    link.download = 'resume.pdf';
-    link.target = '_blank';
-    link.rel = 'noopener,noreferrer';
-    link.click();
-  };
 
   return (
     <div className="min-h-screen bg-background py-20 md:py-28">
       <div className="max-w-4xl mx-auto px-4">
         {/* Back link */}
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-8"
-        >
-          <ArrowLeft weight="bold" className="size-4" />
-          Back to Home
-        </Link>
+        <IconButton label="Back to home" className="mb-8" asChild>
+          <Link to="/"><ArrowLeft aria-hidden="true" /></Link>
+        </IconButton>
 
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
@@ -72,14 +59,12 @@ export function ResumePage() {
           {/* PDF actions */}
           {pdf && (
             <div className="flex items-center gap-2 shrink-0">
-              <Button variant="outline" size="sm" onClick={() => setPdfOpen(true)}>
-                <ArrowSquareOut weight="bold" className="size-3.5 mr-1.5" />
-                View PDF
-              </Button>
-              <Button size="sm" onClick={handleDownload}>
-                <Download weight="bold" className="size-3.5 mr-1.5" />
-                Download
-              </Button>
+              <IconButton label="View résumé PDF" variant="outline" onClick={() => setPdfOpen(true)}>
+                <ArrowSquareOut aria-hidden="true" />
+              </IconButton>
+              <IconButton label="Download résumé PDF" variant="default" asChild>
+                <a href={pdf} download><Download aria-hidden="true" /></a>
+              </IconButton>
             </div>
           )}
         </div>
@@ -140,7 +125,6 @@ export function ResumePage() {
           title={title}
           open={pdfOpen}
           onOpenChange={setPdfOpen}
-          showDownload={true}
         />
       )}
     </div>

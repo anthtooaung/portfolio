@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
  * The rootMargin shrinks the observation band so sections only become
  * "active" when they're roughly centered in the viewport.
  */
-export function useScrollSpy(sectionIds: string[]) {
+export function useScrollSpy(sectionIds: string[], pathname: string) {
   const [activeId, setActiveId] = useState(sectionIds[0]);
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export function useScrollSpy(sectionIds: string[]) {
     });
 
     return () => observer.disconnect();
-  }, [sectionIds]);
+  }, [sectionIds, pathname]);
 
   return activeId;
 }

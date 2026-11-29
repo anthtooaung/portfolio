@@ -3,7 +3,6 @@ title: "Analytics Dashboard"
 tags: ["React", "TypeScript", "Chart.js", "Tailwind"]
 date: "2026-03-15"
 featured: true
-image: "/images/projects/dashboard.png"
 demo: "https://demo.mrant.dev/dashboard"
 repo: "https://github.com/mrant/dashboard"
 ---

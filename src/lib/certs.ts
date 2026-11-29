@@ -40,16 +40,6 @@ export function getCertificatesBySkill(slug: string): Certificate[] {
   return data.certificates.filter((c) => c.skill === slug);
 }
 
-/** Get a certificate by id */
-export function getCertificateById(id: string): Certificate | undefined {
-  return data.certificates.find((c) => c.id === id);
-}
-
-/** Get unique skills from all certificates */
-export function getCertificateSkills(): string[] {
-  return [...new Set(data.certificates.map((c) => c.skill))];
-}
-
 /**
  * Calculate skill level percentage.
  * Base 20% + 10% per certificate, capped at 100%.

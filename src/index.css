@@ -11,19 +11,6 @@
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
     --font-heading: var(--font-sans);
     --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -71,20 +58,7 @@
     --border: oklch(0.30 0.02 75 / 50%);
     --input: oklch(0.30 0.02 75 / 40%);
     --ring: oklch(0.72 0.15 75);
-    --chart-1: oklch(0.72 0.15 75);
-    --chart-2: oklch(0.68 0.12 110);
-    --chart-3: oklch(0.62 0.10 50);
-    --chart-4: oklch(0.58 0.08 150);
-    --chart-5: oklch(0.52 0.06 30);
     --radius: 0.75rem;
-    --sidebar: oklch(0.20 0.015 75);
-    --sidebar-foreground: oklch(0.93 0.01 75);
-    --sidebar-primary: oklch(0.72 0.15 75);
-    --sidebar-primary-foreground: oklch(0.15 0.01 75);
-    --sidebar-accent: oklch(0.22 0.025 75);
-    --sidebar-accent-foreground: oklch(0.88 0.02 75);
-    --sidebar-border: oklch(0.30 0.02 75 / 50%);
-    --sidebar-ring: oklch(0.72 0.15 75);
 }
 
 /* Cursor blink animation */
@@ -121,6 +95,7 @@
 
 /* Respect reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .animate-cursor-blink,
   .animate-fade-up,
   .animate-pulse,
@@ -132,15 +107,6 @@
   }
 }
 
-@layer utilities {
-  .text-gradient-warm {
-    background: linear-gradient(135deg, var(--primary), oklch(0.78 0.12 75));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -149,7 +115,7 @@
     @apply bg-background text-foreground antialiased;
   }
   html {
-    @apply font-sans scroll-smooth;
+    @apply font-sans scroll-smooth scroll-pt-32 sm:scroll-pt-20;
   }
 }
 

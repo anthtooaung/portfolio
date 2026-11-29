@@ -27,3 +27,33 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local AI assistants and planning state
+.claude/
+.codex/
+.agents/
+.cursor/
+.aider*
+CLAUDE.md
+CLAUDE.local.md
+.planning/
+
+# Local credentials
+.aws/
+.envrc
+
+# Build caches and test output
+.vite/
+.cache/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# OS and temporary files
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*~

@@ -3,7 +3,6 @@ title: "Portfolio Website"
 tags: ["React", "TypeScript", "Vite", "Tailwind"]
 date: "2026-07-01"
 featured: true
-image: "/images/projects/portfolio.png"
 repo: "https://github.com/mrant/portfolio"
 ---
 

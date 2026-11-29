@@ -1,7 +1,6 @@
 ---
 title: "Resume"
 subtitle: "Full-stack developer with a passion for building modern web experiences."
-pdf: "/docs/resume.pdf"
 sections:
   - heading: "Experience"
     items:

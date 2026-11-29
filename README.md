@@ -1,20 +1,57 @@
-# Portfolio Knowledge Base
+# Mr.Ant Portfolio
 
-## Overview
-This folder contains documentation and knowledge base for the portfolio project.
+A React + TypeScript portfolio built with Vite, Tailwind CSS v4, shadcn/ui, and Phosphor icons. Content lives in Markdown and JSON.
 
-## Files
+## Development
 
-### [Portfolio Flow](portfolio-flow.md)
-Describes the architecture, component hierarchy, and data flow of the portfolio application.
+```sh
+npm ci
+npm run dev
+npm run build
+npm run lint
+```
 
-### [Project Structure](project-structure.md)
-Documents the file and folder structure of the project.
+## UI conventions
 
-### [Development Guide](development-guide.md)
-Guidelines for development, setup, and contributing to the project.
+- Use **shadcn/ui** primitives in `src/components/ui/` for interface controls.
+- Use **Tailwind CSS utilities** for component styling. Keep `src/index.css` for Tailwind imports, theme tokens, global accessibility/print rules, and shared keyframes.
+- Use **icons instead of visible text links** for navigation, social links, and actions. Compose `IconButton` with an anchor or React Router `Link`; it supplies an accessible label, keyboard/hover tooltip, and a 44px target. Hide decorative icons from assistive technology.
+- Keep meaningful page titles, content, and descriptions as readable text. Do not remove accessibility labels to make a control visually icon-only.
+- Keep the existing Phosphor icon library; avoid mixing icon packs.
 
-## Quick Links
-- [Portfolio Flow](portfolio-flow.md)
-- [Project Structure](project-structure.md)
-- [Development Guide](development-guide.md)
+## Structure
+
+```text
+src/
+  components/
+    layout/       # Header, footer, route layout, scroll handling
+    sections/     # Home-page sections
+    shared/       # Portfolio components, icon controls, PDF viewer
+    ui/           # shadcn/ui primitives
+  content/        # Home/project Markdown, résumé, certificate JSON
+  hooks/          # Scroll tracking
+  lib/            # Content access, shared contact data, class utilities
+  pages/          # Home, résumé, certificates, not-found routes
+public/
+  certificates/   # Actual certificate PDFs
+  profile.jpg
+  favicon.svg
+docs/
+  cartoon-prototype.html
+  assets/ant-explorer.png
+```
+
+## Cartoon design reference
+
+Open `docs/cartoon-prototype.html` directly, or visit `/docs/cartoon-prototype.html` on the Vite development server. Keep its `assets/` folder beside it. This standalone HTML concept uses the supplied watercolor ant illustration. The React application has not yet been converted to that theme; implement the eventual redesign with the UI conventions above. The prototype is not included in the production app build.
+
+## Content
+
+- Edit copy in `src/content/home/`, project entries in `src/content/projects/`, and résumé content in `src/content/resume.md`.
+- Register project Markdown files in `src/lib/markdown.ts` when adding projects.
+- Update contact links in `src/content/home/contact.md`; the contact section and footer share this source.
+- Certificate records in `src/content/certificates.json` point to files in `public/certificates/`.
+- Add a résumé PDF and its `pdf` frontmatter field only when the file exists. Likewise, add project `image` fields only for available images.
+- The current frontmatter parser supports a limited YAML subset; it does not fully support nested résumé sections. Review that parser before expanding structured content.
+
+Local AI tooling, planning state, credentials, dependencies, and build/test output are ignored by Git. Obsolete planning documents and unused starter files have been removed; committed versions remain available in Git history.

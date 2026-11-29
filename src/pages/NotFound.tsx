@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { IconButton } from '@/components/shared/IconButton';
 import { ArrowLeft } from '@phosphor-icons/react';
 
 export function NotFound() {
@@ -9,13 +10,9 @@ export function NotFound() {
         <p className="text-xl text-muted-foreground mb-8">
           This page doesn't exist.
         </p>
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-        >
-          <ArrowLeft weight="bold" className="size-4" />
-          Back to Home
-        </Link>
+        <IconButton label="Back to home" asChild>
+          <Link to="/"><ArrowLeft aria-hidden="true" /></Link>
+        </IconButton>
       </div>
     </div>
   );
