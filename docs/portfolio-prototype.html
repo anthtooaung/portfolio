@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f8f4e8" />
   <meta name="description" content="Mr.Ant — Full-Stack Developer. Building modern web experiences with clean code and thoughtful design." />
+  <link rel="icon" type="image/png" href="./assets/avatar-logo.png" />
   <title>Mr.Ant — Full-Stack Developer | Field Notes & Portfolio</title>
 
   <!-- Storybook editorial typography with graceful system fallbacks -->
@@ -368,18 +369,28 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
       border-radius: 50%;
-      background: var(--moss-pale);
-      border: 1.5px solid var(--moss);
-      color: var(--moss-dark);
+      background: var(--paper-card);
+      border: 2px solid var(--moss);
       box-shadow: 2px 2px 0 var(--border);
-      transition: transform var(--transition);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
     }
 
     .brand:hover .brand-badge {
-      transform: rotate(-10deg) scale(1.06);
+      transform: scale(1.07);
+      box-shadow: 3px 3px 0 var(--border-strong);
     }
 
     .brand-dot {
@@ -1321,10 +1332,22 @@
     }
 
     .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--font-serif);
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--ink);
+    }
+
+    .footer-logo-img {
+      width: 30px;
+      height: 30px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+      border: 1.5px solid var(--moss);
     }
 
     /* ==========================================================================
@@ -1512,15 +1535,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand" aria-label="Mr.Ant Home">
-        <span class="brand-badge" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
-            <path d="M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
-            <path d="M12 21a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
-            <path d="M9 9 5 7"/><path d="M15 9l4-2"/>
-            <path d="M9 14l-4 1"/><path d="M15 14l4 1"/>
-            <path d="M9 18l-3 3"/><path d="M15 18l3 3"/>
-          </svg>
+        <span class="brand-badge">
+          <img src="./assets/avatar-logo.png" alt="Mr.Ant avatar logo" class="brand-logo-img" width="44" height="44" />
         </span>
         <span>mr.ant<span class="brand-dot">.</span></span>
       </a>
@@ -2118,7 +2134,10 @@
        ====================================================================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span class="footer-brand">mr.ant<span class="brand-dot">.</span></span>
+      <span class="footer-brand">
+        <img src="./assets/avatar-logo.png" alt="" class="footer-logo-img" width="30" height="30" aria-hidden="true" />
+        <span>mr.ant<span class="brand-dot">.</span></span>
+      </span>
       <span>Made with care, clean code &amp; a little curiosity.</span>
       <span>&copy; <span id="year"></span> Mr.Ant</span>
     </div>
