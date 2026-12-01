@@ -1,18 +1,15 @@
-// src/pages/Home.tsx
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
-import { FeaturedProjects } from '@/components/sections/FeaturedProjects';
-import { SkillsSection } from '@/components/sections/SkillsSection';
-import { ContactSection } from '@/components/sections/ContactSection';
+import { ExperienceSection } from '@/components/sections/ExperienceSection';
+import { ContentSection } from '@/components/sections/ContentSection';
 
 export function Home() {
   return (
     <>
       <HeroSection />
       <AboutSection />
-      <FeaturedProjects />
-      <SkillsSection />
-      <ContactSection />
+      <ExperienceSection />
+      <ContentSection />
     </>
   );
 }

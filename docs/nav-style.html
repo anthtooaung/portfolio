@@ -76,7 +76,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 88px;
+      scroll-padding-top: 108px;
       background-color: var(--paper);
       color: var(--ink);
       font-family: var(--font-sans);
@@ -335,49 +335,84 @@
     }
 
     /* ==========================================================================
-       4. Sticky Navigation Header
+       4. Floating Pill Dock Navigation (Dark Matte + Curved Wave Arch)
        ========================================================================== */
     .site-header {
       position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(248, 244, 232, 0.90);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid var(--border);
-    }
-
-    .header-inner {
+      top: 16px;
+      z-index: 60;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      height: 72px;
+      justify-content: center;
+      padding-inline: 16px;
+      pointer-events: none;
     }
 
-    .brand {
+    .nav-dock {
+      pointer-events: auto;
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-family: var(--font-serif);
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink);
+      padding: 8px 18px 10px 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #3a3025 0%, #261f17 100%);
+      border: 1px solid rgba(248, 244, 232, 0.10);
+      box-shadow:
+        0 18px 36px rgba(47, 38, 29, 0.28),
+        0 5px 0 #1b150f,
+        inset 0 1px 0 rgba(248, 244, 232, 0.11);
+      overflow: hidden;
+      transition: box-shadow var(--transition), transform var(--transition);
     }
 
-    .brand-badge {
+    .nav-dock:hover {
+      box-shadow:
+        0 22px 42px rgba(47, 38, 29, 0.33),
+        0 5px 0 #1b150f,
+        inset 0 1px 0 rgba(248, 244, 232, 0.14);
+    }
+
+    /* Animated SVG wave arch + recessed pocket */
+    .dock-wave-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .dock-wave-svg.ready {
+      opacity: 1;
+    }
+
+    /* Raised warm-espresso circular brand medallion on the left end of the pill */
+    .dock-brand {
+      position: relative;
+      z-index: 3;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
       border-radius: 50%;
-      background: var(--paper-card);
-      border: 2px solid var(--moss);
-      box-shadow: 2px 2px 0 var(--border);
-      overflow: hidden;
+      padding: 4px;
+      background: linear-gradient(145deg, #43372b 0%, #2a2219 100%);
+      border: 1px solid rgba(248, 244, 232, 0.12);
+      box-shadow:
+        0 6px 14px rgba(20, 14, 8, 0.48),
+        inset 0 1px 1px rgba(248, 244, 232, 0.16);
       transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .dock-brand:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 8px 18px rgba(20, 14, 8, 0.56),
+        inset 0 1px 1px rgba(248, 244, 232, 0.22);
     }
 
     .brand-logo-img {
@@ -386,107 +421,130 @@
       object-fit: cover;
       object-position: center 20%;
       border-radius: 50%;
-    }
-
-    .brand:hover .brand-badge {
-      transform: scale(1.07);
-      box-shadow: 3px 3px 0 var(--border-strong);
+      background: #231c14;
     }
 
     .brand-dot {
       color: var(--terracotta);
     }
 
-    .nav-links {
+    /* Navigation items track */
+    .dock-items {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 8px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 253, 247, 0.85);
-      border: 1.5px solid var(--border);
     }
 
     .nav-link {
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--ink-soft);
-      transition: background-color var(--transition), color var(--transition);
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 72px;
+      padding: 7px 10px 6px;
+      border-radius: 18px;
+      color: rgba(248, 244, 232, 0.68);
+      transition: color 220ms ease, transform 220ms ease;
     }
 
     .nav-link:hover {
-      color: var(--moss-dark);
-      background: var(--moss-pale);
+      color: rgba(248, 244, 232, 0.96);
+      transform: translateY(-1px);
     }
 
     .nav-link.active {
-      background: var(--moss);
       color: var(--paper-card);
     }
 
-    .header-status {
+    .nav-link.active:hover {
+      color: var(--paper-card);
+      transform: none;
+    }
+
+    .nav-icon {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--moss-dark);
-      background: var(--moss-pale);
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(77, 103, 63, 0.25);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--moss);
-      box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.22);
-      animation: pulse-dot 2.4s ease-in-out infinite;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      width: 42px;
-      height: 42px;
-      align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--paper-card);
+      width: 22px;
+      height: 22px;
     }
 
-    .mobile-drawer {
-      display: none;
-      border-top: 1px solid var(--border);
-      background: var(--paper-card);
-      padding: 16px 24px 20px;
+    .nav-icon svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease, fill 220ms ease, stroke 220ms ease;
     }
 
-    .mobile-drawer.open {
-      display: block;
+    .nav-link:hover .nav-icon svg {
+      transform: scale(1.07);
     }
 
-    .mobile-drawer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .nav-link.active .nav-icon {
+      color: #e5a935;
     }
 
-    .mobile-drawer-links a {
-      padding: 10px 14px;
-      border-radius: 10px;
+    .nav-link.active .nav-icon svg {
+      transform: translateY(-1px) scale(1.06);
+      filter: drop-shadow(0 2px 6px rgba(229, 169, 53, 0.38));
+    }
+
+    .nav-link.active .nav-icon svg .icon-fillable {
+      fill: currentColor;
+    }
+
+    /* Active dandelion-gold dot positioned between icon and label */
+    .nav-active-dot {
+      width: 5.5px;
+      height: 5.5px;
+      margin-block: 1px;
+      border-radius: 50%;
+      background: #e5a935;
+      box-shadow: 0 0 6px rgba(229, 169, 53, 0.65);
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-link.active .nav-active-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
       font-weight: 500;
-      color: var(--ink-soft);
+      line-height: 1;
+      letter-spacing: 0.01em;
     }
 
-    .mobile-drawer-links a:hover,
-    .mobile-drawer-links a.active {
-      background: var(--moss-pale);
-      color: var(--moss-dark);
+    .nav-link.active .nav-label {
+      font-weight: 600;
+      color: var(--paper-card);
+    }
+
+    /* Notification / availability dot on the Contact icon */
+    .nav-badge-dot {
+      position: absolute;
+      top: -1px;
+      right: -2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d97148;
+      border: 1.5px solid #30271d;
+      box-shadow: 0 0 0 2px rgba(217, 113, 72, 0.28);
+      animation: pulse-terracotta 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-terracotta {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(217, 113, 72, 0.28); }
+      50% { box-shadow: 0 0 0 5px rgba(217, 113, 72, 0.06); }
     }
 
     /* ==========================================================================
@@ -1452,7 +1510,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-art-frame, .status-dot { animation: none; }
+      .hero-art-frame, .nav-badge-dot { animation: none; }
+      .dock-active-pill { transition: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
@@ -1490,19 +1549,53 @@
       .certs-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-
-      .header-status {
-        display: none;
-      }
     }
 
     @media (max-width: 720px) {
-      .nav-links {
-        display: none;
+      .site-header {
+        position: fixed;
+        top: auto;
+        bottom: 14px;
+        left: 0;
+        right: 0;
+        padding-inline: 10px;
       }
 
-      .mobile-menu-btn {
-        display: inline-flex;
+      .nav-dock {
+        gap: 4px;
+        padding: 7px 12px 9px 7px;
+        max-width: calc(100vw - 20px);
+      }
+
+      .dock-brand {
+        width: 42px;
+        height: 42px;
+      }
+
+      .dock-items {
+        gap: 2px;
+      }
+
+      .nav-link {
+        min-width: 48px;
+        padding: 6px 5px 5px;
+      }
+
+      .nav-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .nav-label {
+        font-size: 0.63rem;
+      }
+
+      .site-footer {
+        padding-bottom: 92px;
+      }
+
+      html {
+        scroll-padding-top: 24px;
       }
 
       .toolkit-row {
@@ -1524,56 +1617,120 @@
         grid-template-columns: 1fr;
       }
     }
+
+    @media (max-width: 400px) {
+      .dock-brand {
+        display: none;
+      }
+
+      .nav-dock {
+        padding: 6px 8px;
+      }
+
+      .nav-link {
+        min-width: 46px;
+        padding: 6px 5px 10px;
+      }
+    }
   </style>
 </head>
 <body>
   <a href="#main" class="sr-only skip-link">Skip to main content</a>
 
   <!-- ======================================================================
-       Header Navigation
+       Floating Pill Dock Navigation (Dark Matte + Curved Wave Arch)
        ====================================================================== -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand" aria-label="Mr.Ant Home">
-        <span class="brand-badge">
-          <img src="./assets/avatar-logo.png" alt="Mr.Ant avatar logo" class="brand-logo-img" width="44" height="44" />
-        </span>
-        <span>mr.ant<span class="brand-dot">.</span></span>
+    <nav class="nav-dock" id="navDock" aria-label="Main Navigation">
+      <svg class="dock-wave-svg" id="dockWaveSvg" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="dockWaveStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e5a935" stop-opacity="0" />
+            <stop offset="10%" stop-color="#e5a935" stop-opacity="0.95" />
+            <stop offset="88%" stop-color="#e5a935" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#e5a935" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="dockPocketFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#17120c" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#17120c" stop-opacity="0.30" />
+          </linearGradient>
+        </defs>
+        <path id="dockWaveFill" fill="url(#dockPocketFill)" d="" />
+        <path id="dockWavePath" fill="none" stroke="url(#dockWaveStroke)" stroke-width="2" stroke-linecap="round" d="" />
+      </svg>
+
+      <a href="#home" class="dock-brand" aria-label="Mr.Ant Home" title="mr.ant.">
+        <img src="./assets/avatar-logo.png" alt="Mr.Ant avatar logo" class="brand-logo-img" width="52" height="52" />
       </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#journey" class="nav-link">Journey</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
+      <div class="dock-items" id="dockItems">
+        <a href="#home" class="nav-link active" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path class="icon-fillable" d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4.5A1.5 1.5 0 0 1 3 20v-9.5Z" />
+            </svg>
+          </span>
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span class="nav-label">Home</span>
+        </a>
 
-      <div class="header-status">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Open to opportunities</span>
+        <a href="#about" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="icon-fillable" cx="12" cy="8" r="4" />
+              <path class="icon-fillable" d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+            </svg>
+          </span>
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span class="nav-label">About</span>
+        </a>
+
+        <a href="#projects" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect class="icon-fillable" x="3.5" y="3.5" width="7" height="7" rx="1.8" />
+              <rect class="icon-fillable" x="13.5" y="3.5" width="7" height="7" rx="1.8" />
+              <rect class="icon-fillable" x="3.5" y="13.5" width="7" height="7" rx="1.8" />
+              <rect class="icon-fillable" x="13.5" y="13.5" width="7" height="7" rx="1.8" />
+            </svg>
+          </span>
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span class="nav-label">Projects</span>
+        </a>
+
+        <a href="#skills" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path class="icon-fillable" d="M12 3 14.7 9.3 21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7L12 3Z" />
+            </svg>
+          </span>
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span class="nav-label">Skills</span>
+        </a>
+
+        <a href="#journey" class="nav-link">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8.5" />
+              <polygon class="icon-fillable" points="15.5 8.5 13.7 13.7 8.5 15.5 10.3 10.3 15.5 8.5" />
+            </svg>
+          </span>
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span class="nav-label">Journey</span>
+        </a>
+
+        <a href="#contact" class="nav-link" title="Contact — Open to opportunities">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path class="icon-fillable" d="M20 11.5a7.8 7.8 0 0 1-7.8 7.8 7.9 7.9 0 0 1-3.5-.8L4 20l1.5-4.3a7.8 7.8 0 1 1 14.5-4.2Z" />
+            </svg>
+            <span class="nav-badge-dot" aria-hidden="true"></span>
+          </span>
+          <span class="nav-active-dot" aria-hidden="true"></span>
+          <span class="nav-label">Contact</span>
+        </a>
       </div>
-
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7"/>
-          <line x1="4" y1="12" x2="20" y2="12"/>
-          <line x1="4" y1="17" x2="20" y2="17"/>
-        </svg>
-      </button>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer">
-      <div class="mobile-drawer-links">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills & Certificates</a>
-        <a href="#journey">Experience & Education</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -1593,9 +1750,9 @@
             </div>
 
             <h1 class="hero-title">
-              Small steps.<br />
+              Small steps<br />
               <span class="accent">Thoughtful</span><br />
-              web things.
+              software
             </h1>
 
             <p class="hero-role">Mr.Ant — Full-Stack Developer</p>
@@ -2171,19 +2328,134 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // 2. Mobile drawer toggle
-      const mobileBtn = document.getElementById('mobileMenuBtn');
-      const mobileDrawer = document.getElementById('mobileDrawer');
-      if (mobileBtn && mobileDrawer) {
-        mobileBtn.addEventListener('click', () => {
-          const isOpen = mobileDrawer.classList.toggle('open');
-          mobileBtn.setAttribute('aria-expanded', String(isOpen));
+      // 2. Floating pill dock animated curved-wave indicator & scroll-spy
+      const sections = document.querySelectorAll('main section[id]');
+      const navDock = document.getElementById('navDock');
+      const navLinks = document.querySelectorAll('.nav-dock .nav-link');
+      const waveSvg = document.getElementById('dockWaveSvg');
+      const wavePath = document.getElementById('dockWavePath');
+      const waveFill = document.getElementById('dockWaveFill');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let clickLockUntil = 0;
+      let currentWaveCx = null;
+      let currentWaveHalfW = null;
+      let waveRaf = null;
+
+      function renderWaveAt(cx, halfW) {
+        if (!navDock || !waveSvg || !wavePath || !waveFill) return;
+        const W = navDock.clientWidth;
+        const H = navDock.clientHeight;
+        if (!W || !H) return;
+
+        waveSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+        const yBase = H - 5.5;
+        const yTop = 5.5;
+        const yMid = yTop + (yBase - yTop) * 0.56;
+        const fillet = Math.min(20, Math.max(12, halfW * 0.45));
+        const xL0 = Math.max(6, cx - halfW - fillet);
+        const xL1 = cx - halfW;
+        const xR1 = cx + halfW;
+        const xR0 = Math.min(W - 6, cx + halfW + fillet);
+
+        const strokeD =
+          'M 8 ' + yBase.toFixed(1) +
+          ' L ' + xL0.toFixed(1) + ' ' + yBase.toFixed(1) +
+          ' C ' + (xL1 - fillet * 0.22).toFixed(1) + ' ' + yBase.toFixed(1) + ', ' +
+                  xL1.toFixed(1) + ' ' + (yBase - (yBase - yMid) * 0.35).toFixed(1) + ', ' +
+                  xL1.toFixed(1) + ' ' + yMid.toFixed(1) +
+          ' C ' + xL1.toFixed(1) + ' ' + yTop.toFixed(1) + ', ' +
+                  (cx - halfW * 0.55).toFixed(1) + ' ' + yTop.toFixed(1) + ', ' +
+                  cx.toFixed(1) + ' ' + yTop.toFixed(1) +
+          ' C ' + (cx + halfW * 0.55).toFixed(1) + ' ' + yTop.toFixed(1) + ', ' +
+                  xR1.toFixed(1) + ' ' + yTop.toFixed(1) + ', ' +
+                  xR1.toFixed(1) + ' ' + yMid.toFixed(1) +
+          ' C ' + xR1.toFixed(1) + ' ' + (yBase - (yBase - yMid) * 0.35).toFixed(1) + ', ' +
+                  (xR1 + fillet * 0.22).toFixed(1) + ' ' + yBase.toFixed(1) + ', ' +
+                  xR0.toFixed(1) + ' ' + yBase.toFixed(1) +
+          ' L ' + (W - 8).toFixed(1) + ' ' + yBase.toFixed(1);
+
+        const fillD =
+          strokeD +
+          ' L ' + (W - 8).toFixed(1) + ' ' + H +
+          ' L 8 ' + H + ' Z';
+
+        wavePath.setAttribute('d', strokeD);
+        waveFill.setAttribute('d', fillD);
+
+        if (!waveSvg.classList.contains('ready')) {
+          requestAnimationFrame(() => waveSvg.classList.add('ready'));
+        }
+      }
+
+      function moveWaveToLink(linkEl, immediate) {
+        if (!navDock || !linkEl) return;
+        const dockRect = navDock.getBoundingClientRect();
+        const linkRect = linkEl.getBoundingClientRect();
+        const targetCx = linkRect.left - dockRect.left + linkRect.width / 2;
+        const targetHalfW = Math.max(24, linkRect.width * 0.48);
+
+        if (waveRaf) cancelAnimationFrame(waveRaf);
+
+        if (immediate || reducedMotion || currentWaveCx === null) {
+          currentWaveCx = targetCx;
+          currentWaveHalfW = targetHalfW;
+          renderWaveAt(targetCx, targetHalfW);
+          return;
+        }
+
+        const startCx = currentWaveCx;
+        const startHalfW = currentWaveHalfW;
+        const duration = 340;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          currentWaveCx = startCx + (targetCx - startCx) * ease;
+          currentWaveHalfW = startHalfW + (targetHalfW - startHalfW) * ease;
+          renderWaveAt(currentWaveCx, currentWaveHalfW);
+          if (t < 1) {
+            waveRaf = requestAnimationFrame(step);
+          } else {
+            waveRaf = null;
+          }
+        }
+        waveRaf = requestAnimationFrame(step);
+      }
+
+      function setActiveNav(targetHref, immediate) {
+        let matched = null;
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === targetHref;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+            matched = link;
+          } else {
+            link.removeAttribute('aria-current');
+          }
         });
-        mobileDrawer.querySelectorAll('a').forEach((link) => {
-          link.addEventListener('click', () => {
-            mobileDrawer.classList.remove('open');
-            mobileBtn.setAttribute('aria-expanded', 'false');
-          });
+        if (matched) moveWaveToLink(matched, immediate);
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          clickLockUntil = Date.now() + 700;
+          setActiveNav(link.getAttribute('href'), false);
+        });
+      });
+
+      const initialActive = document.querySelector('.nav-dock .nav-link.active') || navLinks[0];
+      if (initialActive) moveWaveToLink(initialActive, true);
+      window.addEventListener('resize', () => {
+        const current = document.querySelector('.nav-dock .nav-link.active');
+        if (current) moveWaveToLink(current, true);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          const current = document.querySelector('.nav-dock .nav-link.active');
+          if (current) moveWaveToLink(current, true);
         });
       }
 
@@ -2207,17 +2479,14 @@
       }
 
       // 4. Scroll-spy active nav highlighting
-      const sections = document.querySelectorAll('main section[id]');
-      const navLinks = document.querySelectorAll('.nav-link, .mobile-drawer-links a');
       if ('IntersectionObserver' in window) {
         const spyObserver = new IntersectionObserver(
           (entries) => {
+            if (Date.now() < clickLockUntil) return;
             entries.forEach((entry) => {
               if (entry.isIntersecting) {
                 const id = entry.target.getAttribute('id');
-                navLinks.forEach((link) => {
-                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-                });
+                setActiveNav('#' + id);
               }
             });
           },

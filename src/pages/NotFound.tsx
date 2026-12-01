@@ -1,19 +1,32 @@
 import { Link } from 'react-router-dom';
-import { IconButton } from '@/components/shared/IconButton';
 import { ArrowLeft } from '@phosphor-icons/react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 export function NotFound() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center px-4">
-      <div className="text-center">
-        <h1 className="text-6xl font-bold text-primary mb-4">404</h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          This page doesn't exist.
-        </p>
-        <IconButton label="Back to home" asChild>
-          <Link to="/"><ArrowLeft aria-hidden="true" /></Link>
-        </IconButton>
-      </div>
+    <div className="flex min-h-[65vh] items-center justify-center px-6 py-16">
+      <Card className="max-w-md text-center">
+        <CardContent className="p-9">
+          <img
+            src="/assets/ant-mushroom.png"
+            alt=""
+            aria-hidden="true"
+            className="illustration mx-auto mb-4 w-36"
+          />
+          <span className="eyebrow-label mb-2 justify-center">Lost on the Trail</span>
+          <h1 className="font-serif text-6xl font-bold text-moss mb-3">404</h1>
+          <p className="text-base text-ink-soft mb-7">
+            This page doesn&apos;t exist — let&apos;s head back to the main path.
+          </p>
+          <Button asChild>
+            <Link to="/">
+              <ArrowLeft weight="bold" aria-hidden="true" />
+              Back to Home
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
     </div>
   );
 }

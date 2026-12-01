@@ -57,6 +57,3 @@ Desktop.ini
 *.tmp
 *.bak
 *~
-
-# Standalone design preview build
-dist-prototype/

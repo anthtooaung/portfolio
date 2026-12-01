@@ -1,72 +1,86 @@
+import { AnimatedIllustration } from '@/components/shared/AnimatedIllustration';
+import { ArrowRight, Leaf } from '@phosphor-icons/react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { getSection } from '@/lib/markdown';
-import { ArrowDown, Folder, EnvelopeSimple } from '@phosphor-icons/react';
-import { IconButton } from '@/components/shared/IconButton';
-import { TypingAnimation } from '@/components/shared/TypingAnimation';
 
 export function HeroSection() {
   const hero = getSection('home/hero.md');
   if (!hero) return null;
 
-  const subtitle = hero.meta.subtitle ? String(hero.meta.subtitle) : null;
-  const cta = hero.meta.cta ? String(hero.meta.cta) : null;
-  const ctaLink = hero.meta.ctaLink ? String(hero.meta.ctaLink) : null;
+  const title = String(hero.meta.title || 'Mr.Ant');
+  const subtitle = hero.meta.subtitle ? String(hero.meta.subtitle) : 'Full-Stack Developer';
+  const cta = hero.meta.cta ? String(hero.meta.cta) : 'View Experience';
+  const rawCtaLink = hero.meta.ctaLink ? String(hero.meta.ctaLink) : '#experience';
+  const ctaLink = rawCtaLink === '#projects' ? '#experience' : rawCtaLink;
 
   return (
-    <section id="home" className="relative min-h-[85vh] flex items-center overflow-hidden">
-      {/* Subtle grid background */}
-      <div className="absolute inset-0 bg-[linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_110%)] opacity-30" />
+    <section
+      id="home"
+      className="day-sky relative flex flex-col py-6 md:py-8 lg:min-h-[calc(100svh-69px)] lg:py-5"
+    >
+      <div className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-6 md:pl-10 md:pr-20">
+        <div className="my-auto grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8">
+          {/* Copy column */}
+          <div className="animate-fade-up">
+            <Badge variant="dandelion" className="mb-3 lg:mb-3.5">
+              <Leaf weight="bold" className="size-4" aria-hidden="true" />
+              Field Notes &amp; Portfolio
+            </Badge>
 
-      <div className="relative max-w-6xl mx-auto px-4 w-full py-24">
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
-          <div className="max-w-2xl flex-1">
-          {/* Terminal-style status pill */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary font-medium mb-8 animate-fade-up">
-            <span className="size-1.5 rounded-full bg-primary animate-pulse" />
-            available for work
-          </div>
+            <h1 className="font-serif text-[clamp(2.35rem,4.8vw,4.15rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
+              Small steps
+              <br />
+              <span className="relative inline-block font-normal italic text-moss">
+                Thoughtful
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -left-1 -right-1 bottom-1 -z-10 h-2.5 -rotate-1 rounded-full bg-dandelion/30"
+                />
+              </span>
+              <br />
+              software
+            </h1>
 
-          {/* Title with typing animation */}
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-[1.05] animate-fade-up animation-delay-100">
-            <TypingAnimation
-              words={['Ant Htoo Aung', 'Mr.Ant']}
-              typingSpeed={100}
-              deletingSpeed={60}
-              pauseDuration={2000}
-              className="bg-gradient-to-br from-primary to-amber-200 bg-clip-text text-transparent"
-            />
-          </h1>
-
-          {subtitle && (
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-lg leading-relaxed animate-fade-up animation-delay-200">
-              {subtitle}
+            <p className="mt-2.5 font-mono text-[0.9rem] font-medium text-terracotta lg:mt-3">
+              {title} — {subtitle}
             </p>
-          )}
 
-          <div className="flex items-center gap-3 animate-fade-up animation-delay-300">
-            {cta && ctaLink && (
-              <IconButton asChild label={cta} variant="default">
-                <a href={ctaLink}><Folder aria-hidden="true" /></a>
-              </IconButton>
-            )}
-            <IconButton label="Get in touch" variant="outline" asChild>
-              <a href="#contact"><EnvelopeSimple aria-hidden="true" /></a>
-            </IconButton>
-          </div>
+            <p className="mt-2.5 max-w-[470px] text-[0.98rem] leading-[1.68] text-ink-soft lg:mt-3">
+              {hero.content.trim()} I craft responsive, accessible interfaces with
+              React, TypeScript, and Tailwind CSS — turning curious ideas into
+              real, working products.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Button size="lg" asChild>
+                <a href={ctaLink}>
+                  {cta}
+                  <ArrowRight weight="bold" aria-hidden="true" />
+                </a>
+              </Button>
+              <Button variant="outline" size="lg" asChild>
+                <a href="#about">Read My Story</a>
+              </Button>
+            </div>
           </div>
 
-          {/* Profile photo */}
-          <div className="shrink-0 animate-fade-up animation-delay-200">
-            <img
-              src="/profile.jpg"
-              alt="Mr.Ant"
-              className="w-40 h-40 md:w-56 md:h-56 rounded-full object-cover ring-4 ring-primary/20 shadow-lg"
-            />
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-muted-foreground animate-bounce animate-fade-up animation-delay-400">
-          <ArrowDown weight="bold" className="size-4" />
+          {/* Watercolor illustration column */}
+          <figure className="order-first flex flex-col items-center lg:order-none animate-fade-up animation-delay-100">
+            <div className="relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[min(450px,54svh)]">
+              <AnimatedIllustration scene="stream"
+                src="/assets/ant-bridge.png"
+                alt="Illustration of an adventurous ant crossing a woodland stream on a fallen branch"
+                width={1024}
+                height={1024}
+                fetchPriority="high"
+                className="illustration h-auto max-h-[54svh] w-full object-contain"
+              />
+              <figcaption className="font-hand absolute bottom-2 right-3 -rotate-5 rounded-[10px] border-[1.5px] border-border-strong bg-paper-card px-3 py-1 text-[1.2rem] font-semibold leading-tight text-moss shadow-[3px_3px_0_var(--border-soft)]">
+                One little step at a time.
+              </figcaption>
+            </div>
+          </figure>
         </div>
       </div>
     </section>

@@ -38,14 +38,14 @@ public/
   favicon.svg
 docs/
   cartoon-prototype.html
-  assets/ant-explorer.png
+  assets/         # Six ant illustrations
 ```
 
 ## Cartoon design reference
 
-Run `npm run dev` and visit `/docs/cartoon-prototype.html`. The HTML entry loads a dedicated React prototype, sharing the application's shadcn/ui components, Phosphor icons, and Tailwind foundation. Its woodland palette is scoped to `docs/cartoon-prototype.css`; all six supplied illustrations are preserved in `docs/assets/`. The prototype requires Vite rather than opening the HTML directly from disk.
+Open `docs/cartoon-prototype.html` directly in a browser. It is a standalone HTML prototype with embedded styles, SVG icons, and JavaScript. Keep the `docs/assets/` folder beside it for the illustrations. No React, TSX, Vite server, package installation, or build step is needed to view it.
 
-The live React application remains separate from this design exploration. Use `npm run build:prototype` to build a separately shareable preview in `dist-prototype/`; serve that directory and open `/docs/cartoon-prototype.html`.
+The prototype preserves the woodland design and icon-based controls. The production application continues to use shadcn/ui and Tailwind; its source is separate from this HTML design reference.
 
 ## Content
 

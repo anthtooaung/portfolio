@@ -8,7 +8,7 @@ type IconButtonProps = Omit<ComponentProps<typeof Button>, 'size' | 'aria-label'
 };
 
 /** Shared icon control: shadcn button, keyboard tooltip, accessible name, 44px target. */
-export function IconButton({ label, children, className, variant = 'ghost', ...props }: IconButtonProps) {
+export function IconButton({ label, children, className, variant = 'outline', ...props }: IconButtonProps) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>

@@ -20,7 +20,10 @@ export function TooltipContent({ className, sideOffset = 6, ...props }: Componen
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         sideOffset={sideOffset}
-        className={cn('z-50 max-w-64 rounded-md bg-foreground px-3 py-1.5 text-sm text-background shadow-md', className)}
+        className={cn(
+          'z-50 max-w-64 rounded-lg border border-ink/20 bg-ink px-3 py-1.5 font-mono text-xs text-paper-card shadow-md',
+          className,
+        )}
         {...props}
       />
     </TooltipPrimitive.Portal>

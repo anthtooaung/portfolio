@@ -2,76 +2,402 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource-variable/inter";
 @plugin "@tailwindcss/typography";
+
+/* ==========================================================================
+   Custom Storybook Editorial Fonts (extracted from portfolio-prototype)
+   ========================================================================== */
+@font-face {
+  font-family: "Journal";
+  src: url("/fonts/journal-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Journal";
+  src: url("/fonts/journal-400-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Body";
+  src: url("/fonts/body-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Body";
+  src: url("/fonts/body-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @custom-variant dark (&:is(.dark *));
 
+/* Night-sky palette shared by the closing illustration band and footer. */
+.night-footer {
+  --paper: #1c3444;
+  --paper-card: #2d4b5b;
+  --ink: #f8f1d7;
+  --ink-soft: #d6e0df;
+  --ink-muted: #bdcecf;
+  --stream: #edda99;
+  --terracotta: #edda99;
+  --moss: #edda99;
+  --moss-dark: #fff2bd;
+  --moss-pale: #3b5966;
+  --border-soft: #496473;
+  --border-strong: #79939c;
+}
+
+/* One watercolor day: matching edge colors keep all five skies continuous. */
+.day-sky {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(to bottom, var(--sky-start), transparent 22%, transparent 76%, var(--sky-end)),
+    radial-gradient(ellipse at var(--sun-position) 25%, var(--sun-glow), transparent 52%),
+    radial-gradient(ellipse at 78% 38%, rgba(255, 253, 247, 0.5), transparent 55%),
+    linear-gradient(to bottom, var(--sky-start), var(--sky-middle) 50%, var(--sky-end));
+}
+
+/* Painted sky artwork replaces the geometric cloud silhouettes. The wash
+   fades at section edges, preserving the continuous time-of-day palette. */
+.day-sky::before,
+.night-landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/assets/watercolor-sky.png") center top / cover no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+.day-sky#home::before {
+  filter: sepia(0.25);
+}
+
+.day-sky#about::before {
+  transform: scaleX(-1);
+  background-position: center 25%;
+}
+
+.day-sky#experience::before {
+  filter: sepia(0.45);
+  background-position: center 60%;
+}
+
+.day-sky#content::before {
+  transform: scaleX(-1);
+  filter: sepia(0.25);
+  background-position: center 35%;
+}
+
+.night-landscape::before {
+  mix-blend-mode: soft-light;
+  filter: grayscale(1);
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 80%, transparent);
+}
+
+/* Reuse the painted sky in the sticky navigation, with a moonlit layer
+   fading in alongside its existing scroll-driven night palette. */
+.sky-navigation {
+  isolation: isolate;
+}
+
+.sky-navigation::before,
+.sky-navigation::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/assets/watercolor-sky.png") center 20% / cover no-repeat;
+}
+
+.sky-navigation::before {
+  mix-blend-mode: multiply;
+  opacity: calc(45% - var(--night-blend, 0%) * 0.45);
+  filter: sepia(0.25);
+  transition: filter 350ms ease;
+}
+
+.sky-navigation[data-sky-section="about"]::before {
+  filter: sepia(0);
+}
+
+.sky-navigation[data-sky-section="experience"]::before {
+  filter: sepia(0.45);
+}
+
+.sky-navigation::after {
+  mix-blend-mode: soft-light;
+  filter: grayscale(1);
+  opacity: calc(var(--night-blend, 0%) * 0.4);
+}
+
+/* Home: warm morning light opening into a pale blue sky. */
+.day-sky#home {
+  --sky-start: #f8f4e8;
+  --sky-middle: #f3e9cd;
+  --sky-end: #e4ece5;
+  --sun-position: 15%;
+  --sun-glow: rgba(232, 184, 56, 0.16);
+}
+
+/* About: the coolest, clearest part of the day. */
+.day-sky#about {
+  --sky-start: #e4ece5;
+  --sky-middle: #dce9e8;
+  --sky-end: #eae9d9;
+  --sun-position: 45%;
+  --sun-glow: rgba(255, 253, 224, 0.28);
+}
+
+/* Experience: afternoon sunlight warms the paper again. */
+.day-sky#experience {
+  --sky-start: #eae9d9;
+  --sky-middle: #f0e4c8;
+  --sky-end: #ead8c6;
+  --sun-position: 72%;
+  --sun-glow: rgba(232, 184, 56, 0.13);
+}
+
+/* Content: muted peach sunset fading toward blue-gray dusk. */
+.day-sky#content {
+  --sky-start: #ead8c6;
+  --sky-middle: #e5cec5;
+  --sky-end: #c8ced0;
+  --sun-position: 88%;
+  --sun-glow: rgba(181, 93, 53, 0.10);
+}
+
+.night-landscape {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(150px, 16vw, 210px);
+  background:
+    radial-gradient(ellipse 85% 130px at 15% 0%, #c8ced0 12%, transparent 100%),
+    radial-gradient(ellipse 75% 100px at 95% 0%, #c8ced0 8%, transparent 100%),
+    linear-gradient(to bottom, #c8ced0 0%, #a8b9bf 12%, #78939a 26%, #355665 48%, #1c3444 100%);
+}
+
+.night-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.night-moon {
+  position: absolute;
+  top: 28%;
+  right: 13%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #f7e9b4;
+  mask-image: radial-gradient(circle at 70% 30%, transparent 53%, #000 55%);
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 0 12px #f7e9b466);
+}
+
+.night-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff2c9;
+  box-shadow: 0 0 6px #fff2c980;
+  animation: night-twinkle 5s ease-in-out infinite alternate;
+}
+
+.night-star:nth-child(4n) {
+  width: 7px;
+  height: 7px;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.night-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ebed9b;
+  box-shadow: 0 0 9px 3px #e8e98e77, 0 0 25px 8px #e8e98e22;
+  animation: night-drift 6s ease-in-out infinite alternate;
+}
+
+@keyframes night-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.9; }
+}
+
+@keyframes night-drift {
+  from { transform: translate(0, 0); opacity: 0.35; }
+  to { transform: translate(12px, -18px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-star, .night-firefly { animation: none; }
+}
+
+/* Fixed navigation follows the day/night boundary at its viewport position. */
+header, .carry-path, .trail-section-node {
+  --paper: color-mix(in srgb, #1c3444 var(--night-blend, 0%), var(--day-sky-color, #f8f4e8));
+  --paper-card: color-mix(in srgb, #2d4b5b var(--night-blend, 0%), #fffdf7);
+  --ink: color-mix(in srgb, #f8f1d7 var(--night-blend, 0%), #2f261d);
+  --ink-soft: color-mix(in srgb, #d6e0df var(--night-blend, 0%), #594f43);
+  --ink-muted: color-mix(in srgb, #bdcecf var(--night-blend, 0%), #766c5e);
+  --moss: color-mix(in srgb, #edda99 var(--night-blend, 0%), #4d673f);
+  --moss-dark: color-mix(in srgb, #fff2bd var(--night-blend, 0%), #384e2d);
+  --moss-pale: color-mix(in srgb, #3b5966 var(--night-blend, 0%), #e3ead5);
+  --terracotta: color-mix(in srgb, #edda99 var(--night-blend, 0%), #b55d35);
+  --border-soft: color-mix(in srgb, #496473 var(--night-blend, 0%), #d5cfb9);
+  --border-strong: color-mix(in srgb, #79939c var(--night-blend, 0%), #b9b196);
+}
+
 @theme inline {
-    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-heading: var(--font-sans);
-    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  --font-serif: "Journal", Georgia, "Times New Roman", serif;
+  --font-heading: "Journal", Georgia, "Times New Roman", serif;
+  --font-sans: "Body", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  /* shadcn/ui semantic color mappings */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Watercolor Storybook palette utilities */
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-paper-card: var(--paper-card);
+  --color-paper-tint: var(--paper-tint);
+  --color-paper-amber: var(--paper-amber);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-moss: var(--moss);
+  --color-moss-dark: var(--moss-dark);
+  --color-moss-light: var(--moss-light);
+  --color-moss-pale: var(--moss-pale);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-pale: var(--terracotta-pale);
+  --color-dandelion: var(--dandelion);
+  --color-dandelion-pale: var(--dandelion-pale);
+  --color-stream: var(--stream);
+  --color-stream-pale: var(--stream-pale);
+  --color-chestnut: var(--chestnut);
+  --color-border-soft: var(--border-soft);
+  --color-border-strong: var(--border-strong);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Dark mode only — all theme tokens are dark values */
+/* ==========================================================================
+   Watercolor Storybook Theme Tokens
+   ========================================================================== */
 :root {
-    --background: oklch(0.15 0.01 75);
-    --foreground: oklch(0.93 0.01 75);
-    --card: oklch(0.20 0.015 75);
-    --card-foreground: oklch(0.93 0.01 75);
-    --popover: oklch(0.20 0.015 75);
-    --popover-foreground: oklch(0.93 0.01 75);
-    --primary: oklch(0.72 0.15 75);
-    --primary-foreground: oklch(0.15 0.01 75);
-    --secondary: oklch(0.22 0.02 75);
-    --secondary-foreground: oklch(0.88 0.02 75);
-    --muted: oklch(0.22 0.015 75);
-    --muted-foreground: oklch(0.60 0.03 75);
-    --accent: oklch(0.22 0.025 75);
-    --accent-foreground: oklch(0.88 0.02 75);
-    --destructive: oklch(0.704 0.191 22);
-    --border: oklch(0.30 0.02 75 / 50%);
-    --input: oklch(0.30 0.02 75 / 40%);
-    --ring: oklch(0.72 0.15 75);
-    --radius: 0.75rem;
+  /* Paper & Surface */
+  --paper: #f8f4e8;
+  --paper-warm: #f2ecda;
+  --paper-card: #fffdf7;
+  --paper-tint: #eaeed9;
+  --paper-amber: #f5ebd2;
+  --paper-dusk: #ebe8dc;
+
+  /* Ink & Typography */
+  --ink: #2f261d;
+  --ink-soft: #594f43;
+  --ink-muted: #766c5e;
+
+  /* Nature Palette */
+  --moss: #4d673f;
+  --moss-dark: #384e2d;
+  --moss-light: #7c9462;
+  --moss-pale: #e3ead5;
+  --terracotta: #b55d35;
+  --terracotta-pale: #f6e4d9;
+  --dandelion: #d89b28;
+  --dandelion-pale: #fbf0cf;
+  --stream: #4e6e7d;
+  --stream-pale: #dfeaee;
+  --chestnut: #8c5a37;
+
+  /* Borders & Shadows */
+  --border-soft: #d5cfb9;
+  --border-strong: #b9b196;
+  --shadow-ink: 4px 4px 0 #d9d3bc;
+  --shadow-ink-hover: 6px 6px 0 #c8c1a5;
+  --shadow-moss: 4px 4px 0 #384e2d;
+
+  /* shadcn/ui semantic tokens */
+  --background: #f8f4e8;
+  --foreground: #2f261d;
+  --card: #fffdf7;
+  --card-foreground: #2f261d;
+  --popover: #fffdf7;
+  --popover-foreground: #2f261d;
+  --primary: #4d673f;
+  --primary-foreground: #fffdf7;
+  --secondary: #e3ead5;
+  --secondary-foreground: #384e2d;
+  --muted: #f2ecda;
+  --muted-foreground: #594f43;
+  --accent: #fbf0cf;
+  --accent-foreground: #7c5210;
+  --destructive: #b55d35;
+  --border: #d5cfb9;
+  --input: #b9b196;
+  --ring: #4d673f;
+  --radius: 0.75rem;
 }
 
-/* Cursor blink animation */
+/* ==========================================================================
+   Animations
+   ========================================================================== */
 @keyframes cursor-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
 
-/* Stagger entrance animations */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -79,18 +405,371 @@
   }
 }
 
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.22); }
+  50% { box-shadow: 0 0 0 6px rgba(77, 103, 63, 0.08); }
+}
+
 @layer utilities {
   .animate-cursor-blink {
     animation: cursor-blink 1s step-end infinite;
   }
   .animate-fade-up {
-    animation: fade-up 0.5s ease-out forwards;
+    animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     opacity: 0;
+  }
+  .animate-gentle-float {
+    animation: gentle-float 6s ease-in-out infinite;
+  }
+  .animate-pulse-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
   }
   .animation-delay-100 { animation-delay: 100ms; }
   .animation-delay-200 { animation-delay: 200ms; }
   .animation-delay-300 { animation-delay: 300ms; }
   .animation-delay-400 { animation-delay: 400ms; }
+
+  /* Storybook decorative helpers */
+  .illustration {
+    user-select: none;
+  }
+
+  .shadow-ink {
+    box-shadow: var(--shadow-ink);
+  }
+
+  .shadow-ink-hover {
+    box-shadow: var(--shadow-ink-hover);
+  }
+
+  .rounded-organic {
+    border-radius: 18px 12px 20px 10px;
+  }
+
+  .rounded-storybook {
+    border-radius: 16px 10px 18px 12px;
+  }
+
+  .eyebrow-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--moss);
+  }
+
+  .eyebrow-label::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+    background: var(--moss-light);
+    border-radius: 2px;
+  }
+
+  .washi-tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 96px;
+    height: 24px;
+    background: rgba(216, 180, 108, 0.52);
+    border-left: 2px dotted rgba(140, 90, 55, 0.28);
+    border-right: 2px dotted rgba(140, 90, 55, 0.28);
+    backdrop-filter: blur(1px);
+    pointer-events: none;
+  }
+}
+
+/* ==========================================================================
+   Right-Side Full-Screen Ant Footprint Trail & Nature Trail Milestones
+   ========================================================================== */
+.carry-path {
+  position: fixed;
+  z-index: 35;
+  pointer-events: none;
+}
+
+/* Walked ant footprints trail (alternating left/right tiny prints) */
+.footprint-walked-line {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: calc(var(--carrier-size) / 2);
+  width: 12px;
+  height: 0;
+  transform: translateX(-50%);
+  background-image:
+    radial-gradient(ellipse 2.2px 3.2px at 3px 4px, #6e5233 75%, transparent 100%),
+    radial-gradient(ellipse 1.8px 2.4px at 3px 9px, #6e5233 70%, transparent 100%),
+    radial-gradient(ellipse 2.2px 3.2px at 9px 15px, #6e5233 75%, transparent 100%),
+    radial-gradient(ellipse 1.8px 2.4px at 9px 20px, #6e5233 70%, transparent 100%);
+  background-size: 12px 24px;
+  background-repeat: repeat-y;
+  opacity: 0.78;
+}
+
+/* Section milestone markers centered on the footprint line */
+.trail-section-node {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--paper-card);
+  color: var(--ink-muted);
+  box-shadow: 2px 2px 0 rgba(85, 64, 35, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.trail-section-node:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+  border-color: var(--moss);
+  background: var(--moss-pale);
+  color: var(--moss-dark);
+}
+
+/* A firefly beacon keeps Home visible even over the pale dusk transition. */
+.trail-section-node[data-section="home"][data-over-night="true"] {
+  background: #243e4c;
+  color: #fff2b5;
+  border-color: #eee79b;
+  box-shadow: 0 0 8px 2px #e8e98e66, 0 0 22px 5px #e8e98e30;
+}
+
+.trail-section-node[data-section="home"][data-over-night="true"] > svg {
+  filter: drop-shadow(0 0 3px #e8e98e99);
+}
+
+.trail-section-node[data-section="home"][data-over-night="true"] .trail-leaf-sprout {
+  background: #eee79b;
+  color: #243e4c;
+  border-color: #243e4c;
+}
+
+/* Tiny woodland leaf sprout badge on active/visited milestones */
+.trail-leaf-sprout {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--moss);
+  color: var(--paper);
+  border: 1.5px solid var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.3) rotate(-35deg);
+  transition:
+    opacity 260ms ease,
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 240ms ease;
+  pointer-events: none;
+}
+
+/* When the ant reaches & illuminates the milestone ("blooming") */
+.trail-section-node[data-state="blooming"] {
+  background: color-mix(in srgb, #3b5966 var(--night-blend, 0%), #fbf0cf);
+  border-color: var(--dandelion);
+  color: var(--moss-dark);
+  box-shadow: 2px 2px 0 rgba(140, 90, 55, 0.2);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.trail-section-node[data-state="blooming"] .trail-leaf-sprout {
+  opacity: 1;
+  background: var(--dandelion);
+  color: #2f261d;
+  transform: scale(1.05) rotate(0deg);
+}
+
+/* After the ant has visited and walked past the milestone ("sprouted") */
+.trail-section-node[data-state="sprouted"] {
+  background: var(--moss-pale);
+  border: 1.5px solid var(--moss);
+  color: var(--moss-dark);
+  box-shadow: 2px 2px 0 rgba(56, 78, 45, 0.18);
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.trail-section-node[data-state="sprouted"] .trail-leaf-sprout {
+  opacity: 1;
+  background: var(--moss);
+  color: var(--paper);
+  transform: scale(1) rotate(0deg);
+}
+
+/* Section title pill attached to the milestone circle (shown when active or hovered) */
+.trail-node-label {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-3px) scale(0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px 3px;
+  border-radius: 999px;
+  border: 1.2px solid #9f7d4d;
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: 1.5px 1.5px 0 rgba(85, 64, 35, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition:
+    opacity 220ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .trail-node-label {
+    padding: 4px 8px;
+  }
+}
+
+.trail-section-node[data-active="true"] .trail-node-label,
+.trail-section-node:hover .trail-node-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.trail-section-node[data-active="true"] .trail-node-label {
+  background: color-mix(in srgb, #3b5966 var(--night-blend, 0%), #fbf0cf);
+  border-color: var(--moss);
+  color: var(--moss-dark);
+}
+
+.carry-ant {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--carrier-size);
+  height: var(--carrier-size);
+  isolation: isolate;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 2;
+}
+
+.carry-ant canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .carry-path {
+    --carrier-size: clamp(60px, 10.5dvh, 72px);
+    top: calc(var(--trail-header, 68px) + 14px);
+    right: 6px;
+    bottom: 26px;
+    width: var(--carrier-size);
+  }
+}
+
+@media (max-width: 767px) {
+  .carry-path {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Base Styles & Watercolor Paper Grain
+   ========================================================================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(232, 184, 56, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 24%, rgba(124, 148, 98, 0.10), transparent 40%),
+      radial-gradient(circle at 20% 70%, rgba(181, 93, 53, 0.06), transparent 38%),
+      var(--paper);
+    color: var(--ink);
+  }
+
+  /* Subtle watercolor paper grain overlay */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' fill='%238c734b' opacity='0.28' filter='url(%23grain)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: #dce4be;
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
 }
 
 /* Respect reduced motion preference */
@@ -98,6 +777,8 @@
   html { scroll-behavior: auto; }
   .animate-cursor-blink,
   .animate-fade-up,
+  .animate-gentle-float,
+  .animate-pulse-dot,
   .animate-pulse,
   .animate-bounce {
     animation: none !important;
@@ -107,20 +788,11 @@
   }
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground antialiased;
-  }
-  html {
-    @apply font-sans scroll-smooth scroll-pt-32 sm:scroll-pt-20;
-  }
-}
-
 @media print {
   header, footer, .no-print {
+    display: none !important;
+  }
+  body::after {
     display: none !important;
   }
   body {
@@ -130,4 +802,136 @@
   a {
     text-decoration: underline !important;
   }
+}
+
+/* Scene-specific motion over the original hand-painted illustrations. */
+.illustration-scene {
+  position: relative;
+  aspect-ratio: 1;
+  isolation: isolate;
+  perspective: 900px;
+}
+.scene-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+  transition: transform 650ms ease;
+}
+.scene-effects {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.scene-particle, .scene-fly, .scene-firelight {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.scene-particle {
+  animation-duration: var(--speed);
+  animation-delay: var(--phase);
+  animation-iteration-count: infinite;
+}
+.scene-stream {
+  width: 10%;
+  height: 2.5%;
+  border: 1px solid #6a9fa899;
+  border-top-color: #f5fff7;
+  border-radius: 50%;
+  animation-name: scene-ripple;
+  animation-timing-function: ease-out;
+}
+.scene-rain {
+  width: 0.7%;
+  height: 3%;
+  border-radius: 70% 30% 65% 35%;
+  background: linear-gradient(#b5d3d233, #5994aaad);
+  box-shadow: inset -1px 0 #416b7a55;
+  animation-name: scene-rainfall;
+  animation-timing-function: linear;
+}
+.scene-campfire {
+  width: 1%;
+  height: 1.6%;
+  border-radius: 50%;
+  background: #ffd477;
+  box-shadow: 0 0 5px #df862f;
+  animation-name: scene-ember;
+  animation-timing-function: ease-out;
+}
+.scene-dream {
+  width: 2%;
+  height: 2%;
+  background: #fff3b9;
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0 50%, 38% 37%);
+  animation-name: scene-starlight;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+.scene-fly {
+  width: 1.5%;
+  height: 1.5%;
+  border-radius: 50%;
+  background: #f4f5af;
+  box-shadow: 0 0 5px 2px #e6ed9180, 0 0 12px 4px #e6ed9133;
+  animation: scene-flight 7s ease-in-out var(--phase) infinite;
+}
+.scene-fly::before, .scene-fly::after {
+  content: '';
+  position: absolute;
+  width: 120%;
+  height: 60%;
+  border-radius: 50%;
+  background: #f8f4e8aa;
+  top: -30%;
+  left: -80%;
+  transform: rotate(35deg);
+}
+.scene-fly::after { left: 60%; transform: rotate(-35deg); }
+.scene-firelight {
+  left: 58%;
+  top: 68%;
+  width: 20%;
+  height: 20%;
+  background: radial-gradient(ellipse, #ffd16866, #f3a14822 45%, transparent 70%);
+  mix-blend-mode: soft-light;
+  animation: scene-starlight 1.8s ease-in-out infinite alternate;
+}
+@keyframes scene-ripple {
+  from { transform: scale(0.5); opacity: 0.8; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+@keyframes scene-rainfall {
+  0% { transform: translate(4px, -12px) rotate(14deg); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.6; }
+  100% { transform: translate(-9px, 40px) rotate(14deg); opacity: 0; }
+}
+@keyframes scene-ember {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translate(var(--drift), -55px) scale(0.2); opacity: 0; }
+}
+@keyframes scene-starlight {
+  from { opacity: 0.25; transform: translateY(1px) scale(0.8); }
+  to { opacity: 0.95; transform: translateY(-2px) scale(1.15); }
+}
+@keyframes scene-flight {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0.5; }
+  35% { transform: translate3d(var(--drift), -16px, 15px) scale(1.15); opacity: 1; }
+  70% { transform: translate3d(-8px, 8px, 0) scale(0.7); opacity: 0.65; }
+}
+.illustration-scene[data-visible="false"] .scene-effects * {
+  animation-play-state: paused;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .illustration-scene:hover .scene-art { transform: rotateX(2deg) rotateY(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-effects { display: none; }
+  .scene-art { transition: none; }
 }

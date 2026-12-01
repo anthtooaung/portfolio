@@ -1,118 +1,168 @@
 import { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Download, ArrowSquareOut, Trophy, SquaresFour, GithubLogo, Sparkle, Code } from '@phosphor-icons/react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import {
+  ArrowLeft,
+  ArrowSquareOut,
+  Download,
+  Trophy,
+} from '@phosphor-icons/react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { IconButton } from '@/components/shared/IconButton';
 import { PdfViewer } from '@/components/shared/PdfViewer';
-import { getCertificates, getSkills, getCertificatesBySkill, type Certificate } from '@/lib/certs';
+import {
+  getCertificates,
+  getCertificatesBySkill,
+  getSkills,
+  type Certificate,
+} from '@/lib/certs';
 
 export function CertificatesPage() {
   const { skill } = useParams<{ skill: string }>();
+  const navigate = useNavigate();
   const [viewerCert, setViewerCert] = useState<Certificate | null>(null);
 
   const skills = getSkills();
   const activeSkill = skill ? skills.find((s) => s.slug === skill) : null;
   const certs = skill ? getCertificatesBySkill(skill) : getCertificates();
 
+  const handleTabChange = (value: string) => {
+    if (value === 'all') {
+      navigate('/certificates');
+    } else {
+      navigate(`/certificates/${value}`);
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-background py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-4">
-        {/* Back link */}
-        <IconButton label="Back to home" className="mb-8" asChild>
-          <Link to="/"><ArrowLeft aria-hidden="true" /></Link>
-        </IconButton>
+    <div className="py-14 md:py-20">
+      <div className="mx-auto max-w-[1120px] px-6">
+        <Button variant="outline" size="sm" asChild className="mb-8">
+          <Link to="/">
+            <ArrowLeft weight="bold" aria-hidden="true" />
+            Back to Home
+          </Link>
+        </Button>
 
         {/* Header */}
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary font-medium mb-4">
-            <Trophy weight="bold" className="size-3.5" />
-            {activeSkill ? activeSkill.name : 'Certificates'}
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">
+          <Badge variant="dandelion" className="mb-4">
+            <Trophy weight="bold" className="size-3.5" aria-hidden="true" />
+            {activeSkill ? activeSkill.name : 'Verified Milestones'}
+          </Badge>
+          <h1 className="font-serif text-[clamp(2.2rem,4.5vw,3.3rem)] font-bold leading-[1.1] text-ink">
             {activeSkill ? `${activeSkill.name} Certificates` : 'My Certificates'}
           </h1>
-          <p className="text-muted-foreground max-w-lg">
+          <p className="mt-3 max-w-lg text-[1.02rem] leading-[1.75] text-ink-soft">
             {activeSkill
               ? `View and download my ${activeSkill.name} certifications.`
               : 'View and download my professional certifications.'}
           </p>
         </div>
 
-        <nav aria-label="Filter certificates by skill" className="mb-8 flex flex-wrap gap-2">
-          <IconButton label="All certificates" variant={!skill ? 'default' : 'outline'} asChild>
-            <Link to="/certificates" aria-current={!skill ? 'page' : undefined}>
-              <SquaresFour aria-hidden="true" />
-            </Link>
-          </IconButton>
-          {skills.map((item) => {
-            const Icon = item.slug === 'git-github' ? GithubLogo : item.slug === 'anthropic' ? Sparkle : Code;
-            return (
-              <IconButton key={item.slug} label={`${item.name} certificates`} variant={skill === item.slug ? 'default' : 'outline'} asChild>
-                <Link to={`/certificates/${item.slug}`} aria-current={skill === item.slug ? 'page' : undefined}>
-                  <Icon aria-hidden="true" />
-                </Link>
-              </IconButton>
-            );
-          })}
-        </nav>
+        {/* Skill Filter Tabs (Radix Tabs) */}
+        <div className="mb-8">
+          <Tabs value={skill ?? 'all'} onValueChange={handleTabChange}>
+            <TabsList aria-label="Filter certificates by skill">
+              <TabsTrigger value="all">All Certificates</TabsTrigger>
+              {skills.map((item) => (
+                <TabsTrigger key={item.slug} value={item.slug}>
+                  {item.name}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
 
         {/* Certificate grid */}
         {certs.length === 0 ? (
-          <div className="text-center py-16 text-muted-foreground text-sm">
+          <Card className="p-12 text-center text-sm text-ink-soft">
             No certificates found for this skill.
-          </div>
+          </Card>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {certs.map((cert) => (
-              <Card
-                key={cert.id}
-                className="group rounded-xl border bg-card p-3 flex flex-col hover:border-primary/30 hover:bg-card/80 transition-all duration-200"
-              >
-                {/* PDF Preview */}
-                <div className="mb-3 aspect-[4/3] w-full overflow-hidden rounded-lg border bg-muted">
-                  <object
-                    data={cert.pdf}
-                    type="application/pdf"
-                    className="w-full h-full"
-                    aria-label={cert.title}
-                    tabIndex={-1}
-                  >
-                    <div className="w-full h-full flex items-center justify-center text-muted-foreground text-xs p-2 text-center">
-                      {cert.title}
-                    </div>
-                  </object>
-                </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {certs.map((cert) => {
+              const skillMeta = skills.find((s) => s.slug === cert.skill);
+              const badgeVariant =
+                cert.skill === 'anthropic'
+                  ? 'terracotta'
+                  : cert.skill === 'git-github'
+                    ? 'stream'
+                    : 'default';
 
-                {/* Certificate name */}
-                <h2 className="text-sm font-semibold truncate mb-3">{cert.title}</h2>
+              return (
+                <Card
+                  key={cert.id}
+                  className="group flex flex-col p-4 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-ink-hover"
+                >
+                  {/* PDF Preview */}
+                  <div className="mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg border border-border-soft bg-paper-warm">
+                    <object
+                      data={cert.pdf}
+                      type="application/pdf"
+                      className="size-full"
+                      aria-label={cert.title}
+                      tabIndex={-1}
+                    >
+                      <div className="flex size-full items-center justify-center p-3 text-center text-xs text-ink-muted">
+                        {cert.title}
+                      </div>
+                    </object>
+                  </div>
 
-                {/* Action buttons */}
-                <div className="flex items-center gap-2 mt-auto">
-                  <IconButton label={`Open ${cert.title}`} variant="outline" onClick={() => setViewerCert(cert)}>
-                    <ArrowSquareOut aria-hidden="true" />
-                  </IconButton>
-                  <IconButton label={`Download ${cert.title}`} variant="default" asChild>
-                    <a href={cert.pdf} download><Download aria-hidden="true" /></a>
-                  </IconButton>
-                </div>
-              </Card>
-            ))}
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <Badge variant={badgeVariant}>
+                      {skillMeta?.name || cert.skill}
+                    </Badge>
+                    <span className="font-mono text-xs text-ink-muted">
+                      {cert.issuedDate}
+                    </span>
+                  </div>
+
+                  <h2 className="mb-4 truncate font-serif text-lg font-bold text-ink">
+                    {cert.title}
+                  </h2>
+
+                  <div className="mt-auto flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setViewerCert(cert)}
+                    >
+                      <ArrowSquareOut weight="bold" aria-hidden="true" />
+                      Open
+                    </Button>
+                    <IconButton
+                      label={`Download ${cert.title}`}
+                      variant="default"
+                      className="size-9"
+                      asChild
+                    >
+                      <a href={cert.pdf} download>
+                        <Download aria-hidden="true" weight="bold" />
+                      </a>
+                    </IconButton>
+                  </div>
+                </Card>
+              );
+            })}
           </div>
         )}
 
-        {/* Footer note */}
-        <p className="mt-10 text-center text-xs text-muted-foreground">
+        <p className="mt-10 text-center font-mono text-xs text-ink-muted">
           {certs.length} certificate{certs.length !== 1 ? 's' : ''} total
         </p>
       </div>
 
-      {/* PDF Viewer Modal */}
       <PdfViewer
         src={viewerCert?.pdf ?? ''}
         title={viewerCert?.title ?? ''}
         open={viewerCert !== null}
-        onOpenChange={(open) => { if (!open) setViewerCert(null); }}
+        onOpenChange={(open) => {
+          if (!open) setViewerCert(null);
+        }}
       />
     </div>
   );

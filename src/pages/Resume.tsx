@@ -1,7 +1,18 @@
 import { useState, type ElementType } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Download, ArrowSquareOut, FileText, GraduationCap, Briefcase, GearSix, Trophy } from '@phosphor-icons/react';
-import { IconButton } from '@/components/shared/IconButton';
+import {
+  ArrowLeft,
+  ArrowSquareOut,
+  Briefcase,
+  Download,
+  FileText,
+  GearSix,
+  GraduationCap,
+  Trophy,
+} from '@phosphor-icons/react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PdfViewer } from '@/components/shared/PdfViewer';
 import { getSection } from '@/lib/markdown';
 
@@ -34,77 +45,96 @@ export function ResumePage() {
   const pdf = resume.meta.pdf ? String(resume.meta.pdf) : null;
   const sections = (resume.meta.sections as ResumeSection[]) || [];
 
-
   return (
-    <div className="min-h-screen bg-background py-20 md:py-28">
-      <div className="max-w-4xl mx-auto px-4">
-        {/* Back link */}
-        <IconButton label="Back to home" className="mb-8" asChild>
-          <Link to="/"><ArrowLeft aria-hidden="true" /></Link>
-        </IconButton>
+    <div className="py-14 md:py-20">
+      <div className="mx-auto max-w-[1120px] px-6">
+        <Button variant="outline" size="sm" asChild className="mb-8">
+          <Link to="/">
+            <ArrowLeft weight="bold" aria-hidden="true" />
+            Back to Home
+          </Link>
+        </Button>
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+        <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/20 bg-primary/5 text-xs text-primary font-medium mb-4">
-              <FileText weight="bold" className="size-3.5" />
-              Resume
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">{title}</h1>
+            <Badge variant="dandelion" className="mb-4">
+              <FileText weight="bold" className="size-3.5" aria-hidden="true" />
+              Journal &amp; Résumé
+            </Badge>
+            <h1 className="font-serif text-[clamp(2.2rem,4.5vw,3.3rem)] font-bold leading-[1.1] text-ink">
+              {title}
+            </h1>
             {subtitle && (
-              <p className="text-muted-foreground max-w-lg">{subtitle}</p>
+              <p className="mt-3 max-w-xl text-[1.02rem] leading-[1.75] text-ink-soft">
+                {subtitle}
+              </p>
             )}
           </div>
 
-          {/* PDF actions */}
           {pdf && (
-            <div className="flex items-center gap-2 shrink-0">
-              <IconButton label="View résumé PDF" variant="outline" onClick={() => setPdfOpen(true)}>
-                <ArrowSquareOut aria-hidden="true" />
-              </IconButton>
-              <IconButton label="Download résumé PDF" variant="default" asChild>
-                <a href={pdf} download><Download aria-hidden="true" /></a>
-              </IconButton>
+            <div className="flex shrink-0 items-center gap-3">
+              <Button variant="outline" onClick={() => setPdfOpen(true)}>
+                <ArrowSquareOut weight="bold" aria-hidden="true" />
+                View PDF
+              </Button>
+              <Button asChild>
+                <a href={pdf} download>
+                  <Download weight="bold" aria-hidden="true" />
+                  Download
+                </a>
+              </Button>
             </div>
           )}
         </div>
 
         {/* Resume sections */}
-        <div className="space-y-8">
+        <div className="space-y-10">
           {sections.map((section, i) => {
             const Icon = SECTION_ICONS[section.heading || ''] || Briefcase;
             return (
-              <section key={i} className="rounded-xl border bg-card p-6">
-                <div className="flex items-center gap-2 mb-5">
-                  <Icon weight="bold" className="size-5 text-primary" />
-                  <h2 className="text-lg font-bold tracking-tight">{section.heading}</h2>
+              <section key={i}>
+                <div className="mb-5 flex items-center gap-2.5">
+                  <span className="inline-flex size-8 items-center justify-center rounded-lg bg-moss-pale text-moss-dark">
+                    <Icon weight="bold" className="size-4.5" aria-hidden="true" />
+                  </span>
+                  <h2 className="font-serif text-2xl font-bold text-ink">
+                    {section.heading}
+                  </h2>
                 </div>
 
-                <div className="space-y-5">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   {section.items?.map((item, j) => (
-                    <div key={j} className="relative pl-5 border-l-2 border-border">
-                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 mb-1.5">
-                      <div>
-                        <h3 className="text-sm font-semibold">{item.title}</h3>
-                        {item.organization && (
-                          <span className="text-xs text-muted-foreground">{item.organization}</span>
+                    <Card
+                      key={j}
+                      className="flex flex-col hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-ink-hover"
+                    >
+                      <CardHeader className="pb-2">
+                        {item.period && (
+                          <Badge variant="default" className="mb-2 self-start">
+                            {item.period}
+                          </Badge>
                         )}
-                      </div>
-                      {item.period && (
-                        <span className="text-xs text-muted-foreground font-mono shrink-0">{item.period}</span>
-                      )}
-                      </div>
+                        <CardTitle className="text-[1.32rem]">
+                          {item.title}
+                        </CardTitle>
+                        {item.organization && (
+                          <p className="text-[0.9rem] font-semibold text-terracotta">
+                            {item.organization}
+                          </p>
+                        )}
+                      </CardHeader>
+
                       {item.details && item.details.length > 0 && (
-                        <ul className="mt-2 space-y-1">
-                          {item.details.map((detail, k) => (
-                            <li key={k} className="text-xs text-muted-foreground leading-relaxed flex items-start gap-2">
-                              <span className="size-1 rounded-full bg-primary/40 mt-1.5 shrink-0" />
-                              {detail}
-                            </li>
-                          ))}
-                        </ul>
+                        <CardContent className="pt-2">
+                          <ul className="list-disc space-y-2 pl-4.5 text-[0.92rem] leading-relaxed text-ink-soft marker:text-moss">
+                            {item.details.map((detail, k) => (
+                              <li key={k}>{detail}</li>
+                            ))}
+                          </ul>
+                        </CardContent>
                       )}
-                    </div>
+                    </Card>
                   ))}
                 </div>
               </section>
@@ -112,13 +142,11 @@ export function ResumePage() {
           })}
         </div>
 
-        {/* Footer note */}
-        <p className="mt-10 text-center text-xs text-muted-foreground">
+        <p className="mt-12 text-center font-mono text-xs text-ink-muted">
           Last updated — {new Date().getFullYear()}
         </p>
       </div>
 
-      {/* PDF Viewer modal */}
       {pdf && (
         <PdfViewer
           src={pdf}
