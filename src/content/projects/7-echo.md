@@ -1,6 +1,7 @@
 ---
 title: "7 Echo"
 badge: "NASA Space Apps"
+category: "Web & AI"
 kicker: "NASA Space Apps Challenge · Team DevVerse"
 tone: "clay"
 date: "2025-10-01"

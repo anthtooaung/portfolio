@@ -29,6 +29,12 @@ export function Footer() {
   const githubSocial = contact.socials.find(
     (s) => s.name.toLowerCase() === 'github',
   );
+  const telegramSocial = contact.socials.find(
+    (s) => s.name.toLowerCase() === 'telegram',
+  );
+  const linkedinSocial = contact.socials.find(
+    (s) => s.name.toLowerCase() === 'linkedin',
+  );
 
   const handleCopyEmail = async () => {
     try {
@@ -148,25 +154,33 @@ export function Footer() {
                       </a>
                     )}
 
-                    <Link
-                      to="/resume"
-                      className="inline-flex items-center gap-1 py-1 text-[0.86rem] font-bold text-ink-soft transition-colors hover:text-stream"
-                    >
-                      Resume
-                      <ArrowUpRight weight="bold" className="size-3.5" aria-hidden="true" />
-                    </Link>
+                    {telegramSocial && (
+                      <a
+                        href={telegramSocial.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 py-1 text-[0.86rem] font-bold text-ink-soft transition-colors hover:text-stream"
+                      >
+                        Telegram
+                        <ArrowUpRight weight="bold" className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
 
-                    <Link
-                      to="/certificates"
-                      className="inline-flex items-center gap-1 py-1 text-[0.86rem] font-bold text-ink-soft transition-colors hover:text-stream"
-                    >
-                      Certificates
-                      <ArrowUpRight weight="bold" className="size-3.5" aria-hidden="true" />
-                    </Link>
+                    {linkedinSocial && (
+                      <a
+                        href={linkedinSocial.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 py-1 text-[0.86rem] font-bold text-ink-soft transition-colors hover:text-stream"
+                      >
+                        LinkedIn
+                        <ArrowUpRight weight="bold" className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
 
                   <p className="mt-3.5 font-mono text-[0.74rem] text-ink-muted">
-                    UTC+6:30 · EN / MY / JP (N3) · Usually replies within 24h
+                    EN / MY / JP (N3) · Usually replies within 24h
                   </p>
                 </div>
               </div>

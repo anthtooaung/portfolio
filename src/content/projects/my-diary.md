@@ -1,6 +1,7 @@
 ---
 title: "My Diary"
 badge: "AI Product"
+category: "Web & AI"
 kicker: "AI Product · Full-Stack Web App"
 tone: "moss"
 date: "2025-07-01"

@@ -37,7 +37,7 @@ function DialogOverlay({
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-ink/50 backdrop-blur-[4px] duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 isolate z-50 bg-ink/42 backdrop-blur-[7px] duration-200 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
         className
       )}
       {...props}
@@ -59,7 +59,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "watercolor-note fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[20px_14px_22px_14px] border-2 border-ink bg-paper-card p-7 text-ink shadow-[8px_8px_0_rgba(47,38,29,0.25)] duration-200 outline-none sm:max-w-xl data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[14px_26px_18px_14px] border border-border-soft bg-paper-card p-7 text-ink shadow-[0_28px_64px_-20px_rgba(34,28,22,0.34),0_6px_20px_-8px_rgba(34,28,22,0.14)] duration-200 outline-none sm:max-w-xl data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...props}
@@ -70,7 +70,7 @@ function DialogContent({
             <Button
               variant="outline"
               size="icon-sm"
-              className="absolute top-4 right-4 bg-paper text-ink-soft shadow-none hover:bg-terracotta-pale hover:text-terracotta hover:border-terracotta hover:translate-x-0 hover:translate-y-0 hover:shadow-none"
+              className="absolute top-4 right-4 rounded-full border-border-strong/70 bg-paper-card/85 text-ink-soft shadow-none hover:bg-paper-card hover:text-terracotta hover:border-terracotta hover:translate-x-0 hover:translate-y-0 hover:shadow-none"
             >
               <XIcon weight="bold" />
               <span className="sr-only">Close</span>

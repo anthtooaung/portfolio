@@ -1,6 +1,7 @@
 ---
 title: "Porsche Management System"
 badge: "Desktop MVC"
+category: "Desktop"
 kicker: "Academic Systems · Desktop MVC"
 tone: "gold"
 date: "2024-11-01"

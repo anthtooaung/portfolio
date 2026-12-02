@@ -1,6 +1,7 @@
 ---
 title: "SiteSphere"
 badge: "Open Source"
+category: "Open Source"
 kicker: "Open Source · Full-Stack Platform"
 tone: "stream"
 date: "2025-04-01"
