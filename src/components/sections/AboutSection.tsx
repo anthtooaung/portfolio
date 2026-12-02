@@ -57,7 +57,7 @@ export function AboutSection() {
             width={1024} height={1024} loading="lazy"
             className="illustration"
           />
-          <figcaption className="font-hand text-moss">
+          <figcaption className="illustration-caption">
             &ldquo;There&apos;s always something to learn along the way.&rdquo;
           </figcaption>
         </figure>

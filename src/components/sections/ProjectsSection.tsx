@@ -79,8 +79,6 @@ export function ProjectsSection() {
               Explore the story, watch a walkthrough, or browse the slides.
             </p>
           </div>
-          <img src="/assets/ant-campfire.png" alt="An ant sharing stories beside a campfire"
-            width={1024} height={1024} loading="lazy" className="illustration project-gallery-art" />
         </div>
 
         <div className="project-gallery">

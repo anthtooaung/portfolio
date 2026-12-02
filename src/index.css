@@ -1320,19 +1320,39 @@ header, .carry-path, .trail-section-node {
 .hero-figure, .hero-art-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
 .hero-art-wrap { position: relative; width: min(100%, 500px, 60svh); margin-block: -14px; }
 .hero-art { display: block; width: 100%; height: auto; max-height: 60svh; object-fit: contain; }
+/* Weathered stone plaques keep handwritten captions legible in every sky. */
+.illustration-caption {
+  position: relative;
+  width: fit-content;
+  max-width: min(calc(100% - 24px), 340px);
+  margin: 8px auto 0;
+  padding: 10px 22px;
+  border: 1px solid #979b89;
+  border-bottom: 3px solid #858b79;
+  border-radius: 24px 17px 27px 19px / 17px 23px 16px 21px;
+  background:
+    url("/assets/stone-grain.svg") center / 150px 150px,
+    radial-gradient(ellipse at 18% 15%, #f2f0e5a6, transparent 55%),
+    radial-gradient(ellipse at 90% 85%, #929a8152, transparent 48%),
+    linear-gradient(165deg, #e5e5d8, #cdd1c1 70%, #bdc3b0);
+  color: #34462f;
+  box-shadow: inset 0 2px 1px #ffffffa6, inset 0 -2px 3px #747d6333,
+    1px 4px 0 #747d6370, 2px 7px 10px #17232d25;
+  text-shadow: 0 1px 0 #ffffff8c;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  transform: rotate(-4deg);
+}
 .hero-caption {
   position: absolute;
   right: 4%;
   bottom: 2%;
-  max-width: 95%;
+  max-width: 92%;
   margin: 0;
-  padding: clamp(5px, 0.9svh, 8px) clamp(12px, 1.4vw, 16px);
-  font-size: clamp(0.95rem, 1.9svh, 1.125rem);
-  transform: rotate(-5deg);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px 10px 13px 11px;
-  background: #fffdf7;
-  box-shadow: 2px 3px 5px #594f4312;
 }
 .hero-notes { padding-top: clamp(4px, 0.9svh, 10px); }
 .hero-notes .hero-credentials { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1358,7 +1378,6 @@ header, .carry-path, .trail-section-node {
   .hero-figure { grid-row: 1; }
   .hero-art-wrap { width: min(100%, 320px, 45svh); }
   .hero-art { width: 100%; height: auto; }
-  .hero-caption { font-size: 1rem; }
   .hero-copy { text-align: center; }
   .hero-heading { font-size: 36px; margin-bottom: 10px; }
   .hero-intro { margin-inline: auto; }
@@ -1375,7 +1394,6 @@ header, .carry-path, .trail-section-node {
 .about-story-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(28px, 4vw, 52px); align-items: center; align-content: center; min-height: 0; }
 .about-story-art { margin: 0; text-align: center; min-height: 0; }
 .about-story-art img { width: min(100%, 500px, 60svh); height: auto; margin-inline: auto; object-fit: contain; }
-.about-story-art figcaption { max-width: 320px; margin: 4px auto 0; font-size: 1.25rem; line-height: 1.35; font-weight: 700; transform: rotate(-2deg); }
 .about-story-copy h2 { font-size: clamp(1.95rem, 3.3vw, 2.7rem); line-height: 1.1; }
 .about-story-intro { margin-top: 12px; font-size: 0.96rem; line-height: 1.62; }
 .about-notebook { margin-top: 20px; }
@@ -1633,12 +1651,11 @@ header, .carry-path, .trail-section-node {
 /* Project collection: painted covers and readable paper notes, up to three across. */
 .project-gallery-heading {
   display: grid;
-  grid-template-columns: 1fr 190px;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 32px;
   margin-bottom: 28px;
 }
-.project-gallery-art { width: 190px; height: 160px; object-fit: contain; }
 .project-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .project-showcase {
   --project-accent: var(--terracotta);
@@ -1737,7 +1754,6 @@ header, .carry-path, .trail-section-node {
 @media (max-width: 600px) {
   .project-gallery { grid-template-columns: 1fr; }
   .project-gallery-heading { grid-template-columns: 1fr; gap: 12px; }
-  .project-gallery-art { display: none; }
   .project-cover { height: 175px; }
 }
 @media (prefers-reduced-motion: reduce) { .project-showcase { transition: none; } .project-showcase:hover { transform: none; } }

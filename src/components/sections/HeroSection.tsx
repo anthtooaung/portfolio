@@ -70,7 +70,7 @@ export function HeroSection() {
                 fetchPriority="high"
                 className="hero-art illustration"
               />
-              <figcaption className="hero-caption font-hand px-3 py-1 text-[1.125rem] font-bold leading-tight text-moss">
+              <figcaption className="illustration-caption hero-caption">
                 One little step at a time.
               </figcaption>
             </div>

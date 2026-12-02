@@ -74,7 +74,7 @@ export function Footer() {
                   loading="lazy"
                   className="illustration h-auto w-full object-contain"
                 />
-                <figcaption className="mt-1 max-w-[350px] -rotate-2 font-hand text-[1.18rem] font-bold leading-[1.35] text-stream">
+                <figcaption className="illustration-caption">
                   &ldquo;Even the quietest nights hold the spark for tomorrow&apos;s build.&rdquo;
                 </figcaption>
               </figure>
