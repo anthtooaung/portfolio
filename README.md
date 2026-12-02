@@ -57,3 +57,27 @@ The prototype preserves the woodland design and icon-based controls. The product
 - The current frontmatter parser supports a limited YAML subset; it does not fully support nested résumé sections. Review that parser before expanding structured content.
 
 Local AI tooling, planning state, credentials, dependencies, and build/test output are ignored by Git. Obsolete planning documents and unused starter files have been removed; committed versions remain available in Git history.
+
+### Project gallery media
+
+The project gallery supports any number of entries, with three cards per row on
+large screens, two on tablets, and one on phones. Each project Markdown file in
+`src/content/projects/` can include these optional frontmatter fields:
+
+```yaml
+image: "/projects/my-project-cover.webp"
+youtube: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
+presentation: "/projects/my-project-slides.pptx"
+demo: "https://your-demo.example"
+repo: "https://github.com/your-account/your-project"
+```
+
+Put local images and presentations in `public/projects/`. The presentation field
+also accepts a hosted presentation URL. PowerPoint links open the file (which the
+browser may download); they are not embedded slide viewers. Video links open
+YouTube. Only populated resource links are shown, on both cards and the details
+dialog. Without an image, the card uses a watercolor cover with its project badge.
+
+New project Markdown files must also be imported and added to the `modules` map
+in `src/lib/markdown.ts`, matching the existing project entries. Projects are
+sorted newest first by their `date` metadata.

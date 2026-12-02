@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { List, X } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
@@ -19,13 +19,11 @@ const SECTION_IDS = SECTION_LINKS.map((s) => s.id);
 
 export function Header() {
   const { pathname } = useLocation();
-  const activeSection = useScrollSpy(SECTION_IDS, pathname);
+  const activeSection = useScrollSpy(SECTION_IDS, pathname, {
+    syncHash: pathname === '/',
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [atTop, setAtTop] = useState(true);
-
-  const navRef = useRef<HTMLDivElement>(null);
-  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const [underline, setUnderline] = useState({ left: 0, width: 0, ready: false });
 
   useEffect(() => {
     const onScroll = () => setAtTop(window.scrollY <= 8);
@@ -35,30 +33,6 @@ export function Header() {
   }, [pathname]);
 
   const activeKey = pathname === '/' ? `#${activeSection}` : '';
-
-  const updateUnderline = () => {
-    const el = linkRefs.current[activeKey];
-    if (!el || !el.offsetWidth) {
-      setUnderline((prev) => ({ ...prev, ready: false }));
-      return;
-    }
-    setUnderline({ left: el.offsetLeft, width: el.offsetWidth, ready: true });
-  };
-
-  useLayoutEffect(() => {
-    updateUnderline();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeKey]);
-
-  useEffect(() => {
-    const onResize = () => updateUnderline();
-    window.addEventListener('resize', onResize);
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(onResize);
-    }
-    return () => window.removeEventListener('resize', onResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeKey]);
 
   const closeMobile = () => setMobileOpen(false);
 
@@ -89,37 +63,17 @@ export function Header() {
           </span>
         </Link>
 
-        {/* Desktop editorial links with sliding ink underline */}
-        <div ref={navRef} className="relative hidden items-center gap-6.5 md:flex">
-          <span
-            aria-hidden="true"
-            className={cn(
-              'pointer-events-none absolute -bottom-1 left-0 h-[2px] rounded-full bg-moss transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-              underline.ready ? 'opacity-100' : 'opacity-0',
-            )}
-            style={{
-              width: `${underline.width}px`,
-              transform: `translateX(${underline.left}px)`,
-            }}
-          />
-
+        {/* Cloud navigation follows the shared day/night palette. */}
+        <div className="hidden items-center gap-4 md:flex">
           {SECTION_LINKS.map(({ id, label }) => {
             const key = `#${id}`;
             const active = activeKey === key;
             return (
               <Link
                 key={id}
-                ref={(node) => {
-                  linkRefs.current[key] = node;
-                }}
                 to={`/#${id}`}
                 aria-current={active ? 'location' : undefined}
-                className={cn(
-                  'relative whitespace-nowrap px-0.5 py-1.5 text-[0.92rem] transition-colors duration-200',
-                  active
-                    ? 'font-semibold text-moss-dark'
-                    : 'font-medium text-ink-soft hover:text-ink',
-                )}
+                className="storybook-nav-link whitespace-nowrap px-3.5 py-2 text-[0.92rem] font-semibold"
               >
                 {label}
               </Link>
@@ -170,12 +124,8 @@ export function Header() {
                   key={id}
                   to={`/#${id}`}
                   onClick={closeMobile}
-                  className={cn(
-                    'rounded-lg px-3 py-2.5 text-[0.94rem] transition-colors',
-                    active
-                      ? 'bg-moss-pale font-semibold text-moss-dark'
-                      : 'font-medium text-ink-soft hover:bg-moss-pale/60 hover:text-moss-dark',
-                  )}
+                  aria-current={active ? 'location' : undefined}
+                  className="storybook-nav-link px-3 py-2.5 text-[0.94rem] font-semibold"
                 >
                   {label}
                 </Link>

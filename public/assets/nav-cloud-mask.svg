@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" preserveAspectRatio="none">
+  <defs>
+    <filter id="paint" x="-15%" y="-25%" width="130%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="3" seed="12" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+    <radialGradient id="wash">
+      <stop offset="0.55" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#paint)" fill="url(#wash)">
+    <path d="M24 64C8 64 6 52 16 45C12 35 24 27 37 30C38 17 55 13 68 20C78 7 102 10 109 23C124 15 142 23 143 35C161 31 174 43 165 53C177 63 155 69 139 66C115 73 95 66 77 70C57 66 40 72 24 64Z"/>
+  </g>
+</svg>

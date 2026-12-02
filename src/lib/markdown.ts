@@ -20,6 +20,8 @@ import sevenEchoRaw from '../content/projects/7-echo.md?raw';
 import myDiaryRaw from '../content/projects/my-diary.md?raw';
 import siteSphereRaw from '../content/projects/sitesphere.md?raw';
 import porscheRaw from '../content/projects/porsche-management.md?raw';
+import mhatTanRaw from '../content/projects/mhat-tan.md?raw';
+import quizClashRaw from '../content/projects/quizclash.md?raw';
 import resumeRaw from '../content/resume.md?raw';
 
 const modules: Record<string, string> = {
@@ -31,6 +33,8 @@ const modules: Record<string, string> = {
   './content/projects/my-diary.md': myDiaryRaw,
   './content/projects/sitesphere.md': siteSphereRaw,
   './content/projects/porsche-management.md': porscheRaw,
+  './content/projects/mhat-tan.md': mhatTanRaw,
+  './content/projects/quizclash.md': quizClashRaw,
   './content/resume.md': resumeRaw,
 };
 

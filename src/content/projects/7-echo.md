@@ -6,7 +6,8 @@ tone: "clay"
 date: "2025-10-01"
 summary: "Bilingual (EN/MY) interactive map visualizing 2025 Myanmar earthquake satellite data and before/after imagery."
 tags: ["React", "TypeScript", "Python"]
-repo: "https://github.com/anthtooaung"
+repo: "https://github.com/Nasa-Space-Hackathon"
+youtube: "https://youtu.be/lc3jdcmTCck"
 ---
 
 Built an interactive bilingual (English/Burmese) platform with Team DevVerse using React, TypeScript, and Python to visualize 2025 Myanmar earthquake satellite data and before-and-after imagery so affected communities and responders can explore impact zones clearly.

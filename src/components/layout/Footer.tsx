@@ -63,7 +63,7 @@ export function Footer() {
           </div>
 
           <div className="contact-stage-wrap relative z-10 mx-auto flex w-full max-w-[1120px] flex-1 items-center px-6 md:pl-10 md:pr-20">
-            <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div className="contact-layout grid w-full grid-cols-1 items-center gap-8 lg:gap-12">
               {/* Left: Sleeping Acorn Illustration + Italic Quote */}
               <figure className="contact-footer-art mx-auto flex flex-col items-center text-center">
                 <img
@@ -80,7 +80,7 @@ export function Footer() {
               </figure>
 
               {/* Right: Contact Copy + Dark Contact Card */}
-              <div className="min-w-0">
+              <div className="contact-copy min-w-0">
                 <span className="eyebrow-label mb-2 text-stream before:bg-stream/60">
                   Contact · End of the Trail
                 </span>

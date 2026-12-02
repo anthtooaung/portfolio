@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { ArrowSquareOut, ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
+import { ArrowSquareOut, GithubLogo, PlayCircle, Presentation, BookOpen, Code } from '@phosphor-icons/react';
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,22 @@ function getProjectTone(raw: unknown, index: number): ProjectTone {
   return valid[index % valid.length];
 }
 
+// Only render resources that have an actual web URL or local file path.
+function resourceUrl(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const url = value.trim();
+  return /^(https?:\/\/|\/(?!\/))/i.test(url) ? url : null;
+}
+
+function projectResources(project: ProjectFile) {
+  return [
+    { label: 'Watch video', url: resourceUrl(project.meta.youtube), Icon: PlayCircle },
+    { label: 'View slides', url: resourceUrl(project.meta.presentation), Icon: Presentation },
+    { label: 'Live demo', url: resourceUrl(project.meta.demo), Icon: ArrowSquareOut },
+    { label: 'Source code', url: resourceUrl(project.meta.repo), Icon: GithubLogo },
+  ].filter((resource) => resource.url !== null);
+}
+
 export function ProjectsSection() {
   const projects = getProjects();
   const [selected, setSelected] = useState<ProjectFile | null>(null);
@@ -39,8 +55,7 @@ export function ProjectsSection() {
   const selectedTags = Array.isArray(selected?.meta.tags)
     ? (selected.meta.tags as string[])
     : [];
-  const selectedDemo = selected?.meta.demo ? String(selected.meta.demo) : null;
-  const selectedRepo = selected?.meta.repo ? String(selected.meta.repo) : null;
+  const selectedResources = selected ? projectResources(selected) : [];
 
   return (
     <section
@@ -50,102 +65,79 @@ export function ProjectsSection() {
     >
       <SectionAtmosphere scene="campfire" />
 
-      <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col justify-center px-6 md:pl-10 md:pr-20">
-        <div className="projects-layout my-auto grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-          {/* Left column: Heading + 4 clean watercolor project rows */}
-          <div className="min-w-0">
+      <div className="relative z-10 mx-auto w-full max-w-[1120px] px-6 md:pl-10 md:pr-20">
+        <div className="project-gallery-heading">
+          <div>
             <span className="eyebrow-label mb-2 text-terracotta before:bg-terracotta">
               Projects · Built Along the Trail
             </span>
             <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.65rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-              Things I&apos;ve{' '}
-              <span className="projects-heading-emphasis">shipped</span> with care.
+              Things I&apos;ve <span className="projects-heading-emphasis">built</span> with care.
             </h2>
-            <p className="mt-2.5 max-w-[490px] text-[0.95rem] leading-[1.6] text-ink-soft">
-              Selected full-stack web platforms, AI experiments, and desktop systems—from hackathon data maps to open-source tools.
+            <p className="mt-3 max-w-[560px] text-base leading-relaxed text-ink-soft">
+              A collection of web platforms, AI experiments, and desktop tools.
+              Explore the story, watch a walkthrough, or browse the slides.
             </p>
-
-            <div className="mt-5 flex flex-col gap-2.5">
-              {projects.map((project, index) => {
-                const title = String(project.meta.title || project.slug);
-                const badge = project.meta.badge ? String(project.meta.badge) : 'Featured';
-                const summary = project.meta.summary
-                  ? String(project.meta.summary)
-                  : project.content.trim().split('\n')[0];
-                const tags = Array.isArray(project.meta.tags)
-                  ? (project.meta.tags as string[])
-                  : [];
-                const tone = getProjectTone(project.meta.tone, index);
-
-                return (
-                  <button
-                    key={project.slug}
-                    type="button"
-                    onClick={() => setSelected(project)}
-                    className="project-row group flex w-full items-start justify-between gap-3.5 text-left"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="font-serif text-[1.12rem] font-bold leading-[1.2] text-ink">
-                          {title}
-                        </span>
-                        <span
-                          className={`inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.08em] ${TONE_BADGE_CLASSES[tone]}`}
-                        >
-                          {badge}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[0.87rem] leading-[1.5] text-ink-soft">
-                        {summary}
-                      </p>
-                      {tags.length > 0 && (
-                        <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-[0.7rem] text-ink-muted">
-                          {tags.map((tag, tagIdx) => (
-                            <span key={tag}>
-                              {tagIdx > 0 && (
-                                <span aria-hidden="true" className="mr-1.5 opacity-60">
-                                  ·
-                                </span>
-                              )}
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className="project-row-arrow mt-0.5 inline-flex size-[30px] shrink-0 items-center justify-center rounded-full border border-border-strong/55 bg-paper-card/80 text-ink-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-terracotta group-hover:text-terracotta"
-                    >
-                      <ArrowUpRight weight="bold" className="size-3.5" />
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
           </div>
+          <img src="/assets/ant-campfire.png" alt="An ant sharing stories beside a campfire"
+            width={1024} height={1024} loading="lazy" className="illustration project-gallery-art" />
+        </div>
 
-          {/* Right column: Full-size campfire illustration matching Hero & About */}
-          <figure className="projects-art order-first mx-auto flex flex-col items-center text-center lg:order-none">
-            <img
-              src="/assets/ant-campfire.png"
-              alt="Illustration of the ant sitting by a warm campfire beside a leaf tent surrounded by glowing fireflies"
-              width={1024}
-              height={1024}
-              loading="lazy"
-              className="illustration h-auto w-full object-contain"
-            />
-            <figcaption className="mt-1 max-w-[340px] -rotate-2 font-hand text-[1.2rem] font-bold leading-[1.35] text-terracotta">
-              &ldquo;Good builds start around a warm fire.&rdquo;
-            </figcaption>
-          </figure>
+        <div className="project-gallery">
+          {projects.map((project, index) => {
+            const title = String(project.meta.title || project.slug);
+            const tone = getProjectTone(project.meta.tone, index);
+            const resources = projectResources(project);
+            const cover = resourceUrl(project.meta.image);
+            const tags = Array.isArray(project.meta.tags) ? project.meta.tags as string[] : [];
+            const CoverIcon = resourceUrl(project.meta.youtube) ? PlayCircle
+              : resourceUrl(project.meta.presentation) ? Presentation : Code;
+            return (
+              <article key={project.slug} className="project-showcase" data-tone={tone}>
+                <button type="button" className="project-cover" onClick={() => setSelected(project)}
+                  aria-label={`Read about ${title}`}>
+                  {cover ? <img src={cover} alt="" loading="lazy" /> : (
+                    <div className="project-cover-note" aria-hidden="true">
+                      <CoverIcon weight="duotone" />
+                      <span>{String(project.meta.badge || 'Project notes')}</span>
+                    </div>
+                  )}
+                  <span className="project-cover-caption"><BookOpen aria-hidden="true" /> Explore project</span>
+                </button>
+                <div className="project-showcase-body">
+                  <span className={`project-category ${TONE_BADGE_CLASSES[tone]}`}>
+                    {String(project.meta.badge || 'Project')}
+                  </span>
+                  <h3 className="mt-3 font-serif text-[1.35rem] font-bold leading-tight text-ink">
+                    <button type="button" className="text-left hover:text-terracotta focus-visible:outline-2 focus-visible:outline-offset-4"
+                      onClick={() => setSelected(project)}>{title}</button>
+                  </h3>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
+                    {String(project.meta.summary || project.content.trim().split('\n')[0])}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink-muted">
+                    {tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
+                  <div className="project-resources">
+                    {resources.map(({ label, url, Icon }) => (
+                      <a key={label} href={url!} target="_blank" rel="noopener noreferrer">
+                        <Icon weight="duotone" aria-hidden="true" />{label}
+                      </a>
+                    ))}
+                    <button type="button" onClick={() => setSelected(project)}>
+                      <BookOpen weight="duotone" aria-hidden="true" /> Details
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 
       {/* Project Field Notes Dialog */}
       <Dialog open={Boolean(selected)} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent>
+        <DialogContent className="max-h-[85svh] overflow-y-auto">
           {selected && (
             <>
               <DialogHeader>
@@ -176,24 +168,15 @@ export function ProjectsSection() {
                 </div>
               )}
 
-              {(selectedDemo || selectedRepo) && (
-                <DialogFooter className="pt-2 sm:justify-start">
-                  {selectedDemo && (
-                    <Button asChild>
-                      <a href={selectedDemo} target="_blank" rel="noopener noreferrer">
-                        <ArrowSquareOut weight="bold" aria-hidden="true" />
-                        Live Demo
+              {selectedResources.length > 0 && (
+                <DialogFooter className="flex-wrap pt-2 sm:justify-start">
+                  {selectedResources.map(({ label, url, Icon }) => (
+                    <Button key={label} variant="outline" asChild>
+                      <a href={url!} target="_blank" rel="noopener noreferrer">
+                        <Icon weight="bold" aria-hidden="true" />{label}
                       </a>
                     </Button>
-                  )}
-                  {selectedRepo && (
-                    <Button variant="outline" asChild>
-                      <a href={selectedRepo} target="_blank" rel="noopener noreferrer">
-                        <GithubLogo weight="bold" aria-hidden="true" />
-                        View on GitHub
-                      </a>
-                    </Button>
-                  )}
+                  ))}
                 </DialogFooter>
               )}
             </>
