@@ -1,14 +1,28 @@
 import type { ComponentProps } from 'react';
 import { cn } from '@/lib/utils';
 
-export function Card({ className, ...props }: ComponentProps<'div'>) {
+export type CardTone = 'moss' | 'gold' | 'stream' | 'blue' | 'clay' | 'terracotta';
+
+export interface CardProps extends ComponentProps<'div'> {
+  tone?: CardTone;
+  size?: 'default' | 'compact';
+  interactive?: boolean;
+}
+
+export function Card({
+  className,
+  tone = 'moss',
+  size = 'default',
+  interactive = true,
+  ...props
+}: CardProps) {
   return (
     <div
       data-slot="card"
-      className={cn(
-        'rounded-storybook border-[1.5px] border-border-strong bg-card text-card-foreground shadow-ink transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        className,
-      )}
+      data-tone={tone}
+      data-size={size}
+      data-interactive={interactive ? 'true' : 'false'}
+      className={cn('storybook-card', className)}
       {...props}
     />
   );

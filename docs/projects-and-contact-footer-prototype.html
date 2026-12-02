@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr.Ant — Projects + Contact Footer Prototype</title>
+<style>
+@font-face {
+  font-family: "Journal";
+  src: url("../public/fonts/journal-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Journal";
+  src: url("../public/fonts/journal-400-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Body";
+  src: url("../public/fonts/body-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Body";
+  src: url("../public/fonts/body-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f8f4e8;
+  --paper-card: #fffdf7;
+  --ink: #2f261d;
+  --ink-soft: #594f43;
+  --ink-muted: #766c5e;
+  --moss: #4d673f;
+  --moss-dark: #384e2d;
+  --moss-pale: #e3ead5;
+  --terracotta: #b55d35;
+  --terracotta-dark: #8e4524;
+  --terracotta-pale: #f6e4d9;
+  --stream: #4e6e7d;
+  --stream-pale: #dfeaee;
+  --dandelion-pale: #fbf0cf;
+  --border-soft: #d5cfb9;
+  --border-strong: #b9b196;
+
+  /* Exact .night-footer palette from src/index.css */
+  --night-bg: #1c3444;
+  --night-card: #2d4b5b;
+  --night-ink: #f8f1d7;
+  --night-ink-soft: #d6e0df;
+  --night-ink-muted: #bdcecf;
+  --night-gold: #edda99;
+  --night-gold-bright: #fff2bd;
+  --night-border: #496473;
+  --night-border-strong: #79939c;
+
+  --font-serif: "Journal", Georgia, "Times New Roman", serif;
+  --font-sans: "Body", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; padding: 0; }
+body {
+  color: var(--ink);
+  font: 16px/1.55 var(--font-sans);
+  background: #ead8c6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+::selection { background: #dce4be; color: var(--ink); }
+
+svg.ico {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   STICKY NAV (Home · About · Experience · Projects + Available -> #contact)
+   ========================================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-strong) 45%, transparent);
+  background: rgba(234, 216, 198, 0.78);
+  backdrop-filter: blur(10px);
+}
+.nav {
+  height: 68px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 700 24px var(--font-serif);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: 1px 2px 4px #594f4330;
+}
+.brand b { color: var(--terracotta); }
+.links {
+  display: flex;
+  gap: 28px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.links a { padding: 8px 0; transition: color 160ms ease; }
+.links a:hover { color: var(--ink); }
+.links a[aria-current] {
+  color: var(--moss-dark);
+  border-bottom: 2px solid var(--moss);
+  font-weight: 700;
+}
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 0.76rem var(--font-mono);
+  border: 1px solid rgba(77, 103, 63, 0.3);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--moss-pale) 80%, transparent);
+  padding: 6px 12px;
+  color: var(--moss-dark);
+  white-space: nowrap;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.available:hover {
+  border-color: var(--moss);
+  background: var(--moss-pale);
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--moss);
+  box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.22);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.24); }
+  50% { box-shadow: 0 0 0 6px rgba(77, 103, 63, 0.06); }
+}
+
+/* ==========================================================================
+   SECTION 1: PROJECTS (#projects) — Same Dusk Sunset Sky & Campfire Image
+   ========================================================================== */
+.projects-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: calc(100svh - 68px);
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 4svh, 48px) 0;
+  background:
+    linear-gradient(to bottom, #ead8c6, transparent 22%, transparent 76%, #c8ced0),
+    radial-gradient(ellipse at 88% 25%, rgba(181, 93, 53, 0.11), transparent 52%),
+    radial-gradient(ellipse at 78% 38%, rgba(255, 253, 247, 0.45), transparent 55%),
+    linear-gradient(to bottom, #ead8c6, #e5cec5 50%, #c8ced0);
+}
+.projects-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../public/assets/watercolor-sky.png") 40% 35% / 115% 115% no-repeat;
+  transform: scaleX(-1);
+  filter: sepia(0.25);
+  mix-blend-mode: multiply;
+  opacity: 0.68;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
+  animation: cloud-drift 42s ease-in-out -8s infinite alternate;
+}
+@keyframes cloud-drift {
+  from { background-position: 20% 35%; }
+  to { background-position: 80% 35%; }
+}
+
+.campfire-fx {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.firelight {
+  position: absolute;
+  right: 16%;
+  bottom: 10%;
+  width: 380px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 174, 82, 0.24), rgba(181, 93, 53, 0.08) 52%, transparent 74%);
+  filter: blur(20px);
+  animation: fire-breathe 4.6s ease-in-out infinite alternate;
+}
+@keyframes fire-breathe {
+  from { transform: scale(0.95); opacity: 0.72; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+.ember {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e58e49;
+  box-shadow: 0 0 8px 2px rgba(229, 142, 73, 0.55);
+  animation: ember-rise var(--dur, 6s) ease-in var(--delay, 0s) infinite;
+}
+@keyframes ember-rise {
+  0% { transform: translate(0, 14px) scale(0.6); opacity: 0; }
+  18% { opacity: 0.85; }
+  80% { opacity: 0.4; }
+  100% { transform: translate(var(--drift, 14px), -120px) scale(0.25); opacity: 0; }
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.projects-layout {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+  margin-bottom: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--terracotta);
+}
+.projects-copy h2 {
+  font: 700 clamp(1.95rem, 3.2vw, 2.65rem)/1.1 var(--font-serif);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.emphasis {
+  color: var(--terracotta);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(to right, rgba(216, 155, 40, 0.34), rgba(181, 93, 53, 0.18)) no-repeat 0 92% / 100% 5px;
+}
+.section-intro {
+  margin: 10px 0 0;
+  max-width: 490px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Clean, airy 4-project watercolor list (no heavy box clutter) */
+.project-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.project-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  border-radius: 16px 12px 18px 13px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 50%, transparent);
+  background: color-mix(in srgb, var(--paper-card) 74%, transparent);
+  backdrop-filter: blur(4px);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.project-item:hover {
+  background: color-mix(in srgb, var(--paper-card) 94%, transparent);
+  border-color: rgba(181, 93, 53, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -18px rgba(79, 52, 34, 0.35);
+}
+.project-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.project-title {
+  font: 700 1.12rem/1.2 var(--font-serif);
+  color: var(--ink);
+}
+.project-badge {
+  font: 600 0.66rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--moss-pale);
+  color: var(--moss-dark);
+}
+.project-item[data-tone="clay"] .project-badge { background: var(--terracotta-pale); color: var(--terracotta-dark); }
+.project-item[data-tone="stream"] .project-badge { background: var(--stream-pale); color: var(--stream); }
+.project-item[data-tone="gold"] .project-badge { background: var(--dandelion-pale); color: #805914; }
+
+.project-desc {
+  margin: 5px 0 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.project-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.project-tags span {
+  font: 500 0.7rem var(--font-mono);
+  color: var(--ink-muted);
+}
+.project-tags span + span::before {
+  content: "·";
+  margin-right: 6px;
+  opacity: 0.6;
+}
+.project-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
+  background: color-mix(in srgb, var(--paper-card) 80%, transparent);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.project-item:hover .project-arrow {
+  color: var(--terracotta-dark);
+  border-color: var(--terracotta);
+  transform: translate(2px, -2px);
+}
+
+/* Right campfire illustration — same scale as Hero & About */
+.art-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.art-figure img {
+  width: min(100%, 490px, 58svh);
+  max-height: 58svh;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  user-select: none;
+}
+.art-figure figcaption {
+  max-width: 340px;
+  margin: 4px auto 0;
+  font: italic 700 1.2rem/1.35 Georgia, serif;
+  color: var(--terracotta-dark);
+  transform: rotate(-2deg);
+}
+
+/* ==========================================================================
+   SECTION 2: CONTACT FOOTER (#contact) — Same Starry Night Theme & Dreaming Art
+   ========================================================================== */
+.contact-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--night-ink);
+  padding-top: clamp(130px, 14vw, 190px);
+  background:
+    radial-gradient(ellipse 85% 130px at 15% 0%, #c8ced0 12%, transparent 100%),
+    radial-gradient(ellipse 75% 100px at 95% 0%, #c8ced0 8%, transparent 100%),
+    linear-gradient(to bottom, #c8ced0 0%, #a8b9bf 12%, #78939a 26%, #355665 48%, #1c3444 100%);
+}
+.contact-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../public/assets/watercolor-sky.png") center top / 115% 115% no-repeat;
+  mix-blend-mode: soft-light;
+  filter: grayscale(1);
+  opacity: 0.48;
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 84%, transparent);
+  animation: cloud-drift 46s ease-in-out -18s infinite alternate;
+}
+
+.night-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.night-moon {
+  position: absolute;
+  top: 20%;
+  right: 12%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #f7e9b4;
+  mask-image: radial-gradient(circle at 70% 30%, transparent 53%, #000 55%);
+  transform: rotate(-15deg);
+  filter: drop-shadow(0 0 12px #f7e9b466);
+}
+.night-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff2c9;
+  box-shadow: 0 0 6px #fff2c980;
+  animation: night-twinkle 5s ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes night-twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 0.92; }
+}
+.night-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ebed9b;
+  box-shadow: 0 0 9px 3px #e8e98e77, 0 0 25px 8px #e8e98e22;
+  animation: night-drift 6s ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes night-drift {
+  from { transform: translate(0, 0); opacity: 0.35; }
+  to { transform: translate(12px, -18px); opacity: 1; }
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(28px, 4.4vw, 56px);
+  align-items: center;
+  padding-bottom: clamp(44px, 6svh, 72px);
+}
+.contact-footer .art-figure img {
+  width: min(100%, 440px, 52svh);
+  max-height: 52svh;
+}
+.contact-footer .art-figure figcaption {
+  color: var(--night-gold);
+}
+.contact-footer .eyebrow {
+  color: var(--night-gold);
+}
+.contact-footer .eyebrow::before {
+  background: rgba(237, 218, 153, 0.6);
+}
+.contact-footer h2 {
+  font: 700 clamp(1.95rem, 3.2vw, 2.65rem)/1.1 var(--font-serif);
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--night-ink);
+}
+.contact-footer .emphasis {
+  color: var(--night-gold);
+  background: linear-gradient(to right, rgba(237, 218, 153, 0.25), rgba(237, 218, 153, 0.1)) no-repeat 0 92% / 100% 5px;
+}
+.contact-footer .section-intro {
+  color: var(--night-ink-soft);
+}
+
+/* Quiet Letter in Night Palette */
+.letter-sheet {
+  position: relative;
+  isolation: isolate;
+  margin-top: 22px;
+  padding: 24px 26px 22px;
+  border-radius: 22px 16px 24px 18px;
+  background: rgba(45, 75, 91, 0.68);
+  border: 1px solid rgba(121, 147, 156, 0.42);
+  box-shadow: 0 18px 36px -22px rgba(9, 20, 28, 0.65);
+  backdrop-filter: blur(8px);
+}
+.letter-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 100% 0%, rgba(237, 218, 153, 0.14), transparent 58%);
+}
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.73rem var(--font-mono);
+  letter-spacing: 0.05em;
+  color: var(--night-gold);
+}
+.status-line .status-dot {
+  background: var(--night-gold);
+  box-shadow: 0 0 0 3px rgba(237, 218, 153, 0.22);
+}
+.letter-label {
+  display: block;
+  margin-top: 16px;
+  font: 600 0.68rem var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--night-ink-muted);
+}
+.letter-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(121, 147, 156, 0.34);
+}
+.letter-email {
+  font: 700 clamp(1.06rem, 1.7vw, 1.32rem)/1.25 var(--font-serif);
+  color: var(--night-ink);
+  word-break: break-all;
+  transition: color 160ms ease;
+}
+.letter-email:hover { color: var(--night-gold); }
+
+.letter-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+.btn-night-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 19px;
+  border-radius: 12px 9px 13px 10px;
+  background: var(--night-gold);
+  color: #1c3444;
+  border: 1px solid var(--night-gold-bright);
+  font-size: 0.89rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 rgba(12, 24, 34, 0.6);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.btn-night-primary:hover {
+  filter: brightness(1.05);
+  transform: translate(-1px, -1px);
+}
+.btn-night-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(121, 147, 156, 0.55);
+  background: rgba(28, 52, 68, 0.55);
+  color: var(--night-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+.btn-night-ghost:hover {
+  border-color: var(--night-gold);
+  color: var(--night-gold);
+}
+.btn-night-ghost[data-copied="true"] {
+  background: rgba(237, 218, 153, 0.18);
+  border-color: var(--night-gold);
+  color: var(--night-gold-bright);
+}
+.night-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--night-ink-soft);
+  transition: color 160ms ease;
+}
+.night-link:hover { color: var(--night-gold); }
+.letter-meta {
+  margin: 16px 0 0;
+  font: 500 0.75rem var(--font-mono);
+  color: var(--night-ink-muted);
+}
+
+/* Integrated Bottom Footer Bar */
+.footer-bar {
+  border-top: 1px solid rgba(121, 147, 156, 0.26);
+  background: rgba(21, 40, 53, 0.45);
+  color: var(--night-ink-muted);
+}
+.footer-bar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.84rem;
+}
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--night-ink);
+  font: 700 1.15rem var(--font-serif);
+}
+.footer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.footer-brand b { color: var(--night-gold); }
+.footer-sub {
+  display: block;
+  font: 400 0.74rem var(--font-sans);
+  color: var(--night-ink-muted);
+}
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.top-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(121, 147, 156, 0.55);
+  background: rgba(45, 75, 91, 0.7);
+  color: var(--night-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.top-btn:hover {
+  border-color: var(--night-gold);
+  color: var(--night-gold);
+  transform: translateY(-2px);
+}
+
+/* Lightweight Project Detail Modal */
+dialog {
+  max-width: 520px;
+  width: calc(100% - 32px);
+  padding: 26px 28px 24px;
+  border-radius: 20px 14px 22px 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -20px rgba(47, 38, 29, 0.45);
+}
+dialog::backdrop {
+  background: rgba(28, 52, 68, 0.55);
+  backdrop-filter: blur(4px);
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modal-head h3 {
+  margin: 4px 0 0;
+  font: 700 1.55rem/1.2 var(--font-serif);
+}
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-body {
+  margin: 14px 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+.modal-tags span {
+  font: 600 0.72rem var(--font-mono);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--moss-pale);
+  color: var(--moss-dark);
+}
+.modal-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--moss);
+  color: var(--paper-card);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+@media (max-width: 899px) {
+  .nav { padding: 0 20px; height: 60px; }
+  .links { gap: 16px; font-size: 0.86rem; }
+  .available { display: none; }
+  .container { padding: 0 20px; }
+  .projects-layout, .contact-layout { grid-template-columns: 1fr; gap: 26px; }
+  .projects-layout .art-figure { order: -1; }
+  .art-figure img, .contact-footer .art-figure img { width: min(100%, 300px, 42svh); }
+  .footer-bar-inner { padding: 16px 20px; justify-content: center; text-align: center; }
+}
+@media (max-width: 560px) {
+  .links a:not([aria-current]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-section::before, .contact-footer::before, .firelight, .ember, .night-star, .night-firefly, .status-dot { animation: none; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#projects">
+        <img src="../public/assets/avatar-logo.webp" alt="">
+        <span>mr.ant<b>.</b></span>
+      </a>
+      <div class="links">
+        <a href="../#home">Home</a>
+        <a href="../#about">About</a>
+        <a href="../#experience">Experience</a>
+        <a href="#projects" aria-current="page">Projects</a>
+      </div>
+      <a class="available" href="#contact">
+        <span class="status-dot" aria-hidden="true"></span>
+        Available
+      </a>
+    </nav>
+  </header>
+
+  <!-- ==================================================================
+       SECTION 1: PROJECTS (replaces Content — same dusk sky & campfire art)
+       ================================================================== -->
+  <section id="projects" class="projects-section" aria-label="Selected Projects">
+    <div class="campfire-fx" aria-hidden="true">
+      <i class="firelight"></i>
+      <i class="ember" style="left:66%;top:70%;--dur:5.4s;--delay:-1.2s;--drift:14px"></i>
+      <i class="ember" style="left:74%;top:76%;--dur:6.2s;--delay:-3.1s;--drift:-10px"></i>
+      <i class="ember" style="left:82%;top:72%;--dur:5.8s;--delay:-0.6s;--drift:18px"></i>
+    </div>
+
+    <div class="container">
+      <div class="projects-layout">
+        <!-- Left: Projects Heading + 4 Real Builds -->
+        <div class="projects-copy">
+          <span class="eyebrow">Projects · Built Along the Trail</span>
+          <h2>Things I&apos;ve <span class="emphasis">shipped</span> with care.</h2>
+          <p class="section-intro">
+            Selected full-stack web platforms, AI experiments, and desktop systems—from hackathon data maps to open-source tools.
+          </p>
+
+          <div class="project-list">
+            <button type="button" class="project-item" data-project="0" data-tone="clay">
+              <div>
+                <div class="project-head">
+                  <span class="project-title">7 Echo</span>
+                  <span class="project-badge">NASA Space Apps</span>
+                </div>
+                <p class="project-desc">Bilingual (EN/MY) interactive map visualizing 2025 Myanmar earthquake satellite data and before/after imagery.</p>
+                <div class="project-tags"><span>React</span><span>TypeScript</span><span>Python</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="project-item" data-project="1" data-tone="moss">
+              <div>
+                <div class="project-head">
+                  <span class="project-title">My Diary</span>
+                  <span class="project-badge">AI Product</span>
+                </div>
+                <p class="project-desc">AI-powered personal journal turning daily reflections into emotion insights, goal coaching, and visual analytics.</p>
+                <div class="project-tags"><span>React 19</span><span>Express 5</span><span>SQLite</span><span>OpenAI API</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="project-item" data-project="2" data-tone="stream">
+              <div>
+                <div class="project-head">
+                  <span class="project-title">SiteSphere</span>
+                  <span class="project-badge">Open Source</span>
+                </div>
+                <p class="project-desc">Full-stack Laravel website review platform with user authentication, review management, and responsive UI.</p>
+                <div class="project-tags"><span>PHP</span><span>Laravel</span><span>MySQL</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </button>
+
+            <button type="button" class="project-item" data-project="3" data-tone="gold">
+              <div>
+                <div class="project-head">
+                  <span class="project-title">Porsche Management System</span>
+                  <span class="project-badge">Desktop MVC</span>
+                </div>
+                <p class="project-desc">JavaFX dealership workflow system featuring inventory and order tracking, OTP authentication, and analytics.</p>
+                <div class="project-tags"><span>Java</span><span>JavaFX</span><span>MySQL</span><span>MVC</span></div>
+              </div>
+              <span class="project-arrow" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Same Campfire Illustration (Full Scale) -->
+        <figure class="art-figure">
+          <img
+            src="../public/assets/ant-campfire.png"
+            alt="Illustration of the ant sitting by a warm campfire beside a leaf tent surrounded by glowing fireflies"
+            width="1024"
+            height="1024"
+          >
+          <figcaption>&ldquo;Good builds start around a warm fire.&rdquo;</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================================================================
+       SECTION 2: CONTACT FOOTER (replaces Footer — same night theme & dreaming art)
+       ================================================================== -->
+  <footer id="contact" class="contact-footer" aria-label="Contact and Footer">
+    <div class="night-sky" aria-hidden="true">
+      <span class="night-moon"></span>
+      <i class="night-star" style="left:11%;top:22%;--delay:-0.5s"></i>
+      <i class="night-star" style="left:26%;top:16%;--delay:-2.2s"></i>
+      <i class="night-star" style="left:44%;top:24%;--delay:-1.1s"></i>
+      <i class="night-star" style="left:62%;top:18%;--delay:-3.4s"></i>
+      <i class="night-star" style="left:77%;top:28%;--delay:-0.9s"></i>
+      <i class="night-star" style="left:90%;top:38%;--delay:-2.7s"></i>
+      <i class="night-firefly" style="left:8%;top:56%;--delay:-1.4s"></i>
+      <i class="night-firefly" style="left:52%;top:40%;--delay:-2.9s"></i>
+      <i class="night-firefly" style="left:86%;top:62%;--delay:-4.1s"></i>
+    </div>
+
+    <div class="container">
+      <div class="contact-layout">
+        <!-- Left: Same Dreaming Ant Illustration -->
+        <figure class="art-figure">
+          <img
+            src="../public/assets/ant-dreaming.png"
+            alt="Illustration of the ant sleeping peacefully in an acorn bed beneath a starry crescent moon sky"
+            width="1024"
+            height="1024"
+          >
+          <figcaption>&ldquo;Good conversations start around a warm fire.&rdquo;</figcaption>
+        </figure>
+
+        <!-- Right: Contact Copy + Quiet Letter (Night Palette) -->
+        <div>
+          <span class="eyebrow">Contact · End of the Trail</span>
+          <h2>Every great build starts with a <span class="emphasis">conversation</span>.</h2>
+          <p class="section-intro">
+            Have an idea worth building, a team looking for a dedicated engineer, or simply a thought to share? My inbox is always open.
+          </p>
+
+          <div class="letter-sheet">
+            <span class="status-line">
+              <span class="status-dot" aria-hidden="true"></span>
+              Open to roles &amp; collaborations
+            </span>
+
+            <span class="letter-label">Email</span>
+            <div class="letter-email-row">
+              <a class="letter-email" href="mailto:anthtooaung2792005@gmail.com">
+                anthtooaung2792005@gmail.com
+              </a>
+              <button type="button" class="btn-night-ghost" data-copy-email>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <div class="letter-actions">
+              <a class="btn-night-primary" href="mailto:anthtooaung2792005@gmail.com">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                Send an Email
+              </a>
+              <a class="night-link" href="https://github.com/anthtooaung" target="_blank" rel="noopener noreferrer">
+                GitHub
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a class="night-link" href="../resume">
+                Resume
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <a class="night-link" href="../certificates">
+                Certificates
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <p class="letter-meta">Yangon, Myanmar · UTC+6:30 · EN / MY / JP (N3)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <div class="footer-bar-inner">
+        <a class="footer-brand" href="#projects">
+          <img src="../public/assets/avatar-logo.webp" alt="">
+          <span>
+            mr.ant<b>.</b>
+            <span class="footer-sub">Ant Htoo Aung · Yangon, Myanmar</span>
+          </span>
+        </a>
+
+        <span>Made with care, clean code &amp; a little curiosity.</span>
+
+        <div class="footer-right">
+          <span>&copy; 2026 Ant Htoo Aung</span>
+          <a class="top-btn" href="#projects" aria-label="Back to top">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Field Notes Modal -->
+  <dialog id="project-modal">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow" id="m-kicker" style="margin-bottom:4px">Featured Project</span>
+        <h3 id="m-title">Project Title</h3>
+      </div>
+      <button type="button" class="modal-close" id="m-close" aria-label="Close">✕</button>
+    </div>
+    <p class="modal-body" id="m-desc"></p>
+    <div class="modal-tags" id="m-tags"></div>
+    <a class="modal-cta" id="m-link" href="https://github.com/anthtooaung" target="_blank" rel="noopener noreferrer">
+      View on GitHub
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+    </a>
+  </dialog>
+
+<script>
+const EMAIL = 'anthtooaung2792005@gmail.com';
+const PROJECTS = [
+  {
+    kicker: 'NASA Space Apps Challenge · Team DevVerse',
+    title: '7 Echo',
+    desc: 'Built an interactive bilingual (English/Burmese) platform using React, TypeScript, and Python to visualize 2025 Myanmar earthquake satellite data and before-and-after imagery so affected communities and responders could explore impact zones clearly.',
+    tags: ['React', 'TypeScript', 'Python', 'Geospatial Data'],
+    url: 'https://github.com/anthtooaung',
+  },
+  {
+    kicker: 'AI Product · Full-Stack Web App',
+    title: 'My Diary',
+    desc: 'Engineered and deployed an AI-powered personal journal combining React 19, Express 5, SQLite, and the OpenAI API—turning daily reflections into gentle goal coaching, emotion tracking, and visual mood analytics.',
+    tags: ['React 19', 'Express 5', 'SQLite', 'OpenAI API'],
+    url: 'https://github.com/anthtooaung',
+  },
+  {
+    kicker: 'Open Source · Full-Stack Platform',
+    title: 'SiteSphere',
+    desc: 'Built and open-sourced a full-stack Laravel website review platform with user authentication, structured review management, and a clean responsive interface.',
+    tags: ['PHP', 'Laravel', 'MySQL', 'Responsive UI'],
+    url: 'https://github.com/anthtooaung',
+  },
+  {
+    kicker: 'Academic Systems · Desktop MVC',
+    title: 'Porsche Management System',
+    desc: 'Developed a JavaFX and MySQL dealership management desktop application structured with clean MVC architecture—featuring inventory and order tracking, OTP authentication, and dashboard analytics.',
+    tags: ['Java', 'JavaFX', 'MySQL', 'MVC'],
+    url: 'https://github.com/anthtooaung',
+  },
+];
+
+const modal = document.getElementById('project-modal');
+document.querySelectorAll('.project-item').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const p = PROJECTS[Number(btn.dataset.project)];
+    document.getElementById('m-kicker').textContent = p.kicker;
+    document.getElementById('m-title').textContent = p.title;
+    document.getElementById('m-desc').textContent = p.desc;
+    document.getElementById('m-link').href = p.url;
+    document.getElementById('m-tags').innerHTML = p.tags.map((t) => `<span>${t}</span>`).join('');
+    modal.showModal();
+  });
+});
+document.getElementById('m-close').addEventListener('click', () => modal.close());
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+
+document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+  const label = btn.querySelector('span');
+  const original = label ? label.textContent : 'Copy';
+  let timer;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = EMAIL;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.dataset.copied = 'true';
+    if (label) label.textContent = 'Copied!';
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      delete btn.dataset.copied;
+      if (label) label.textContent = original;
+    }, 1800);
+  });
+});
+</script>
+</body>
+</html>

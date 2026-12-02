@@ -78,7 +78,7 @@ export function CertificatesPage() {
 
         {/* Certificate grid */}
         {certs.length === 0 ? (
-          <Card className="p-12 text-center text-sm text-ink-soft">
+          <Card interactive={false} className="p-12 text-center text-sm text-ink-soft">
             No certificates found for this skill.
           </Card>
         ) : (
@@ -91,11 +91,18 @@ export function CertificatesPage() {
                   : cert.skill === 'git-github'
                     ? 'stream'
                     : 'default';
+              const cardTone =
+                cert.skill === 'anthropic'
+                  ? 'clay'
+                  : cert.skill === 'git-github'
+                    ? 'stream'
+                    : 'moss';
 
               return (
                 <Card
                   key={cert.id}
-                  className="group flex flex-col p-4 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-ink-hover"
+                  tone={cardTone}
+                  className="group flex flex-col p-4"
                 >
                   {/* PDF Preview */}
                   <div className="mb-4 aspect-[4/3] w-full overflow-hidden rounded-lg border border-border-soft bg-paper-warm">

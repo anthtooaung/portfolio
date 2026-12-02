@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr.Ant — One-screen Hero Prototype</title>
+<style>
+@font-face{font-family:Journal;src:url('../public/fonts/journal-700.woff');font-weight:700;font-display:swap}
+@font-face{font-family:Body;src:url('../public/fonts/body-400.woff');font-weight:400;font-display:swap}
+@font-face{font-family:Body;src:url('../public/fonts/body-700.woff');font-weight:700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;color:#2f261d;font:16px/1.55 Body,Georgia,serif;background:#f8f4e8}a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible{outline:3px solid #967020;outline-offset:5px}::selection{background:#dce4be}
+.page{min-height:100svh;display:grid;grid-template-rows:68px 1fr;position:relative;isolation:isolate;background:linear-gradient(165deg,#f8f4e8,#f2e8cb 45%,#e4ece5)}
+.page::before{content:'';position:absolute;inset:0;z-index:-1;background:url('../public/assets/watercolor-sky.png') 20% 25%/115% 115%;mix-blend-mode:multiply;opacity:.5;animation:clouds 35s ease-in-out -12s infinite alternate;pointer-events:none}
+header{border-bottom:1px solid #b9b19666;background:#fffdf740}.nav{height:100%;max-width:1120px;margin:auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;gap:9px;align-items:center;font:700 27px Journal,Georgia,serif;letter-spacing:-1px}.brand img{width:34px;height:34px;border-radius:50%;box-shadow:1px 2px 4px #594f4330}.brand b{color:#b55d35}.links{display:flex;gap:29px;font-size:15px;color:#594f43}.links a{padding:8px 0}.links a[aria-current]{color:#384e2d;border-bottom:2px solid #4d673f;font-weight:700}.available{font:13px monospace;border:1px solid #4d673f44;border-radius:30px;background:#e3ead5a6;padding:6px 11px;color:#384e2d;white-space:nowrap}.available::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#4d673f;margin-right:7px;box-shadow:0 0 0 3px #4d673f20}
+main{width:100%;max-width:1120px;margin:auto;padding:clamp(20px,4vh,40px) 36px;display:grid;grid-template-rows:1fr auto;gap:clamp(16px,3vh,28px);min-height:calc(100svh - 68px)}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;gap:36px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#6e5c2c;font:12px monospace;letter-spacing:1.3px;text-transform:uppercase;padding:5px 10px;border:1px solid #b99c5666;border-radius:6px 9px 7px 9px;background:#fbf0cf99}.eyebrow svg{width:15px;height:15px}
+h1{font:700 clamp(42px,7.5vh,72px)/1.04 Journal,Georgia,serif;letter-spacing:-1.5px;margin:15px 0 12px}h1 em{color:#4d673f;position:relative;font-weight:400}h1 em::after{content:'';position:absolute;bottom:5px;left:0;width:100%;height:7px;background:#d89b2833;z-index:-1;border-radius:50%}.identity{margin:0 0 10px;font-size:14px;color:#a15332}.identity strong{font-weight:700}.intro{max-width:470px;margin:0;color:#594f43;font-size:16px;line-height:1.65}.actions{display:flex;gap:12px;margin-top:21px;flex-wrap:wrap}.action{padding:11px 21px;border:1px solid #b9b196;border-radius:12px 9px 13px 10px;font-size:15px;font-weight:700;background:#fffdf7}.action.primary{background:#4d673f;color:#fffdf7;border-color:#384e2d;box-shadow:3px 3px 0 #2f261d}.action:hover{filter:brightness(1.04)}
+figure{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.art{display:block;width:min(100%,48svh);max-height:48svh;object-fit:contain}figcaption{margin-top:-12px;transform:rotate(-3deg);font:italic 18px Georgia,serif;color:#4d673f;background:#fffdf7e8;border:1px solid #b9b196;padding:7px 15px;border-radius:9px 6px 10px 7px;box-shadow:2px 3px 0 #594f4312}
+.notes{border-top:1px solid #7c946244;padding-top:17px}.credentials{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}.credential{display:grid;grid-template-columns:34px 1fr;column-gap:9px;align-items:center;padding:9px 12px;background:#fffdf7;border:1.5px solid #b9b196;border-radius:16px 10px 18px 12px;box-shadow:4px 4px 0 #d9d3bc}.stamp{grid-row:1/3;width:32px;height:32px;border:1px solid #4d673f33;border-radius:50% 44% 48% 43%;background:#e3ead5;color:#4d673f;display:grid;place-items:center}.stamp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.credential:nth-child(2) .stamp{background:#fbf0cf;color:#967020}.credential:nth-child(3) .stamp{background:#dfeaee;color:#4e6e7d}.credential:nth-child(4) .stamp{background:#f6e4d9;color:#a15332}dt{font-weight:700;font-size:14px;line-height:1.4}dd{margin:0;font-size:13px;color:#766c5e}.principles{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 25px;padding:0;margin:14px 0 0;list-style:none;font-size:13px;color:#594f43}.principles li::before{content:'✦';font-size:11px;color:#7c9462;margin-right:7px}
+@keyframes clouds{to{background-position:80% 25%}}
+@media(min-width:800px) and (max-height:720px){main{padding-top:18px;padding-bottom:18px;gap:16px}h1{font-size:46px;margin:10px 0}.intro{font-size:15px;line-height:1.5}.actions{margin-top:15px}.notes{padding-top:12px}.principles{margin-top:10px}.art{max-height:43svh;width:min(100%,43svh)}}
+@media(max-width:799px){.page{grid-template-rows:60px 1fr}.nav{padding:0 20px}.links{gap:16px;font-size:14px}.available{display:none}main{padding:24px 24px;min-height:calc(100svh - 60px)}.hero{gap:20px;grid-template-columns:1.15fr .85fr}h1{font-size:42px}.intro{font-size:15px}.credentials{grid-template-columns:repeat(2,1fr)}.art{width:100%}figcaption{font-size:14px;text-align:center}.identity{font-size:13px}}
+@media(max-width:560px){.links a:not([aria-current]){display:none}.hero{grid-template-columns:1fr}.hero figure{grid-row:1}.art{height:190px;width:190px}figcaption{margin-top:-12px;padding:4px 10px}.copy{text-align:center}.intro{margin:auto}.actions{justify-content:center}h1{font-size:42px}h1 br{display:none}h1 em{display:block}.credential{padding:8px;column-gap:6px}.principles{gap:5px 12px}dt{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.page::before{animation:none}}
+/* Viewport-first composition: compact main story, one shared credentials row. */
+@media(min-width:800px){
+  .page{height:100svh;min-height:600px;grid-template-rows:60px minmax(0,1fr)}
+  main{height:100%;min-height:0;margin:0 auto;padding:20px 36px 22px;gap:20px;grid-template-rows:minmax(0,1fr) auto}
+  .hero{min-height:0;grid-template-columns:1.15fr 1fr;gap:28px}
+  h1{font-size:clamp(38px,4.5vw,56px);line-height:1.08;margin:12px 0}
+  .intro{font-size:16px;line-height:1.55}
+  .identity{margin-bottom:8px}
+  .art{width:min(100%,44svh);max-height:44svh}
+  .actions{margin-top:17px}
+  .notes{padding-top:14px}
+  .principles{margin-top:12px}
+}
+@media(min-width:800px) and (max-height:680px){
+  main{padding-top:12px;padding-bottom:16px;gap:12px}
+  h1{font-size:40px;margin:9px 0}
+  .eyebrow{padding:3px 8px}
+  .intro{line-height:1.45}
+  .action{padding:9px 18px}
+  .actions{margin-top:12px}
+  .notes{padding-top:10px}
+  .credential{padding:7px 10px}
+  .principles{margin-top:9px}
+}
+@media(max-width:799px){
+  .credential{border-radius:14px 10px 16px 9px}
+  h1{font-size:36px}
+}
+@media(max-width:560px){
+  main{padding:14px 20px;gap:15px}
+  .hero{gap:14px}
+  .art{height:130px;width:130px}
+  h1{font-size:32px;line-height:1.08;margin:10px 0}
+  h1 em{display:inline}
+  h1 br{display:block}
+  .eyebrow{font-size:10px;padding:3px 7px}
+  .intro{font-size:14px;line-height:1.45}
+  .identity{font-size:12px;margin-bottom:7px}
+  .actions{margin-top:12px;gap:8px}
+  .action{padding:9px 16px;font-size:14px}
+  .notes{padding-top:12px}
+  .credentials{gap:8px}
+  .credential{padding:6px 8px}
+  .principles{font-size:11px;margin-top:10px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header><nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#home"><img src="../public/assets/avatar-logo.webp" alt=""><span>mr.ant<b>.</b></span></a>
+<div class="links"><a href="#home" aria-current="page">Home</a><a href="../#about">About</a><a href="../#experience">Experience</a><a href="../#content">Content</a></div>
+<a class="available" href="mailto:anthtooaung2792005@gmail.com">Available</a>
+</nav></header>
+<main id="home">
+<div class="hero">
+<div class="copy">
+<span class="eyebrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 3C6 2 2 7 5 13s12 2 11-10ZM3 17 13 6"/></svg>Field Notes &amp; Portfolio</span>
+<h1>Small steps.<br><em>Thoughtful</em> software.</h1>
+<p class="identity"><strong>Ant Htoo Aung (Mr.Ant)</strong> · Full-Stack Developer</p>
+<p class="intro">Building full-stack web and desktop applications with clean code and clear design. I work across React, PHP/Laravel, Java, and AI integrations — turning complex problems into practical, accessible software.</p>
+<div class="actions"><a class="action primary" href="../#experience">View My Work</a><a class="action" href="../#about">Read My Story</a></div>
+</div>
+<figure><img class="art" src="../public/assets/ant-bridge.png" alt="A watercolor ant crossing a woodland stream on a fallen branch" width="1024" height="1024"><figcaption>One little step at a time.</figcaption></figure>
+</div>
+<div class="notes">
+<dl class="credentials">
+<div class="credential"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg></span><dt>Full-Stack &amp; AI</dt><dd>Focus</dd></div>
+<div class="credential"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="7"/><path d="m9 10 2 2 4-4M8 16l-1 6 5-3 5 3-1-6"/></svg></span><dt>ITPEC FE</dt><dd>Certified</dd></div>
+<div class="credential"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h12M9 2v3M5 5c1 6 4 9 9 11M13 5c-1 6-4 9-10 12m11 5 4-12 4 12m-7-4h6"/></svg></span><dt>JLPT N3</dt><dd>Proficient</dd></div>
+<div class="credential"><span class="stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22V11C5 12 2 7 3 3c7 0 10 4 9 8Zm0 5c0-7 4-11 10-10 0 6-4 10-10 10Z"/></svg></span><dt>2024 — Present</dt><dd>Building</dd></div>
+</dl>
+<ul class="principles"><li>Clean, Maintainable Architecture</li><li>Accessible, Clear Interfaces</li><li>Continuous Learning</li></ul>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 export function NotFound() {
   return (
     <div className="flex min-h-[65vh] items-center justify-center px-6 py-16">
-      <Card className="max-w-md text-center">
+      <Card interactive={false} className="max-w-md text-center">
         <CardContent className="p-9">
           <img
             src="/assets/ant-mushroom.png"

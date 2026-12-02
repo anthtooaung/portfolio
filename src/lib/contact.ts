@@ -1,4 +1,4 @@
-import { GithubLogo, LinkedinLogo, Link as LinkIcon, TwitterLogo } from '@phosphor-icons/react';
+import { EnvelopeSimple, GithubLogo, LinkedinLogo, Link as LinkIcon, TwitterLogo } from '@phosphor-icons/react';
 import { getSection } from '@/lib/markdown';
 
 interface Social {
@@ -6,7 +6,7 @@ interface Social {
   url: string;
 }
 
-const SOCIAL_ICONS = { GitHub: GithubLogo, LinkedIn: LinkedinLogo, Twitter: TwitterLogo };
+const SOCIAL_ICONS = { Email: EnvelopeSimple, GitHub: GithubLogo, LinkedIn: LinkedinLogo, Twitter: TwitterLogo };
 const section = getSection('home/contact.md');
 
 export const contact = {

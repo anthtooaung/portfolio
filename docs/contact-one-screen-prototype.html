@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mr.Ant — Contact (Quiet Letter) One-Screen Prototype</title>
+<style>
+@font-face {
+  font-family: "Journal";
+  src: url("../public/fonts/journal-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Journal";
+  src: url("../public/fonts/journal-400-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Body";
+  src: url("../public/fonts/body-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Body";
+  src: url("../public/fonts/body-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f8f4e8;
+  --paper-card: #fffdf7;
+  --ink: #2f261d;
+  --ink-soft: #594f43;
+  --ink-muted: #766c5e;
+  --moss: #4d673f;
+  --moss-dark: #384e2d;
+  --moss-pale: #e3ead5;
+  --terracotta: #b55d35;
+  --terracotta-dark: #8e4524;
+  --terracotta-pale: #f6e4d9;
+  --border-soft: #d5cfb9;
+  --border-strong: #b9b196;
+  --font-serif: "Journal", Georgia, "Times New Roman", serif;
+  --font-sans: "Body", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  color: var(--ink);
+  font: 16px/1.55 var(--font-sans);
+  background: #ead8c6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+::selection { background: #f6e4d9; color: var(--ink); }
+
+/* Continuous dusk sunset sky matching the 4th section in src/index.css */
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 68px minmax(0, 1fr);
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, #ead8c6, transparent 22%, transparent 76%, #c8ced0),
+    radial-gradient(ellipse at 88% 25%, rgba(181, 93, 53, 0.12), transparent 52%),
+    radial-gradient(ellipse at 78% 38%, rgba(255, 253, 247, 0.45), transparent 55%),
+    linear-gradient(to bottom, #ead8c6, #e5cec5 50%, #c8ced0);
+}
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../public/assets/watercolor-sky.png") 40% 35% / 115% 115% no-repeat;
+  transform: scaleX(-1);
+  filter: sepia(0.25);
+  mix-blend-mode: multiply;
+  opacity: 0.68;
+  animation: cloud-drift 42s ease-in-out -8s infinite alternate;
+}
+@keyframes cloud-drift {
+  from { background-position: 20% 35%; }
+  to { background-position: 80% 35%; }
+}
+
+/* Ambient campfire embers & fireflies */
+.campfire-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.firelight {
+  position: absolute;
+  right: 16%;
+  bottom: 10%;
+  width: 380px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 174, 82, 0.25), rgba(181, 93, 53, 0.08) 52%, transparent 74%);
+  filter: blur(20px);
+  animation: fire-breathe 4.6s ease-in-out infinite alternate;
+}
+@keyframes fire-breathe {
+  from { transform: scale(0.95); opacity: 0.72; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+.ember {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e58e49;
+  box-shadow: 0 0 8px 2px rgba(229, 142, 73, 0.55);
+  animation: ember-rise var(--dur, 6s) ease-in var(--delay, 0s) infinite;
+}
+@keyframes ember-rise {
+  0% { transform: translate(0, 14px) scale(0.6); opacity: 0; }
+  18% { opacity: 0.85; }
+  80% { opacity: 0.4; }
+  100% { transform: translate(var(--drift, 14px), -120px) scale(0.25); opacity: 0; }
+}
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f5ef9c;
+  box-shadow: 0 0 9px 3px rgba(245, 239, 156, 0.55), 0 0 22px 6px rgba(245, 239, 156, 0.2);
+  animation: fly-drift 6.5s ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes fly-drift {
+  from { transform: translate(0, 0); opacity: 0.35; }
+  to { transform: translate(var(--drift, 18px), -18px); opacity: 0.95; }
+}
+
+/* Header matching the real portfolio nav */
+header {
+  border-bottom: 1px solid color-mix(in srgb, var(--border-strong) 45%, transparent);
+  background: #fffdf755;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+.nav {
+  height: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 700 24px var(--font-serif);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: 1px 2px 4px #594f4330;
+}
+.brand b { color: var(--terracotta); }
+.links {
+  display: flex;
+  gap: 28px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.links a { padding: 8px 0; transition: color 160ms ease; }
+.links a:hover { color: var(--ink); }
+.links a[aria-current] {
+  color: var(--moss-dark);
+  border-bottom: 2px solid var(--moss);
+  font-weight: 700;
+}
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 0.76rem var(--font-mono);
+  border: 1px solid rgba(77, 103, 63, 0.28);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--moss-pale) 76%, transparent);
+  padding: 6px 12px;
+  color: var(--moss-dark);
+  white-space: nowrap;
+}
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--moss);
+  box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.22);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(77, 103, 63, 0.24); }
+  50% { box-shadow: 0 0 0 6px rgba(77, 103, 63, 0.06); }
+}
+
+/* Main one-screen Contact layout — mirrors Hero & About proportions */
+main {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.2svh, 28px) 32px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+.contact-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  min-height: 0;
+}
+
+/* Left column: Copy + Quiet Letter watercolor sheet */
+.contact-copy {
+  min-width: 0;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+  margin-bottom: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--terracotta);
+}
+.contact-copy h2 {
+  font: 700 clamp(1.95rem, 3.3vw, 2.7rem)/1.1 var(--font-serif);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.emphasis {
+  color: var(--terracotta);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(to right, rgba(216, 155, 40, 0.34), rgba(181, 93, 53, 0.18)) no-repeat 0 92% / 100% 5px;
+}
+.contact-intro {
+  margin: 12px 0 0;
+  max-width: 490px;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+/* Quiet Letter Sheet (soft watercolor, no heavy box) */
+.letter-sheet {
+  position: relative;
+  isolation: isolate;
+  margin-top: 22px;
+  padding: 24px 26px 22px;
+  border-radius: 22px 16px 24px 18px;
+  background: color-mix(in srgb, var(--paper-card) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 48%, transparent);
+  box-shadow: 0 18px 36px -26px rgba(79, 52, 34, 0.34);
+  backdrop-filter: blur(6px);
+}
+.letter-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(246, 228, 217, 0.85), transparent 58%),
+    url("../public/assets/watercolor-sky.png") center / cover;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+}
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.73rem var(--font-mono);
+  letter-spacing: 0.05em;
+  color: var(--moss-dark);
+}
+.letter-label {
+  display: block;
+  margin-top: 16px;
+  font: 600 0.68rem var(--font-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.letter-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-strong) 45%, transparent);
+}
+.letter-email {
+  font: 700 clamp(1.06rem, 1.7vw, 1.32rem)/1.25 var(--font-serif);
+  color: var(--ink);
+  word-break: break-all;
+  transition: color 160ms ease;
+}
+.letter-email:hover { color: var(--terracotta-dark); }
+
+.letter-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 19px;
+  border-radius: 12px 9px 13px 10px;
+  border: 1px solid var(--moss-dark);
+  background: var(--moss);
+  color: var(--paper-card);
+  font-size: 0.89rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #2f261d;
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #2f261d;
+}
+.btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #2f261d;
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 65%, transparent);
+  background: color-mix(in srgb, var(--paper-card) 72%, transparent);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.btn-ghost:hover {
+  background: var(--paper-card);
+  border-color: var(--terracotta);
+  color: var(--terracotta-dark);
+}
+.btn-ghost[data-copied="true"] {
+  background: var(--moss-pale);
+  border-color: var(--moss);
+  color: var(--moss-dark);
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: color 160ms ease;
+}
+.text-link:hover { color: var(--terracotta-dark); }
+.letter-meta {
+  margin: 16px 0 0;
+  font: 500 0.75rem var(--font-mono);
+  color: var(--ink-muted);
+}
+svg.ico {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Right column: Full-size illustration matching Hero & About (min(100%, 500px, 60svh)) */
+.contact-art {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 0;
+}
+.contact-art img {
+  width: min(100%, 500px, 60svh);
+  max-height: 60svh;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  user-select: none;
+}
+.contact-art figcaption {
+  max-width: 340px;
+  margin: 4px auto 0;
+  font: italic 700 1.2rem/1.35 Georgia, serif;
+  color: var(--terracotta-dark);
+  transform: rotate(-2deg);
+}
+
+/* Desktop one-screen lock */
+@media (min-width: 900px) {
+  .page {
+    height: 100svh;
+    min-height: 600px;
+  }
+}
+@media (min-width: 900px) and (max-height: 700px) {
+  .contact-art img { max-height: 50svh; }
+  .contact-intro { font-size: 0.91rem; line-height: 1.54; }
+  .letter-sheet { margin-top: 14px; padding: 18px 20px 16px; }
+  .letter-label { margin-top: 12px; }
+  .letter-email-row { padding-bottom: 12px; }
+  .letter-actions { margin-top: 12px; }
+  .letter-meta { margin-top: 12px; }
+}
+@media (max-width: 899px) {
+  .page { overflow: visible; grid-template-rows: 60px 1fr; }
+  .nav { padding: 0 20px; }
+  .links { gap: 16px; font-size: 0.86rem; }
+  .available { display: none; }
+  main { padding: 24px 20px 44px; }
+  .contact-layout { grid-template-columns: 1fr; gap: 26px; }
+  .contact-art { order: -1; }
+  .contact-art img { width: min(100%, 300px, 42svh); }
+  .contact-art figcaption { font-size: 1.05rem; }
+}
+@media (max-width: 560px) {
+  .links a:not([aria-current]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page::before, .firelight, .ember, .firefly, .status-dot { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="campfire-layer" aria-hidden="true">
+    <i class="firelight"></i>
+    <i class="ember" style="left:64%;top:70%;--dur:5.4s;--delay:-1.2s;--drift:14px"></i>
+    <i class="ember" style="left:72%;top:76%;--dur:6.2s;--delay:-3.1s;--drift:-10px"></i>
+    <i class="ember" style="left:79%;top:72%;--dur:5.8s;--delay:-0.6s;--drift:18px"></i>
+    <i class="ember" style="left:85%;top:78%;--dur:6.8s;--delay:-2.4s;--drift:-14px"></i>
+    <i class="firefly" style="left:8%;top:26%;--delay:-1.5s;--drift:20px"></i>
+    <i class="firefly" style="left:46%;top:18%;--delay:-3.2s;--drift:-16px"></i>
+    <i class="firefly" style="left:88%;top:28%;--delay:-2.1s;--drift:-22px"></i>
+    <i class="firefly" style="left:58%;top:76%;--delay:-4.4s;--drift:16px"></i>
+  </div>
+
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#contact">
+        <img src="../public/assets/avatar-logo.webp" alt="">
+        <span>mr.ant<b>.</b></span>
+      </a>
+      <div class="links">
+        <a href="../#home">Home</a>
+        <a href="../#about">About</a>
+        <a href="../#experience">Experience</a>
+        <a href="#contact" aria-current="page">Contact</a>
+      </div>
+      <a class="available" href="mailto:anthtooaung2792005@gmail.com">
+        <span class="status-dot" aria-hidden="true"></span>
+        Available
+      </a>
+    </nav>
+  </header>
+
+  <main id="contact">
+    <div class="contact-layout">
+      <!-- Left column: Copy + Quiet Letter -->
+      <div class="contact-copy">
+        <span class="eyebrow">Contact · By the Fire</span>
+        <h2>Every great build starts with a <span class="emphasis">conversation</span>.</h2>
+        <p class="contact-intro">
+          Have an idea worth building, a team looking for a dedicated engineer, or simply a thought to share? My inbox is always open.
+        </p>
+
+        <div class="letter-sheet">
+          <span class="status-line">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to roles &amp; collaborations
+          </span>
+
+          <span class="letter-label">Email</span>
+          <div class="letter-email-row">
+            <a class="letter-email" href="mailto:anthtooaung2792005@gmail.com">
+              anthtooaung2792005@gmail.com
+            </a>
+            <button type="button" class="btn-ghost" data-copy-email>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+
+          <div class="letter-actions">
+            <a class="btn-primary" href="mailto:anthtooaung2792005@gmail.com">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              Send an Email
+            </a>
+            <a class="text-link" href="https://github.com/anthtooaung" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a class="text-link" href="../resume">
+              Resume
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <p class="letter-meta">Yangon, Myanmar · UTC+6:30 · EN / MY / JP (N3)</p>
+        </div>
+      </div>
+
+      <!-- Right column: Full-size campfire illustration matching Hero & About -->
+      <figure class="contact-art">
+        <img
+          src="../public/assets/ant-campfire.png"
+          alt="Illustration of the ant sitting by a warm campfire beside a leaf tent surrounded by glowing fireflies"
+          width="1024"
+          height="1024"
+        >
+        <figcaption>&ldquo;Good conversations start around a warm fire.&rdquo;</figcaption>
+      </figure>
+    </div>
+  </main>
+</div>
+
+<script>
+const EMAIL = 'anthtooaung2792005@gmail.com';
+document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+  const label = btn.querySelector('span');
+  const original = label ? label.textContent : 'Copy';
+  let timer;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = EMAIL;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.dataset.copied = 'true';
+    if (label) label.textContent = 'Copied!';
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      delete btn.dataset.copied;
+      if (label) label.textContent = original;
+    }, 1800);
+  });
+});
+</script>
+</body>
+</html>

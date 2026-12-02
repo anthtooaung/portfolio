@@ -1,50 +1,76 @@
 ---
-title: "Resume"
-subtitle: "Full-stack developer with a passion for building modern web experiences."
-sections:
-  - heading: "Experience"
-    items:
-      - title: "Full-Stack Developer"
-        organization: "Freelance / Personal Projects"
-        period: "2023 — Present"
-        details:
-          - "Built and deployed multiple web applications using React, TypeScript, and Node.js"
-          - "Designed responsive UIs with Tailwind CSS and shadcn/ui component libraries"
-          - "Implemented REST APIs, database schemas, and authentication flows"
-      - title: "Frontend Developer"
-        organization: "Open Source Contributions"
-        period: "2022 — Present"
-        details:
-          - "Contributed to React-based projects and developer tooling"
-          - "Built reusable component libraries with CVA variant patterns"
-          - "Improved accessibility and performance in existing codebases"
-
-  - heading: "Education"
-    items:
-      - title: "Bachelor's Degree"
-        organization: "University"
-        period: "2019 — 2023"
-        details:
-          - "Computer Science / Software Engineering"
-          - "Relevant coursework: Data Structures, Algorithms, Web Development"
-
-  - heading: "Skills"
-    items:
-      - title: "Frontend"
-        details:
-          - "React, TypeScript, Tailwind CSS, shadcn/ui, Vite"
-      - title: "Backend"
-        details:
-          - "Node.js, Express, PostgreSQL, REST APIs"
-      - title: "Tools"
-        details:
-          - "Git, GitHub, Linux, VS Code, Figma"
-
-  - heading: "Certifications"
-    items:
-      - title: "Various Professional Certificates"
-        details:
-          - "View all certificates in the Achievements section on the home page"
+{
+  "title": "Ant Htoo Aung (Mr.Ant)",
+  "subtitle": "Full-stack developer crafting web platforms, AI tools, and desktop software.",
+  "sections": [
+    {
+      "heading": "Experience",
+      "items": [
+        {
+          "title": "Full-Stack Web Developer",
+          "organization": "Hackathons & Personal Products",
+          "period": "2024 — Present",
+          "details": [
+            "7 Echo (NASA Space Apps Challenge): Built an interactive bilingual (English/Burmese) platform with Team DevVerse using React, TypeScript, and Python to visualize 2025 Myanmar earthquake satellite data and before-and-after maps.",
+            "My Diary (AI Journal): Engineered and deployed an AI-powered personal diary (React 19, Express 5, SQLite, OpenAI API) featuring emotion tracking, goal coaching, and visual analytics.",
+            "SiteSphere: Built and open-sourced a full-stack Laravel website review platform with user authentication, review management, and responsive UI."
+          ]
+        },
+        {
+          "title": "Software Engineering & Foundations",
+          "organization": "Academic & Systems Projects",
+          "period": "2024 — 2026",
+          "details": [
+            "Porsche Management System: Developed a JavaFX and MySQL dealership management app using MVC architecture, featuring inventory/order tracking, OTP authentication, and dashboard analytics.",
+            "IPP-System & Area-51: Built an object-oriented Java employee workflow manager and an interactive multi-page web experience using Tailwind CSS and custom animations.",
+            "Education & Certifications: Diploma in IT (Metro IT & Japanese Language Centre), ITPEC FE Certified (MCF), and JLPT N3."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Education",
+      "items": [
+        {
+          "title": "Diploma in IT",
+          "organization": "Metro IT & Japanese Language Centre (Yangon)"
+        }
+      ]
+    },
+    {
+      "heading": "Skills",
+      "items": [
+        {
+          "title": "Web & AI",
+          "details": [
+            "React, TypeScript, PHP/Laravel, Express, OpenAI API"
+          ]
+        },
+        {
+          "title": "Desktop & Databases",
+          "details": [
+            "Java, JavaFX, MVC architecture, MySQL, SQLite"
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Certifications",
+      "items": [
+        {
+          "title": "ITPEC Fundamental Information Technology Engineer (FE)",
+          "organization": "MCF"
+        },
+        {
+          "title": "JLPT N3",
+          "details": [
+            "Japanese language proficiency"
+          ]
+        }
+      ]
+    }
+  ]
+}
 ---
 
-Developer-focused resume showcasing technical skills and project experience.
+Full-stack developer based in Yangon, Myanmar. Open to collaborations and engineering roles.

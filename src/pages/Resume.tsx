@@ -105,10 +105,7 @@ export function ResumePage() {
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                   {section.items?.map((item, j) => (
-                    <Card
-                      key={j}
-                      className="flex flex-col hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-ink-hover"
-                    >
+                    <Card key={j} tone="moss" className="flex flex-col">
                       <CardHeader className="pb-2">
                         {item.period && (
                           <Badge variant="default" className="mb-2 self-start">

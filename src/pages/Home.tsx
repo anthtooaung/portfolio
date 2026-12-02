@@ -1,7 +1,7 @@
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
-import { ContentSection } from '@/components/sections/ContentSection';
+import { ProjectsSection } from '@/components/sections/ProjectsSection';
 
 export function Home() {
   return (
@@ -9,7 +9,7 @@ export function Home() {
       <HeroSection />
       <AboutSection />
       <ExperienceSection />
-      <ContentSection />
+      <ProjectsSection />
     </>
   );
 }

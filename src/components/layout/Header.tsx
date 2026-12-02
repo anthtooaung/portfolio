@@ -12,7 +12,7 @@ const SECTION_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'content', label: 'Content' },
+  { id: 'projects', label: 'Projects' },
 ];
 
 const SECTION_IDS = SECTION_LINKS.map((s) => s.id);
@@ -21,10 +21,18 @@ export function Header() {
   const { pathname } = useLocation();
   const activeSection = useScrollSpy(SECTION_IDS, pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
 
   const navRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [underline, setUnderline] = useState({ left: 0, width: 0, ready: false });
+
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY <= 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [pathname]);
 
   const activeKey = pathname === '/' ? `#${activeSection}` : '';
 
@@ -55,7 +63,15 @@ export function Header() {
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className="sky-navigation sticky top-0 z-40 border-b border-border-soft/75 bg-paper/85 backdrop-blur-md">
+    <header
+      data-at-top={atTop ? 'true' : 'false'}
+      className={cn(
+        'sky-navigation sticky top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300',
+        atTop
+          ? 'border-transparent bg-transparent backdrop-blur-none'
+          : 'border-border-soft/75 bg-paper/85 backdrop-blur-md',
+      )}
+    >
       <nav
         aria-label="Main navigation"
         className="mx-auto flex h-[68px] max-w-[1040px] items-center justify-between gap-6 px-6 md:pl-10 md:pr-20"
@@ -119,13 +135,13 @@ export function Header() {
               asChild
               className="hidden hover:border-moss hover:bg-moss-pale lg:inline-flex"
             >
-              <a href={`mailto:${contact.email}`}>
+              <Link to="/#contact">
                 <span
                   aria-hidden="true"
                   className="size-[7px] rounded-full bg-moss animate-pulse-dot"
                 />
                 <span>Available</span>
-              </a>
+              </Link>
             </Badge>
           )}
 

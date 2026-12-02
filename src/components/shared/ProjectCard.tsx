@@ -63,7 +63,10 @@ export function ProjectCard({
 
   return (
     <>
-      <Card className="group flex flex-col overflow-hidden rounded-organic hover:-translate-y-1 hover:shadow-[6px_8px_0_#cfc8ae]">
+      <Card
+        tone={isEven ? 'moss' : 'gold'}
+        className="group flex flex-col overflow-hidden"
+      >
         {/* Watercolor stage */}
         <div
           aria-hidden="true"
@@ -169,7 +172,7 @@ export function ProjectCard({
             </div>
           )}
 
-          <span className="font-hand absolute bottom-3.5 right-4 rotate-4 rounded-lg border-[1.5px] border-border-strong bg-paper-card px-2.5 py-0.5 text-[1.08rem] font-semibold text-moss-dark shadow-[2px_2px_0_rgba(47,38,29,0.14)]">
+          <span className="watercolor-note font-hand absolute bottom-3.5 right-4 rotate-4 rounded-lg border-[1.5px] border-border-strong bg-paper-card px-2.5 py-0.5 text-[1.08rem] font-semibold text-moss-dark shadow-[2px_2px_0_rgba(47,38,29,0.14)]">
             {isPortfolio ? 'Markdown-driven' : isDashboard ? 'Real-time charts' : 'Field build'}
           </span>
         </div>

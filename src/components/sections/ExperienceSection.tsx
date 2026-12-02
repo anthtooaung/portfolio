@@ -14,34 +14,11 @@ interface ResumeSection {
   items?: ExperienceItem[];
 }
 
-const DEFAULT_EXPERIENCE: ExperienceItem[] = [
-  {
-    period: '2023 — Present',
-    title: 'Full-Stack Developer',
-    organization: 'Freelance / Personal Projects',
-    details: [
-      'Built and deployed multiple web applications using React, TypeScript, and Node.js.',
-      'Designed responsive UIs with Tailwind CSS and shadcn/ui component libraries.',
-      'Implemented REST APIs, database schemas, and authentication flows.',
-    ],
-  },
-  {
-    period: '2022 — Present',
-    title: 'Frontend Developer',
-    organization: 'Open Source Contributions',
-    details: [
-      'Contributed to React-based projects and developer tooling.',
-      'Built reusable component libraries with CVA variant patterns.',
-      'Improved accessibility and performance in existing codebases.',
-    ],
-  },
-];
-
 export function ExperienceSection() {
   const resume = getSection('resume.md');
   const subtitle = resume?.meta.subtitle
     ? String(resume.meta.subtitle)
-    : 'Full-stack developer with a passion for building modern web experiences.';
+    : 'Full-stack developer crafting web platforms, AI tools, and desktop software.';
 
   const sections = (resume?.meta.sections as ResumeSection[]) || [];
   const experienceBlock = sections.find(
@@ -50,7 +27,7 @@ export function ExperienceSection() {
   const items =
     experienceBlock?.items && experienceBlock.items.length > 0
       ? experienceBlock.items
-      : DEFAULT_EXPERIENCE;
+      : [];
 
   return (
     <section id="experience" className="day-sky py-20 md:py-22">
@@ -69,10 +46,7 @@ export function ExperienceSection() {
 
         <div className="mt-9.5 grid grid-cols-1 gap-6 md:grid-cols-2">
           {items.map((item, idx) => (
-            <Card
-              key={item.title || idx}
-              className="flex flex-col hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-ink-hover"
-            >
+            <Card key={item.title || idx} tone="moss" className="flex flex-col">
               <CardHeader className="px-6 pt-6.5 pb-2">
                 {item.period && (
                   <Badge variant="default" className="mb-3.5 self-start">

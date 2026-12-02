@@ -16,8 +16,10 @@ import heroRaw from '../content/home/hero.md?raw';
 import aboutRaw from '../content/home/about.md?raw';
 import skillsRaw from '../content/home/skills.md?raw';
 import contactRaw from '../content/home/contact.md?raw';
-import portfolioRaw from '../content/projects/portfolio.md?raw';
-import dashboardRaw from '../content/projects/dashboard.md?raw';
+import sevenEchoRaw from '../content/projects/7-echo.md?raw';
+import myDiaryRaw from '../content/projects/my-diary.md?raw';
+import siteSphereRaw from '../content/projects/sitesphere.md?raw';
+import porscheRaw from '../content/projects/porsche-management.md?raw';
 import resumeRaw from '../content/resume.md?raw';
 
 const modules: Record<string, string> = {
@@ -25,8 +27,10 @@ const modules: Record<string, string> = {
   './content/home/about.md': aboutRaw,
   './content/home/skills.md': skillsRaw,
   './content/home/contact.md': contactRaw,
-  './content/projects/portfolio.md': portfolioRaw,
-  './content/projects/dashboard.md': dashboardRaw,
+  './content/projects/7-echo.md': sevenEchoRaw,
+  './content/projects/my-diary.md': myDiaryRaw,
+  './content/projects/sitesphere.md': siteSphereRaw,
+  './content/projects/porsche-management.md': porscheRaw,
   './content/resume.md': resumeRaw,
 };
 
@@ -47,6 +51,8 @@ function parseYamlValue(value: string): unknown {
 }
 
 function parseYamlSimple(yaml: string): Record<string, unknown> {
+  // JSON is valid YAML and preserves nested résumé/content structures.
+  if (yaml.trimStart().startsWith('{')) return JSON.parse(yaml);
   const result: Record<string, unknown> = {};
   let currentKey = '';
   let isArray = false;

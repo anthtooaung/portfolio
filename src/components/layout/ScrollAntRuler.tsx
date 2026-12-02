@@ -2,9 +2,9 @@ import { useEffect, useRef, useState, type ElementType } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   Briefcase,
+  FolderSimple,
   House,
   MoonStars,
-  Notebook,
   User,
 } from '@phosphor-icons/react';
 
@@ -18,172 +18,341 @@ const TRACKED_SECTIONS: SectionNode[] = [
   { id: 'home', label: 'Home', icon: House },
   { id: 'about', label: 'About', icon: User },
   { id: 'experience', label: 'Experience', icon: Briefcase },
-  { id: 'content', label: 'Content', icon: Notebook },
-  { id: 'footer', label: 'Footer', icon: MoonStars },
+  { id: 'projects', label: 'Projects', icon: FolderSimple },
+  { id: 'contact', label: 'Contact', icon: MoonStars },
 ];
 
-type DrawFn = (facing: number, phase: number, walking: number) => void;
+type DrawFn = (
+  facing: number,
+  phase: number,
+  walking: number,
+  idleTime: number,
+  nightGlow: number,
+) => void;
 
-interface LegLayer {
-  image: HTMLCanvasElement;
-  joint: [number, number];
-  side: number;
+const INK = '#2a1d14';
+
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
 }
 
-function makeScrollSprite(
-  canvas: HTMLCanvasElement,
-  source: string,
-): Promise<DrawFn | null> {
-  const context = canvas.getContext('2d');
-  if (!context) return Promise.resolve(null);
+function createMrAntRenderer(canvas: HTMLCanvasElement): DrawFn | null {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
 
-  const image = new Image();
-  image.src = source;
+  return function draw(
+    facing: number,
+    phase: number,
+    walking: number,
+    idleTime: number,
+    nightGlow: number,
+  ) {
+    const size = canvas.width;
+    ctx.clearRect(0, 0, size, size);
+    ctx.save();
+    ctx.translate(size / 2, size / 2);
 
-  return image
-    .decode()
-    .then(() => {
-      const cutout = document.createElement('canvas');
-      cutout.width = 180;
-      cutout.height = 262;
-      const sheet = cutout.getContext('2d', { willReadFrequently: true });
-      if (!sheet) return null;
+    // Subtle warm firefly lantern aura when Mr.Ant enters the night sky section
+    if (nightGlow > 0.02) {
+      const aura = ctx.createRadialGradient(0, 0, size * 0.06, 0, 0, size * 0.44);
+      aura.addColorStop(0, `rgba(255, 240, 178, ${(0.36 * nightGlow).toFixed(3)})`);
+      aura.addColorStop(0.55, `rgba(238, 224, 152, ${(0.16 * nightGlow).toFixed(3)})`);
+      aura.addColorStop(1, 'rgba(238, 224, 152, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.44, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
-      sheet.drawImage(image, 230, 42, 180, 262, 0, 0, 180, 262);
-      const pixels = sheet.getImageData(0, 0, 180, 262);
-      for (let i = 0; i < pixels.data.length; i += 4) {
-        const lightness = Math.min(
-          pixels.data[i],
-          pixels.data[i + 1],
-          pixels.data[i + 2],
-        );
-        pixels.data[i + 3] *= Math.min(
-          1,
-          Math.max(0, (223 - lightness) / 36),
-        );
-      }
-      sheet.putImageData(pixels, 0, 0);
+    // Scale from 200x200 logical space to canvas pixels
+    const scale = size / 200;
+    ctx.scale(scale, scale);
 
-      const legShapes: {
-        joint: [number, number];
-        points: [number, number][];
-      }[] = [
-        {
-          joint: [306, 156],
-          points: [
-            [310, 151],
-            [307, 163],
-            [266, 151],
-            [237, 112],
-            [247, 101],
-            [262, 104],
-            [282, 140],
-          ],
-        },
-        {
-          joint: [304, 172],
-          points: [
-            [311, 164],
-            [310, 180],
-            [279, 187],
-            [253, 228],
-            [236, 221],
-            [244, 203],
-            [270, 173],
-          ],
-        },
-        {
-          joint: [307, 198],
-          points: [
-            [311, 190],
-            [318, 208],
-            [284, 239],
-            [279, 286],
-            [258, 297],
-            [256, 284],
-            [271, 274],
-            [271, 234],
-          ],
-        },
-      ];
+    // Gentle body sway aligned with alternating tripod stride
+    const bodySway = Math.sin(phase) * 0.045 * walking;
+    ctx.rotate(facing + bodySway);
 
-      function shapePath(
-        g: CanvasRenderingContext2D,
-        points: [number, number][],
-      ) {
-        g.beginPath();
-        points.forEach(([x, y], i) => {
-          if (i === 0) g.moveTo(x - 230, y - 42);
-          else g.lineTo(x - 230, y - 42);
-        });
-        g.closePath();
-      }
+    // Soft grounded shadow under Mr.Ant
+    ctx.save();
+    ctx.fillStyle = `rgba(47, 38, 29, ${(0.14 * (1 - nightGlow * 0.5)).toFixed(3)})`;
+    ctx.beginPath();
+    ctx.ellipse(2, 10, 22, 48, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
 
-      const body = document.createElement('canvas');
-      body.width = cutout.width;
-      body.height = cutout.height;
-      const center = body.getContext('2d');
-      if (!center) return null;
+    // 1. Six articulated legs with authentic alternating tripod gait
+    // Tripod A (phase): Left-Front, Right-Mid, Left-Back
+    // Tripod B (phase + PI): Right-Front, Left-Mid, Right-Back
+    const legConfigs: {
+      side: -1 | 1;
+      group: 0 | 1;
+      hip: [number, number];
+      knee: [number, number];
+      foot: [number, number];
+      amp: number;
+    }[] = [
+      // Front pair
+      { side: -1, group: 0, hip: [-11, -17], knee: [-28, -32], foot: [-36, -48], amp: 0.22 },
+      { side: 1, group: 1, hip: [11, -17], knee: [28, -32], foot: [36, -48], amp: 0.22 },
+      // Middle pair
+      { side: -1, group: 1, hip: [-13, -1], knee: [-34, -4], foot: [-42, 11], amp: 0.19 },
+      { side: 1, group: 0, hip: [13, -1], knee: [34, -4], foot: [42, 11], amp: 0.19 },
+      // Back pair
+      { side: -1, group: 0, hip: [-12, 15], knee: [-32, 31], foot: [-34, 52], amp: 0.21 },
+      { side: 1, group: 1, hip: [12, 15], knee: [32, 31], foot: [34, 52], amp: 0.21 },
+    ];
 
-      center.drawImage(cutout, 0, 0);
-      center.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const leg of legConfigs) {
+      const swing =
+        Math.sin(phase + leg.group * Math.PI) * leg.amp * walking * leg.side;
+      const [hx, hy] = leg.hip;
+      const [kx, ky] = leg.knee;
+      const [fx, fy] = leg.foot;
 
-      const legs: LegLayer[] = [];
-      for (const side of [1, -1]) {
-        const mirror = ([x, y]: [number, number]): [number, number] => [
-          side === 1 ? x : 639 - x,
-          y,
-        ];
-        for (const leg of legShapes) {
-          const points = leg.points.map(mirror);
-          shapePath(center, points);
-          center.fill();
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.rotate(swing);
+      ctx.translate(-hx, -hy);
 
-          const layer = document.createElement('canvas');
-          layer.width = cutout.width;
-          layer.height = cutout.height;
-          const paint = layer.getContext('2d');
-          if (paint) {
-            shapePath(paint, points);
-            paint.clip();
-            paint.drawImage(cutout, 0, 0);
-            legs.push({ image: layer, joint: mirror(leg.joint), side });
-          }
-        }
-      }
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3.4;
+      ctx.beginPath();
+      ctx.moveTo(hx, hy);
+      ctx.lineTo(kx, ky);
+      ctx.lineTo(fx, fy);
+      ctx.stroke();
 
-      return function draw(facing: number, phase: number, walking: number) {
-        const size = canvas.width;
-        context.clearRect(0, 0, size, size);
-        context.save();
-        context.translate(size / 2, size / 2);
-        context.rotate(facing + Math.sin(phase * 2) * 0.035 * walking);
-        context.scale(size / 291, size / 291);
-        context.translate(-90, -131);
+      // Tiny rounded foot pad
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.ellipse(fx, fy, 3.2, 2.2, leg.side * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
 
-        if (walking < 0.025) {
-          context.drawImage(cutout, 0, 0);
-        } else {
-          legs.forEach((leg, i) => {
-            const [x, y] = leg.joint;
-            const swing =
-              Math.sin(phase + i * Math.PI) *
-              walking *
-              (0.13 + (i % 3) * 0.025);
+    // 2. Striped watercolor chestnut abdomen (gaster)
+    ctx.save();
+    const abdGrad = ctx.createRadialGradient(-5, 31, 3, 0, 39, 28);
+    abdGrad.addColorStop(0, '#d8ab7a');
+    abdGrad.addColorStop(0.55, '#ab7345');
+    abdGrad.addColorStop(1, '#754827');
+    ctx.fillStyle = abdGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, 39, 20, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
 
-            context.save();
-            context.translate(x - 230, y - 42);
-            context.rotate(swing * leg.side);
-            context.translate(230 - x, 42 - y);
-            context.drawImage(leg.image, 0, 0);
-            context.restore();
-          });
-          context.drawImage(body, 0, 0);
-        }
-        context.restore();
-      };
-    })
-    .catch(() => null);
+    // Subtle storybook stripes clipped to abdomen
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(72, 41, 20, 0.55)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(0, 17, 25, Math.PI * 0.28, Math.PI * 0.72);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 29, 26, Math.PI * 0.26, Math.PI * 0.74);
+    ctx.stroke();
+    // Watercolor specular highlight on abdomen
+    ctx.fillStyle = 'rgba(255, 245, 224, 0.34)';
+    ctx.beginPath();
+    ctx.ellipse(-7, 30, 5.5, 11, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3.1;
+    ctx.beginPath();
+    ctx.ellipse(0, 39, 20, 26, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Petiole (waist node)
+    ctx.fillStyle = '#9c683d';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.ellipse(0, 13, 7, 5.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 4. Thorax beneath backpack
+    const thoraxGrad = ctx.createRadialGradient(-4, -8, 2, 0, -5, 19);
+    thoraxGrad.addColorStop(0, '#d6a978');
+    thoraxGrad.addColorStop(0.65, '#a87144');
+    thoraxGrad.addColorStop(1, '#7a4b29');
+    ctx.fillStyle = thoraxGrad;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(0, -5, 14, 17, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 5. Signature Mr.Ant Olive-Green Explorer Backpack + tucked woodland leaf
+    ctx.save();
+    const packBob = Math.sin(phase * 2) * 0.7 * walking;
+    ctx.translate(0, packBob);
+
+    // Cute tucked woodland leaf peeking from the right side of the pack
+    const leafSway =
+      Math.sin(idleTime * 1.9) * 0.06 + Math.sin(phase) * 0.14 * walking;
+    ctx.save();
+    ctx.translate(14, -2);
+    ctx.rotate(0.45 + leafSway);
+    ctx.fillStyle = '#7c9852';
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(9, -8, 17, -2);
+    ctx.quadraticCurveTo(9, 7, 0, 0);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = '#384e2d';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(2, 0);
+    ctx.lineTo(13, -1.5);
+    ctx.stroke();
+    ctx.restore();
+
+    // Olive shoulder straps hugging thorax
+    ctx.strokeStyle = '#6f7e43';
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(-11, -15);
+    ctx.quadraticCurveTo(-15, -7, -12, 2);
+    ctx.moveTo(11, -15);
+    ctx.quadraticCurveTo(15, -7, 12, 2);
+    ctx.stroke();
+
+    // Backpack body
+    const packGrad = ctx.createLinearGradient(-15, -16, 15, 10);
+    packGrad.addColorStop(0, '#c6cb85');
+    packGrad.addColorStop(0.55, '#9ea762');
+    packGrad.addColorStop(1, '#788446');
+    ctx.fillStyle = packGrad;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2.6;
+    drawRoundedRect(ctx, -15.5, -15, 31, 25, 8);
+    ctx.fill();
+    ctx.stroke();
+
+    // Backpack top flap seam + warm terracotta/dandelion clasp
+    ctx.strokeStyle = 'rgba(42, 29, 20, 0.75)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-14.5, -5);
+    ctx.quadraticCurveTo(0, 2, 14.5, -5);
+    ctx.stroke();
+
+    // Small center strap + brass buckle
+    ctx.fillStyle = '#8c5a37';
+    drawRoundedRect(ctx, -3, -8, 6, 12, 2);
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    ctx.fillStyle = '#e8c05a';
+    drawRoundedRect(ctx, -3.5, -3.5, 7, 4.5, 1.5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 6. Expressive curved antennae (gentle idle sway + lively stride bounce)
+    const antIdleL = Math.sin(idleTime * 2.1) * 0.05;
+    const antIdleR = Math.sin(idleTime * 2.1 + 1.1) * 0.05;
+    const antWalk = Math.sin(phase) * 0.1 * walking;
+
+    for (const side of [-1, 1] as const) {
+      const sway = (side === -1 ? antIdleL : antIdleR) + antWalk * side;
+      ctx.save();
+      ctx.translate(side * 7, -48);
+      ctx.rotate(sway);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.7;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(side * 4, -14, side * 15, -24);
+      ctx.stroke();
+
+      // Signature rounded chestnut tip bulb
+      ctx.fillStyle = '#8c5a37';
+      ctx.beginPath();
+      ctx.arc(side * 15.5, -24.5, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f3d8a0';
+      ctx.beginPath();
+      ctx.arc(side * 14.7, -25.4, 1.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 7. Friendly storybook head
+    ctx.save();
+    const headGrad = ctx.createRadialGradient(-6, -38, 3, 0, -34, 23);
+    headGrad.addColorStop(0, '#dfb385');
+    headGrad.addColorStop(0.6, '#b47d4e');
+    headGrad.addColorStop(1, '#7e4f2c');
+    ctx.fillStyle = headGrad;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3.1;
+    ctx.beginPath();
+    ctx.ellipse(0, -34, 20.5, 18.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Soft watercolor crown highlight
+    ctx.fillStyle = 'rgba(255, 246, 228, 0.32)';
+    ctx.beginPath();
+    ctx.ellipse(-6, -32, 6, 8, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Expressive storybook eyes peeking near the front rim
+    for (const side of [-1, 1] as const) {
+      ctx.fillStyle = '#fffdf7';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(side * 9.5, -45.5, 5.4, 4.4, side * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Pupil looking ahead along the trail
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.arc(side * 9.3, -46.8, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiny catchlight
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(side * 8.6, -47.6, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.restore();
+  };
 }
 
 export function ScrollAntRuler() {
@@ -208,10 +377,15 @@ export function ScrollAntRuler() {
     if (!pathEl || !antEl || !walkedEl || !spriteEl) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const draw = createMrAntRenderer(spriteEl);
+    if (!draw) return;
 
-    let draw: DrawFn | null = null;
+    pathEl.hidden = false;
+
     let pageStops: number[] = [];
-    let stopFractions: number[] = [0, 0.25, 0.5, 0.75, 1];
+    const stopFractions: number[] = TRACKED_SECTIONS.map(
+      (_, idx) => idx / Math.max(1, TRACKED_SECTIONS.length - 1),
+    );
     let maxScroll = 0;
     let span = 0;
     let current = 0;
@@ -223,6 +397,40 @@ export function ScrollAntRuler() {
     let frame = 0;
     let last = 0;
     let cancelled = false;
+    let dragging = false;
+    let grabOffsetY = 0;
+
+    function scrollYToFraction(y: number): number {
+      if (maxScroll <= 0 || pageStops.length < 2) return 0;
+      const clamped = Math.min(maxScroll, Math.max(0, y));
+      for (let i = 0; i < pageStops.length - 1; i++) {
+        const startY = pageStops[i];
+        const endY = pageStops[i + 1];
+        if (clamped <= endY || i === pageStops.length - 2) {
+          const seg = endY - startY;
+          const t = seg > 0 ? (clamped - startY) / seg : 0;
+          return (
+            stopFractions[i] + t * (stopFractions[i + 1] - stopFractions[i])
+          );
+        }
+      }
+      return 1;
+    }
+
+    function fractionToScrollY(frac: number): number {
+      if (maxScroll <= 0 || pageStops.length < 2) return 0;
+      const clamped = Math.min(1, Math.max(0, frac));
+      for (let i = 0; i < stopFractions.length - 1; i++) {
+        const startF = stopFractions[i];
+        const endF = stopFractions[i + 1];
+        if (clamped <= endF || i === stopFractions.length - 2) {
+          const seg = endF - startF;
+          const t = seg > 0 ? (clamped - startF) / seg : 0;
+          return pageStops[i] + t * (pageStops[i + 1] - pageStops[i]);
+        }
+      }
+      return maxScroll;
+    }
 
     function positionTrail() {
       if (!pathEl || !antEl) return;
@@ -230,9 +438,9 @@ export function ScrollAntRuler() {
       const headerHeight = siteHeader ? siteHeader.offsetHeight : 68;
       root.style.setProperty('--trail-header', `${headerHeight}px`);
       maxScroll = Math.max(1, root.scrollHeight - root.clientHeight);
-      const startsAt = headerHeight + 79;
+      const startsAt = headerHeight + 24;
 
-      pageStops = TRACKED_SECTIONS.map(({ id }, index) => {
+      const rawStops = TRACKED_SECTIONS.map(({ id }, index) => {
         if (index === 0) return 0;
         if (index === TRACKED_SECTIONS.length - 1) return maxScroll;
         const section = document.getElementById(id);
@@ -246,16 +454,17 @@ export function ScrollAntRuler() {
         );
       });
 
-      // Space section icons along the full footprint line at their scroll stop fractions
-      stopFractions = pageStops.map((stop, idx) => {
-        if (idx === 0) return 0;
-        if (idx === TRACKED_SECTIONS.length - 1) return 1;
-        return Math.min(0.88, Math.max(0.08, stop / maxScroll));
-      });
+      // Guarantee monotonic stops so piecewise-linear mapping is always smooth
+      pageStops = rawStops.reduce<number[]>((acc, stop, idx) => {
+        const prev = idx > 0 ? acc[idx - 1] : 0;
+        acc.push(Math.max(prev, stop));
+        return acc;
+      }, []);
 
       span = Math.max(0, pathEl.clientHeight - antEl.clientHeight);
       const halfCarrier = antEl.clientHeight / 2;
 
+      // Space all section milestones evenly along the ruler
       nodeRefs.current.forEach((btn, idx) => {
         if (!btn) return;
         const y = halfCarrier + stopFractions[idx] * span;
@@ -268,7 +477,7 @@ export function ScrollAntRuler() {
     function findPosition() {
       let sectionIndex = 0;
       for (let i = 1; i < pageStops.length - 1; i++) {
-        if (window.scrollY + 8 >= pageStops[i]) sectionIndex = i;
+        if (window.scrollY + 24 >= pageStops[i]) sectionIndex = i;
       }
       if (window.scrollY + 24 >= maxScroll && maxScroll > 0) {
         sectionIndex = TRACKED_SECTIONS.length - 1;
@@ -277,11 +486,48 @@ export function ScrollAntRuler() {
         current = sectionIndex;
         setActiveIndex(current);
       }
-      const fraction =
-        maxScroll > 0
-          ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
-          : 0;
-      return fraction * span;
+      return scrollYToFraction(window.scrollY) * span;
+    }
+
+    function onAntPointerDown(e: PointerEvent) {
+      if (!antEl || !pathEl || e.button !== 0) return;
+      e.preventDefault();
+      dragging = true;
+      antEl.dataset.dragging = 'true';
+      document.body.style.userSelect = 'none';
+      const antRect = antEl.getBoundingClientRect();
+      grabOffsetY = e.clientY - (antRect.top + antRect.height / 2);
+      try {
+        antEl.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is unavailable
+      }
+    }
+
+    function onAntPointerMove(e: PointerEvent) {
+      if (!dragging || !pathEl || !antEl || span <= 0) return;
+      const pathRect = pathEl.getBoundingClientRect();
+      const halfCarrier = antEl.clientHeight / 2;
+      const rawPos = e.clientY - pathRect.top - halfCarrier - grabOffsetY;
+      const clampedPos = Math.min(span, Math.max(0, rawPos));
+      const frac = clampedPos / span;
+      window.scrollTo({ top: fractionToScrollY(frac), behavior: 'instant' });
+      schedule();
+    }
+
+    function onAntPointerUp(e: PointerEvent) {
+      if (!dragging || !antEl) return;
+      dragging = false;
+      delete antEl.dataset.dragging;
+      document.body.style.userSelect = '';
+      try {
+        if (antEl.hasPointerCapture(e.pointerId)) {
+          antEl.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore
+      }
+      schedule();
     }
 
     function updateNodeStates() {
@@ -308,12 +554,23 @@ export function ScrollAntRuler() {
       );
     }
 
-    function paint() {
+    function computeNightGlow(): number {
+      if (!antEl) return 0;
+      const night = document.querySelector('.night-landscape');
+      if (!night) return 0;
+      const sky = night.getBoundingClientRect();
+      const rect = antEl.getBoundingClientRect();
+      const centerY = rect.top + rect.height / 2;
+      return Math.min(1, Math.max(0, (centerY - sky.top) / (sky.height * 0.42)));
+    }
+
+    function paint(time: number) {
       if (!antEl || !walkedEl) return;
       const offset = `${position.toFixed(2)}px`;
       antEl.style.transform = `translate3d(-50%, ${offset}, 0)`;
       walkedEl.style.height = `${Math.max(0, position).toFixed(1)}px`;
-      draw?.(facing, phase, gait);
+      const idleSeconds = reduceMotion.matches ? 0 : time * 0.001;
+      draw?.(facing, phase, gait, idleSeconds, computeNightGlow());
     }
 
     function update(time: number) {
@@ -327,7 +584,7 @@ export function ScrollAntRuler() {
         position = target;
         gait = 0;
         updateNodeStates();
-        paint();
+        paint(time);
         last = 0;
         return;
       }
@@ -343,18 +600,18 @@ export function ScrollAntRuler() {
           : remaining * (1 - Math.exp(-dt / 87));
       position += step;
       const travel = Math.abs(step);
-      const strength = travel > 0.052 ? Math.min(1, 0.45 + 0.4 * travel) : 0;
-      gait += (strength - gait) * (1 - Math.exp(-dt / 80));
+      const strength = travel > 0.052 ? Math.min(1, 0.45 + 0.36 * travel) : 0;
+      gait += (strength - gait) * (1 - Math.exp(-dt / 85));
 
       updateNodeStates();
 
-      phase += travel * 0.38;
+      phase += travel * 0.34;
       const angle = Math.atan2(
         Math.sin(heading - facing),
         Math.cos(heading - facing),
       );
-      facing += angle * (1 - Math.exp(-dt / 92));
-      paint();
+      facing += angle * (1 - Math.exp(-dt / 95));
+      paint(time);
 
       if (
         Math.abs(target - position) > 0.16 ||
@@ -376,6 +633,10 @@ export function ScrollAntRuler() {
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', positionTrail, { passive: true });
     reduceMotion.addEventListener('change', schedule);
+    antEl.addEventListener('pointerdown', onAntPointerDown);
+    antEl.addEventListener('pointermove', onAntPointerMove);
+    antEl.addEventListener('pointerup', onAntPointerUp);
+    antEl.addEventListener('pointercancel', onAntPointerUp);
 
     const mainEl = document.querySelector('main');
     const resizeObserver =
@@ -385,24 +646,22 @@ export function ScrollAntRuler() {
     if (resizeObserver && mainEl) resizeObserver.observe(mainEl);
 
     positionTrail();
-
-    makeScrollSprite(spriteEl, '/assets/ant-carrier.png').then((renderer) => {
-      if (cancelled || !renderer) return;
-      draw = renderer;
-      pathEl.hidden = false;
-      positionTrail();
-      position = findPosition();
-      updateNodeStates();
-      paint();
-      schedule();
-    });
+    position = findPosition();
+    updateNodeStates();
+    paint(performance.now());
+    schedule();
 
     return () => {
       cancelled = true;
       if (frame) cancelAnimationFrame(frame);
+      document.body.style.userSelect = '';
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', positionTrail);
       reduceMotion.removeEventListener('change', schedule);
+      antEl.removeEventListener('pointerdown', onAntPointerDown);
+      antEl.removeEventListener('pointermove', onAntPointerMove);
+      antEl.removeEventListener('pointerup', onAntPointerUp);
+      antEl.removeEventListener('pointercancel', onAntPointerUp);
       resizeObserver?.disconnect();
     };
   }, [pathname]);
@@ -416,10 +675,13 @@ export function ScrollAntRuler() {
 
   return (
     <div ref={pathRef} className="carry-path" aria-hidden="true" hidden>
-      {/* Walked ant footprints trail behind the ant */}
+      {/* Subtle dashed field-journal guide connecting all milestones */}
+      <div className="trail-guide-line" />
+
+      {/* Walked ant footprints trail behind Mr.Ant */}
       <div ref={walkedLineRef} className="footprint-walked-line" />
 
-      {/* Woodland milestone checkpoints along the footprint trail */}
+      {/* Woodland milestone checkpoints along the trail */}
       {TRACKED_SECTIONS.map(({ id, label, icon: Icon }, idx) => {
         const isBlooming = reachedIndex === idx;
         const isActive = activeIndex === idx;
@@ -454,9 +716,13 @@ export function ScrollAntRuler() {
         );
       })}
 
-      {/* Walking Ant (100% uncovered so its head, eyes, and antennae are always clear) */}
-      <div ref={antRef} className="carry-ant">
-        <canvas ref={canvasRef} width={180} height={180} />
+      {/* Mr.Ant Explorer walking along the journal trail — hold & drag to scroll */}
+      <div
+        ref={antRef}
+        className="carry-ant"
+        title="Hold and drag Mr.Ant to scroll"
+      >
+        <canvas ref={canvasRef} width={200} height={200} />
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
-import { AnimatedIllustration } from '@/components/shared/AnimatedIllustration';
-import { ArrowRight, Leaf } from '@phosphor-icons/react';
+import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
+import { Leaf, Code, SealCheck, Translate, Plant } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Card, type CardTone } from '@/components/ui/card';
 import { getSection } from '@/lib/markdown';
 
 export function HeroSection() {
@@ -11,76 +12,96 @@ export function HeroSection() {
   const title = String(hero.meta.title || 'Mr.Ant');
   const subtitle = hero.meta.subtitle ? String(hero.meta.subtitle) : 'Full-Stack Developer';
   const cta = hero.meta.cta ? String(hero.meta.cta) : 'View Experience';
-  const rawCtaLink = hero.meta.ctaLink ? String(hero.meta.ctaLink) : '#experience';
-  const ctaLink = rawCtaLink === '#projects' ? '#experience' : rawCtaLink;
+  const ctaLink = hero.meta.ctaLink ? String(hero.meta.ctaLink) : '#projects';
 
   return (
     <section
       id="home"
-      className="day-sky relative flex flex-col py-6 md:py-8 lg:min-h-[calc(100svh-69px)] lg:py-5"
+      className="day-sky hero-home"
     >
-      <div className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-6 md:pl-10 md:pr-20">
-        <div className="my-auto grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8">
+        <SectionAtmosphere scene="wind" />
+      <div className="hero-layout mx-auto w-full max-w-[1120px] px-6 md:pl-10 md:pr-20">
+        <div className="hero-main">
           {/* Copy column */}
-          <div className="animate-fade-up">
+          <div className="hero-copy animate-fade-up">
             <Badge variant="dandelion" className="mb-3 lg:mb-3.5">
               <Leaf weight="bold" className="size-4" aria-hidden="true" />
               Field Notes &amp; Portfolio
             </Badge>
 
-            <h1 className="font-serif text-[clamp(2.35rem,4.8vw,4.15rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-              Small steps
+            <h1 className="hero-heading font-serif font-bold tracking-[-0.035em] text-ink">
+              Tiny Details.
               <br />
-              <span className="relative inline-block font-normal italic text-moss">
-                Thoughtful
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-1 -right-1 bottom-1 -z-10 h-2.5 -rotate-1 rounded-full bg-dandelion/30"
-                />
-              </span>
-              <br />
-              software
+              <span className="hero-heading-emphasis">
+                Solid
+              </span>{' '}
+              systems.
             </h1>
 
-            <p className="mt-2.5 font-mono text-[0.9rem] font-medium text-terracotta lg:mt-3">
-              {title} — {subtitle}
+            <p className="hero-identity text-[0.875rem] text-terracotta">
+              <strong className="font-bold italic">{title}</strong> · {subtitle}
             </p>
 
-            <p className="mt-2.5 max-w-[470px] text-[0.98rem] leading-[1.68] text-ink-soft lg:mt-3">
-              {hero.content.trim()} I craft responsive, accessible interfaces with
-              React, TypeScript, and Tailwind CSS — turning curious ideas into
-              real, working products.
+            <p className="hero-intro max-w-[470px] text-base text-ink-soft">
+              {hero.content.trim()}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="hero-actions flex flex-wrap items-center gap-3">
               <Button size="lg" asChild>
                 <a href={ctaLink}>
                   {cta}
-                  <ArrowRight weight="bold" aria-hidden="true" />
                 </a>
               </Button>
               <Button variant="outline" size="lg" asChild>
                 <a href="#about">Read My Story</a>
               </Button>
             </div>
+
           </div>
 
           {/* Watercolor illustration column */}
-          <figure className="order-first flex flex-col items-center lg:order-none animate-fade-up animation-delay-100">
-            <div className="relative w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[min(450px,54svh)]">
-              <AnimatedIllustration scene="stream"
+          <figure className="hero-figure animate-fade-up animation-delay-100">
+            <div className="hero-art-wrap">
+              <img
                 src="/assets/ant-bridge.png"
                 alt="Illustration of an adventurous ant crossing a woodland stream on a fallen branch"
                 width={1024}
                 height={1024}
                 fetchPriority="high"
-                className="illustration h-auto max-h-[54svh] w-full object-contain"
+                className="hero-art illustration"
               />
-              <figcaption className="font-hand absolute bottom-2 right-3 -rotate-5 rounded-[10px] border-[1.5px] border-border-strong bg-paper-card px-3 py-1 text-[1.2rem] font-semibold leading-tight text-moss shadow-[3px_3px_0_var(--border-soft)]">
+              <figcaption className="hero-caption font-hand px-3 py-1 text-[1.125rem] font-bold leading-tight text-moss">
                 One little step at a time.
               </figcaption>
             </div>
           </figure>
+        </div>
+        <div className="hero-notes">
+            <dl className="hero-credentials grid grid-cols-2 gap-3">
+              {(
+                [
+                  { value: 'Full-Stack & AI', label: 'Focus', icon: Code, tone: 'moss' },
+                  { value: 'ITPEC FE', label: 'Certified', icon: SealCheck, tone: 'gold' },
+                  { value: 'JLPT N3', label: 'Proficient', icon: Translate, tone: 'blue' },
+                  { value: '2024 — Present', label: 'Building', icon: Plant, tone: 'clay' },
+                ] as { value: string; label: string; icon: typeof Code; tone: CardTone }[]
+              ).map(({ value, label, icon: Icon, tone }) => (
+                <Card key={label} tone={tone} size="compact" interactive={false} className="hero-credential">
+                  <dt className="flex items-center gap-2 text-[0.875rem] font-bold leading-snug text-ink">
+                    <span className="hero-credential-icon" aria-hidden="true">
+                      <Icon weight="duotone" className="size-[19px]" />
+                    </span>
+                    {value}
+                  </dt>
+                  <dd className="mt-0.5 pl-10 text-[0.875rem] leading-snug text-ink-soft">{label}</dd>
+                </Card>
+              ))}
+            </dl>
+            <ul className="hero-principles flex flex-wrap justify-center gap-x-6 gap-y-1 text-[0.8125rem] text-ink-soft">
+              {['Clean, Maintainable Architecture', 'Accessible, Clear Interfaces', 'Continuous Learning'].map((principle) => (
+                <li key={principle}>✦ {principle}</li>
+              ))}
+            </ul>
         </div>
       </div>
     </section>
