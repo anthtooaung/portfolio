@@ -48,13 +48,15 @@ export function Footer() {
 
   return (
     <>
-      {/* One-Screen Starry Night Contact Section (Home only) */}
+      {/* Seamless Dusk-to-Night Bridge + One-Screen Starry Night Contact Section (Home only) */}
       {isHome && (
-        <section
-          id="contact"
-          className="night-footer night-landscape contact-section"
-          aria-label="Contact"
-        >
+        <>
+          <div className="dusk-transition" aria-hidden="true" />
+          <section
+            id="contact"
+            className="night-footer night-landscape contact-section"
+            aria-label="Contact"
+          >
           <SectionAtmosphere scene="dream" />
           <div className="night-sky" aria-hidden="true">
             <span className="night-moon" />
@@ -171,6 +173,7 @@ export function Footer() {
             </div>
           </div>
         </section>
+        </>
       )}
 
       {/* Real Portfolio Footer — exact original night-footer bg-paper (#1c3444) background */}
@@ -182,7 +185,7 @@ export function Footer() {
             <div>
               <Link
                 to="/#home"
-                className="inline-flex items-center gap-2.5 font-serif text-[1.35rem] font-bold tracking-[-0.03em] text-ink"
+                className="group inline-flex items-center gap-2.5 font-serif text-[1.35rem] font-bold tracking-[-0.03em] text-ink"
               >
                 <TiltAvatar size={34} alt="" />
                 <span>
@@ -219,11 +222,6 @@ export function Footer() {
                 <li>
                   <Link to="/#about" className="transition-colors hover:text-stream">
                     About
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/#experience" className="transition-colors hover:text-stream">
-                    Experience
                   </Link>
                 </li>
                 <li>

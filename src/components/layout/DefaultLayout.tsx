@@ -16,6 +16,8 @@ export function DefaultLayout() {
       frame = 0;
       const night = layout.querySelector('.night-landscape');
       const sky = night?.getBoundingClientRect();
+      const dusk = layout.querySelector('.dusk-transition');
+      const duskRect = dusk?.getBoundingClientRect();
       const header = layout.querySelector<HTMLElement>('header');
       if (header) {
         const sampleY = header.getBoundingClientRect().bottom;
@@ -37,16 +39,23 @@ export function DefaultLayout() {
           header.style.setProperty('--day-sky-color', `color-mix(in srgb, ${to} ${blend.toFixed(2)}%, ${from})`);
           header.dataset.skySection = section.id;
         } else {
-          header.style.setProperty('--day-sky-color', sky && sky.top <= sampleY ? '#c8ced0' : '#f8f4e8');
-          header.dataset.skySection = sky && sky.top <= sampleY ? 'night' : 'home';
+          const overNight = Boolean(sky && sky.top <= sampleY + 12);
+          const overDusk = Boolean(duskRect && duskRect.top <= sampleY && !overNight);
+          header.style.setProperty('--day-sky-color', overNight ? '#1c3444' : overDusk ? '#c8ced0' : '#f8f4e8');
+          header.dataset.skySection = overNight || overDusk ? 'night' : 'home';
         }
       }
       layout.querySelectorAll<HTMLElement>('header, .carry-path, .trail-section-node').forEach((element) => {
         const rect = element.getBoundingClientRect();
         // Each fixed control follows the sky directly behind its own position.
-        const progress = sky
-          ? Math.min(1, Math.max(0, (rect.top + rect.height / 2 - sky.top) / (sky.height * 0.48)))
-          : 0;
+        const isHeader = element.tagName === 'HEADER';
+        const samplePoint = isHeader ? rect.bottom : rect.top + rect.height / 2;
+        let progress = 0;
+        if (sky && samplePoint >= sky.top - (isHeader ? 12 : 0)) {
+          progress = 1;
+        } else if (duskRect && duskRect.height > 0 && samplePoint > duskRect.top) {
+          progress = Math.min(1, Math.max(0, (samplePoint - duskRect.top) / duskRect.height));
+        }
         element.style.setProperty('--night-blend', `${(progress * 100).toFixed(2)}%`);
         element.dataset.overNight = progress > 0 ? 'true' : 'false';
       });

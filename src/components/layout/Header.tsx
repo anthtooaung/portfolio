@@ -11,8 +11,8 @@ import { cn } from '@/lib/utils';
 const SECTION_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 const SECTION_IDS = SECTION_LINKS.map((s) => s.id);
@@ -81,7 +81,7 @@ export function Header() {
           to="/#home"
           onClick={closeMobile}
           aria-label="Mr.Ant Home"
-          className="inline-flex shrink-0 items-center gap-2.5 font-serif text-[1.32rem] font-bold tracking-[-0.03em] text-ink"
+          className="group inline-flex shrink-0 items-center gap-2.5 font-serif text-[1.32rem] font-bold tracking-[-0.03em] text-ink"
         >
           <TiltAvatar size={36} alt="Mr.Ant avatar logo" />
           <span>

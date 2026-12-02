@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ElementType } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
-  Briefcase,
+  EnvelopeSimple,
   FolderSimple,
   House,
   MoonStars,
@@ -17,9 +17,9 @@ interface SectionNode {
 const TRACKED_SECTIONS: SectionNode[] = [
   { id: 'home', label: 'Home', icon: House },
   { id: 'about', label: 'About', icon: User },
-  { id: 'experience', label: 'Experience', icon: Briefcase },
   { id: 'projects', label: 'Projects', icon: FolderSimple },
-  { id: 'contact', label: 'Contact', icon: MoonStars },
+  { id: 'contact', label: 'Contact', icon: EnvelopeSimple },
+  { id: 'footer', label: 'Footer', icon: MoonStars },
 ];
 
 type DrawFn = (
@@ -438,7 +438,8 @@ export function ScrollAntRuler() {
       const headerHeight = siteHeader ? siteHeader.offsetHeight : 68;
       root.style.setProperty('--trail-header', `${headerHeight}px`);
       maxScroll = Math.max(1, root.scrollHeight - root.clientHeight);
-      const startsAt = headerHeight + 24;
+      // Match `scroll-padding-top: 69px` so landing on any section centers Mr.Ant on its node
+      const startsAt = headerHeight + 1;
 
       const rawStops = TRACKED_SECTIONS.map(({ id }, index) => {
         if (index === 0) return 0;
@@ -475,18 +476,26 @@ export function ScrollAntRuler() {
     }
 
     function findPosition() {
+      const targetPos = scrollYToFraction(window.scrollY) * span;
       let sectionIndex = 0;
       for (let i = 1; i < pageStops.length - 1; i++) {
-        if (window.scrollY + 24 >= pageStops[i]) sectionIndex = i;
+        if (window.scrollY + 12 >= pageStops[i]) sectionIndex = i;
       }
-      if (window.scrollY + 24 >= maxScroll && maxScroll > 0) {
+      if (window.scrollY + 8 >= maxScroll && maxScroll > 0) {
         sectionIndex = TRACKED_SECTIONS.length - 1;
+      }
+      // Keep the active label in sync whenever Mr.Ant is blooming on a milestone node
+      for (let i = 0; i < stopFractions.length; i++) {
+        if (Math.abs(targetPos - stopFractions[i] * span) <= 28) {
+          sectionIndex = i;
+          break;
+        }
       }
       if (sectionIndex !== current) {
         current = sectionIndex;
         setActiveIndex(current);
       }
-      return scrollYToFraction(window.scrollY) * span;
+      return targetPos;
     }
 
     function onAntPointerDown(e: PointerEvent) {
@@ -638,12 +647,11 @@ export function ScrollAntRuler() {
     antEl.addEventListener('pointerup', onAntPointerUp);
     antEl.addEventListener('pointercancel', onAntPointerUp);
 
-    const mainEl = document.querySelector('main');
     const resizeObserver =
-      'ResizeObserver' in window && mainEl
+      'ResizeObserver' in window
         ? new ResizeObserver(positionTrail)
         : null;
-    if (resizeObserver && mainEl) resizeObserver.observe(mainEl);
+    if (resizeObserver) resizeObserver.observe(document.body);
 
     positionTrail();
     position = findPosition();
@@ -669,6 +677,13 @@ export function ScrollAntRuler() {
   if (pathname !== '/') return null;
 
   const scrollToSection = (id: string) => {
+    if (id === 'footer') {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'smooth',
+      });
+      return;
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };

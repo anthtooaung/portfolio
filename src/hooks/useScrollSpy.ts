@@ -9,14 +9,21 @@ export function useScrollSpy(sectionIds: string[], pathname: string) {
   const [activeId, setActiveId] = useState(sectionIds[0]);
 
   useEffect(() => {
+    const visible = new Set<string>();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        const intersecting = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visible.add(entry.target.id);
+          } else {
+            visible.delete(entry.target.id);
+          }
+        });
 
-        if (intersecting.length > 0) {
-          setActiveId(intersecting[0].target.id);
+        const nextActive = sectionIds.find((id) => visible.has(id));
+        if (nextActive) {
+          setActiveId(nextActive);
         }
       },
       {

@@ -11,7 +11,7 @@ export function HeroSection() {
 
   const title = String(hero.meta.title || 'Mr.Ant');
   const subtitle = hero.meta.subtitle ? String(hero.meta.subtitle) : 'Full-Stack Developer';
-  const cta = hero.meta.cta ? String(hero.meta.cta) : 'View Experience';
+  const cta = hero.meta.cta ? String(hero.meta.cta) : 'View My Work';
   const ctaLink = hero.meta.ctaLink ? String(hero.meta.ctaLink) : '#projects';
 
   return (
