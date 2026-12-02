@@ -1,4 +1,5 @@
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
+import { SkeletonImage } from '@/components/shared/SkeletonImage';
 import { Leaf, Code, SealCheck, Translate, Plant } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -62,12 +63,14 @@ export function HeroSection() {
           {/* Watercolor illustration column */}
           <figure className="hero-figure animate-fade-up animation-delay-100">
             <div className="hero-art-wrap">
-              <img
+              <SkeletonImage
                 src="/assets/ant-bridge.png"
                 alt="Illustration of an adventurous ant crossing a woodland stream on a fallen branch"
                 width={1024}
                 height={1024}
                 fetchPriority="high"
+                wrapperClassName="w-full"
+                skeletonClassName="rounded-[28px]"
                 className="hero-art illustration"
               />
               <figcaption className="illustration-caption hero-caption">

@@ -1501,7 +1501,24 @@ header, .carry-path, .trail-section-node {
   .about-story-art img { width: min(100%, 300px, 42svh); }
   .about-story-copy h2 { font-size: 2rem; }
   .about-story-card { padding: 18px 20px 16px; }
-  .about-tabs { gap: 8px; }
+  .about-tabs { flex-wrap: nowrap; gap: 6px; }
+  .about-tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    gap: 4px;
+    min-height: 34px;
+    padding: 4px 8px 4px 5px;
+    font-size: 0.75rem;
+  }
+  .about-tab svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .about-tab-number { width: 18px; height: 18px; font-size: 0.6rem; flex-shrink: 0; }
+}
+@media (max-width: 360px) {
+  .about-tabs { gap: 4px; }
+  .about-tab { gap: 3px; padding: 4px 6px 4px 4px; font-size: 0.7rem; }
+  .about-tab svg { width: 12px; height: 12px; }
+  .about-tab-number { width: 16px; height: 16px; font-size: 0.56rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-tab, .about-note-arrow, .about-note-dot, .about-note-icon { transition: none; }
@@ -1648,6 +1665,52 @@ header, .carry-path, .trail-section-node {
   }
 }
 
+/* Warm parchment shimmer for skeleton loading states. */
+.storybook-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--paper-warm) 82%, var(--border-soft) 18%);
+}
+
+.storybook-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 253, 247, 0.58) 50%,
+    transparent 100%
+  );
+  animation: storybook-shimmer 1.45s ease-in-out infinite;
+}
+
+.night-footer .storybook-skeleton {
+  background: rgba(45, 75, 91, 0.55);
+}
+
+.night-footer .storybook-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(237, 218, 153, 0.14) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes storybook-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storybook-skeleton::after {
+    animation: none;
+  }
+}
+
 /* Project collection: watercolor field-journal cards & storybook detail sheet. */
 .project-filter-bar {
   display: flex;
@@ -1699,6 +1762,7 @@ header, .carry-path, .trail-section-node {
 .project-journal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 22px;
 }
 

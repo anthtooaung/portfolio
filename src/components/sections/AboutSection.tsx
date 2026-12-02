@@ -3,6 +3,7 @@ import { CaretLeft, CaretRight, Compass, RocketLaunch, Translate } from '@phosph
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
+import { SkeletonImage } from '@/components/shared/SkeletonImage';
 import { Card, type CardTone } from '@/components/ui/card';
 import { getSection } from '@/lib/markdown';
 
@@ -51,10 +52,13 @@ export function AboutSection() {
       <SectionAtmosphere scene="rain" />
       <div className="about-story-layout mx-auto w-full max-w-[1120px] px-6 md:pl-10 md:pr-20">
         <figure className="about-story-art">
-          <img
+          <SkeletonImage
             src="/assets/ant-mushroom.png"
             alt="Illustration of the ant resting beneath a terracotta mushroom in the rain beside a friendly snail"
-            width={1024} height={1024} loading="lazy"
+            width={1024}
+            height={1024}
+            loading="lazy"
+            skeletonClassName="rounded-[28px]"
             className="illustration"
           />
           <figcaption className="illustration-caption">

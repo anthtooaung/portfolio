@@ -1,23 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, List, X } from '@phosphor-icons/react';
+import { ArrowUpRight, FileText, List, X } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { TiltAvatar } from '@/components/shared/TiltAvatar';
 import { useScrollSpy } from '@/hooks/useScrollSpy';
-import { contact } from '@/lib/contact';
 import { cn } from '@/lib/utils';
+
+const CV_PDF_URL = '/Ant-Htoo-Aung-CV.pdf';
 
 const SECTION_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Contact' },
-];
-
-const EXTRA_LINKS = [
-  { to: '/resume', label: 'Resume' },
-  { to: '/certificates', label: 'Certificates' },
 ];
 
 const SECTION_IDS = SECTION_LINKS.map((s) => s.id);
@@ -108,23 +104,23 @@ export function Header() {
             })}
           </div>
 
-          {/* Right availability pill + mobile hamburger trigger */}
+          {/* Right CV Form pill + mobile hamburger trigger */}
           <div className="flex items-center gap-2">
-            {contact.email && (
-              <Badge
-                variant="pill"
-                asChild
-                className="hidden hover:border-moss hover:bg-moss-pale lg:inline-flex"
+            <Badge
+              variant="pill"
+              asChild
+              className="hidden hover:border-moss hover:bg-moss-pale md:inline-flex"
+            >
+              <a
+                href={CV_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <Link to="/#contact">
-                  <span
-                    aria-hidden="true"
-                    className="size-[7px] rounded-full bg-moss animate-pulse-dot"
-                  />
-                  <span>Available</span>
-                </Link>
-              </Badge>
-            )}
+                <FileText weight="duotone" className="size-3.5 text-moss" aria-hidden="true" />
+                <span>CV Form</span>
+                <ArrowUpRight weight="bold" className="size-3 opacity-70" aria-hidden="true" />
+              </a>
+            </Badge>
 
             <Button
               type="button"
@@ -230,60 +226,28 @@ export function Header() {
                 );
               })}
             </div>
-
-            {/* Secondary pages */}
-            <div className="mt-6 border-t border-border-soft/75 pt-5">
-              <span className="mb-2 block px-3 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                Resources
-              </span>
-              <div className="flex flex-col gap-1">
-                {EXTRA_LINKS.map(({ to, label }) => {
-                  const active = pathname === to || pathname.startsWith(`${to}/`);
-                  return (
-                    <Link
-                      key={to}
-                      to={to}
-                      onClick={closeMobile}
-                      tabIndex={mobileOpen ? 0 : -1}
-                      aria-current={active ? 'page' : undefined}
-                      className={cn(
-                        'flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[0.92rem] font-semibold transition-colors',
-                        active
-                          ? 'border border-moss/25 bg-moss-pale/80 text-moss-dark'
-                          : 'border border-transparent text-ink-soft hover:bg-paper-warm hover:text-ink',
-                      )}
-                    >
-                      <span>{label}</span>
-                      <ArrowUpRight weight="bold" className="size-3.5 opacity-70" aria-hidden="true" />
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
           </div>
 
           {/* Sidebar footer */}
-          {contact.email && (
-            <div className="border-t border-border-soft/80 px-5 py-4">
-              <Badge
-                variant="pill"
-                asChild
-                className="w-full justify-center py-2 hover:border-moss hover:bg-moss-pale"
+          <div className="border-t border-border-soft/80 px-5 py-4">
+            <Badge
+              variant="pill"
+              asChild
+              className="w-full justify-center py-2 hover:border-moss hover:bg-moss-pale"
+            >
+              <a
+                href={CV_PDF_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMobile}
+                tabIndex={mobileOpen ? 0 : -1}
               >
-                <Link
-                  to="/#contact"
-                  onClick={closeMobile}
-                  tabIndex={mobileOpen ? 0 : -1}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="size-[7px] rounded-full bg-moss animate-pulse-dot"
-                  />
-                  <span>Available for work</span>
-                </Link>
-              </Badge>
-            </div>
-          )}
+                <FileText weight="duotone" className="size-3.5 text-moss" aria-hidden="true" />
+                <span>CV Form</span>
+                <ArrowUpRight weight="bold" className="size-3 opacity-70" aria-hidden="true" />
+              </a>
+            </Badge>
+          </div>
         </aside>
       </div>
     </>

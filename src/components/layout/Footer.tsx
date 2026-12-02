@@ -8,6 +8,7 @@ import {
   EnvelopeSimple,
 } from '@phosphor-icons/react';
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
+import { SkeletonImage } from '@/components/shared/SkeletonImage';
 import { SocialLinks } from '@/components/shared/SocialLinks';
 import { TiltAvatar } from '@/components/shared/TiltAvatar';
 import { IconButton } from '@/components/shared/IconButton';
@@ -72,12 +73,13 @@ export function Footer() {
             <div className="contact-layout grid w-full grid-cols-1 items-center gap-8 lg:gap-12">
               {/* Left: Sleeping Acorn Illustration + Italic Quote */}
               <figure className="contact-footer-art mx-auto flex flex-col items-center text-center">
-                <img
+                <SkeletonImage
                   src="/assets/ant-dreaming.png"
                   alt="Illustration of the ant sleeping peacefully in an acorn bed beneath a starry crescent moon sky"
                   width={1024}
                   height={1024}
                   loading="lazy"
+                  skeletonClassName="rounded-[28px]"
                   className="illustration h-auto w-full object-contain"
                 />
                 <figcaption className="illustration-caption">
@@ -258,22 +260,15 @@ export function Footer() {
               </h3>
               <ul className="mt-3.5 space-y-2.5 text-[0.88rem] text-ink-soft">
                 <li>
-                  <Link
-                    to="/resume"
+                  <a
+                    href="/Ant-Htoo-Aung-CV.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 transition-colors hover:text-stream"
                   >
-                    Resume
+                    CV Form
                     <ArrowUpRight weight="bold" className="size-3.5" aria-hidden="true" />
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/certificates"
-                    className="inline-flex items-center gap-1 transition-colors hover:text-stream"
-                  >
-                    Certificates
-                    <ArrowUpRight weight="bold" className="size-3.5" aria-hidden="true" />
-                  </Link>
+                  </a>
                 </li>
                 {githubSocial && (
                   <li>

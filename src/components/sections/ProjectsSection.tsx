@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
@@ -12,6 +12,7 @@ import {
   X,
 } from '@phosphor-icons/react';
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Dialog,
   DialogClose,
@@ -39,6 +40,7 @@ function resourceUrl(value: unknown): string | null {
 }
 
 function projectResources(project: ProjectFile) {
+  const hasBackendRepo = resourceUrl(project.meta.backendRepo) !== null;
   return [
     {
       label: 'Video',
@@ -59,9 +61,15 @@ function projectResources(project: ProjectFile) {
       Icon: ArrowSquareOut,
     },
     {
-      label: 'Source',
-      modalLabel: 'View Source Code',
+      label: hasBackendRepo ? 'Frontend' : 'Source',
+      modalLabel: hasBackendRepo ? 'Frontend Repo' : 'View Source Code',
       url: resourceUrl(project.meta.repo),
+      Icon: GithubLogo,
+    },
+    {
+      label: 'Backend',
+      modalLabel: 'Backend Repo',
+      url: resourceUrl(project.meta.backendRepo),
       Icon: GithubLogo,
     },
   ].filter((resource) => resource.url !== null);
@@ -108,6 +116,10 @@ export function ProjectsSection() {
   const projects = getProjects();
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [isFiltering, setIsFiltering] = useState(false);
+  const [lockedGridHeight, setLockedGridHeight] = useState<number | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const filterTimerRef = useRef<number | null>(null);
 
   const categoryTabs = (() => {
     const counts = new Map<string, number>();
@@ -125,6 +137,42 @@ export function ProjectsSection() {
     activeCategory === 'All'
       ? projects
       : projects.filter((project) => getProjectCategory(project) === activeCategory);
+
+  // Measure the full "All" grid height so switching tabs keeps the section height & sky consistent.
+  useEffect(() => {
+    if (activeCategory !== 'All' || isFiltering) return;
+    const measure = () => {
+      if (gridRef.current) {
+        setLockedGridHeight(gridRef.current.offsetHeight);
+      }
+    };
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    return () => window.removeEventListener('resize', measure);
+  }, [activeCategory, isFiltering]);
+
+  useEffect(() => {
+    return () => {
+      if (filterTimerRef.current) window.clearTimeout(filterTimerRef.current);
+    };
+  }, []);
+
+  const handleCategoryChange = (label: string) => {
+    if (label === activeCategory) return;
+    setSelectedIndex(null);
+    setActiveCategory(label);
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    if (filterTimerRef.current) window.clearTimeout(filterTimerRef.current);
+    setIsFiltering(true);
+    filterTimerRef.current = window.setTimeout(() => {
+      setIsFiltering(false);
+    }, 180);
+  };
 
   const selected =
     selectedIndex !== null ? visibleProjects[selectedIndex] ?? null : null;
@@ -173,7 +221,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="day-sky projects-section flex flex-col justify-center py-12 md:py-16 lg:min-h-[calc(100svh-69px)] lg:py-12"
+      className="day-sky projects-section flex flex-col justify-start py-12 md:py-16 lg:min-h-[calc(100svh-69px)] lg:py-14"
       aria-label="Selected Projects"
     >
       <SectionAtmosphere scene="campfire" />
@@ -203,10 +251,7 @@ export function ProjectsSection() {
                   type="button"
                   className="project-filter-tab"
                   aria-pressed={activeCategory === label}
-                  onClick={() => {
-                    setActiveCategory(label);
-                    setSelectedIndex(null);
-                  }}
+                  onClick={() => handleCategoryChange(label)}
                 >
                   <span>{label}</span>
                   <span className="project-filter-count">
@@ -218,8 +263,45 @@ export function ProjectsSection() {
           )}
         </div>
 
-        <div className="project-journal-grid">
-          {visibleProjects.map((project, index) => {
+        <div
+          ref={gridRef}
+          className="project-journal-grid"
+          style={
+            activeCategory !== 'All' && lockedGridHeight
+              ? { minHeight: `${lockedGridHeight}px` }
+              : undefined
+          }
+          aria-busy={isFiltering}
+        >
+          {isFiltering
+            ? visibleProjects.map((project) => (
+                <div
+                  key={`skeleton-${project.slug}`}
+                  className="project-journal-card pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <div className="project-card-meta">
+                    <Skeleton className="h-6 w-28 rounded-full" />
+                    <Skeleton className="h-4 w-24 rounded-md" />
+                  </div>
+                  <Skeleton className="h-7 w-2/3 rounded-lg" />
+                  <Skeleton className="mt-3 h-4 w-full rounded-md" />
+                  <Skeleton className="mt-2 h-4 w-4/5 rounded-md" />
+                  <div className="project-card-tags">
+                    <Skeleton className="h-6 w-16 rounded-md" />
+                    <Skeleton className="h-6 w-20 rounded-md" />
+                    <Skeleton className="h-6 w-14 rounded-md" />
+                  </div>
+                  <div className="project-card-footer">
+                    <div className="project-card-links">
+                      <Skeleton className="h-5 w-16 rounded-md" />
+                      <Skeleton className="h-5 w-16 rounded-md" />
+                    </div>
+                    <Skeleton className="h-8 w-28 rounded-full" />
+                  </div>
+                </div>
+              ))
+            : visibleProjects.map((project, index) => {
             const title = String(project.meta.title || project.slug);
             const globalIndex = projects.findIndex((p) => p.slug === project.slug);
             const tone = getProjectTone(project.meta.tone, globalIndex >= 0 ? globalIndex : index);
