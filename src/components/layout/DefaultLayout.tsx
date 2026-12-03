@@ -76,6 +76,8 @@ export function DefaultLayout() {
     };
   }, [pathname]);
 
+  const hideFooter = pathname.startsWith('/projects/');
+
   return (
     <div ref={layoutRef} className="relative flex min-h-screen flex-col">
       <a
@@ -89,7 +91,7 @@ export function DefaultLayout() {
         <Outlet />
       </main>
       <ScrollAntRuler />
-      <Footer />
+      {!hideFooter && <Footer />}
     </div>
   );
 }

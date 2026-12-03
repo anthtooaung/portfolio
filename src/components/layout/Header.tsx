@@ -54,7 +54,12 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  const activeKey = pathname === '/' ? `#${activeSection}` : '';
+  const activeKey =
+    pathname === '/'
+      ? `#${activeSection}`
+      : pathname.startsWith('/projects/')
+        ? '#projects'
+        : '';
 
   const closeMobile = () => setMobileOpen(false);
 

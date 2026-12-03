@@ -3,10 +3,12 @@ title: "QuizClash"
 badge: "Full-Stack"
 category: "Web & AI"
 kicker: "QuizClash · Ctrl Alt Defeat"
+team: "Ctrl Alt Defeat"
 tone: "stream"
 date: "2026-11-16"
 summary: "Turn static study notes into live, AI-powered multiplayer quiz battles in seconds."
 tags: ["FastAPI", "Python","React", "PostgreSQL", "WebSockets", "Docker"]
+highlightTabs: ["AI Parsing", "Live Rooms", "Bilingual"]
 repo: "https://github.com/ctrl-alt-defeat-project-study-group/quiz_clash_frontend"
 backendRepo: "https://github.com/ctrl-alt-defeat-project-study-group/quiz_clash_backend"
 images:

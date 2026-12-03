@@ -1,235 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {
-  ArrowRight,
-  ArrowSquareOut,
-  ArrowsOutSimple,
-  CaretLeft,
-  CaretRight,
-  GithubLogo,
-  Play,
-  PlayCircle,
-  Presentation,
-  X,
-} from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react';
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getProjects } from '@/lib/markdown';
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from '@/components/ui/dialog';
-import { getProjects, type ProjectFile } from '@/lib/markdown';
-
-type ProjectTone = 'clay' | 'moss' | 'stream' | 'gold';
-type ModalTab = 'overview' | 'highlights' | 'stack';
-
-interface ProjectMediaItem {
-  type: 'video' | 'image';
-  src: string;
-  thumb: string;
-  caption: string;
-  ytId?: string;
-}
-
-const ALL_TONES: ProjectTone[] = ['clay', 'moss', 'stream', 'gold'];
-
-function pickRandomTone(prev: ProjectTone | null): ProjectTone {
-  const pool = prev ? ALL_TONES.filter((t) => t !== prev) : ALL_TONES;
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function getYoutubeId(url: string): string | null {
-  try {
-    const parsed = new URL(url);
-    if (parsed.hostname.includes('youtu.be')) {
-      return parsed.pathname.slice(1) || null;
-    }
-    return parsed.searchParams.get('v');
-  } catch {
-    return null;
-  }
-}
-
-function getProjectMedia(project: ProjectFile): ProjectMediaItem[] {
-  const title = String(project.meta.title || project.slug);
-  const items: ProjectMediaItem[] = [];
-
-  const ytUrl = resourceUrl(project.meta.youtube);
-  if (ytUrl) {
-    const ytId = getYoutubeId(ytUrl);
-    if (ytId) {
-      items.push({
-        type: 'video',
-        src: ytUrl,
-        thumb: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
-        caption: `${title} · Video walkthrough (YouTube)`,
-        ytId,
-      });
-    }
-  }
-
-  const rawImages = project.meta.images;
-  if (Array.isArray(rawImages)) {
-    rawImages.forEach((entry, idx) => {
-      if (typeof entry === 'string') {
-        const src = resourceUrl(entry);
-        if (src) {
-          items.push({
-            type: 'image',
-            src,
-            thumb: src,
-            caption: `${title} · Screenshot ${idx + 1}`,
-          });
-        }
-      } else if (entry && typeof entry === 'object') {
-        const record = entry as Record<string, unknown>;
-        const src = resourceUrl(record.src);
-        if (src) {
-          items.push({
-            type: 'image',
-            src,
-            thumb: src,
-            caption:
-              typeof record.caption === 'string' && record.caption.trim()
-                ? record.caption.trim()
-                : `${title} · Screenshot ${idx + 1}`,
-          });
-        }
-      }
-    });
-  } else {
-    const singleImg = resourceUrl(project.meta.image);
-    if (singleImg) {
-      items.push({
-        type: 'image',
-        src: singleImg,
-        thumb: singleImg,
-        caption: `${title} · Preview`,
-      });
-    }
-  }
-
-  return items;
-}
-
-function getProjectTone(raw: unknown, index: number): ProjectTone {
-  if (typeof raw === 'string' && ALL_TONES.includes(raw as ProjectTone)) {
-    return raw as ProjectTone;
-  }
-  return ALL_TONES[index % ALL_TONES.length];
-}
-
-// Only render resources that have an actual web URL or local file path.
-function resourceUrl(value: unknown): string | null {
-  if (typeof value !== 'string') return null;
-  const url = value.trim();
-  return /^(https?:\/\/|\/(?!\/))/i.test(url) ? url : null;
-}
-
-function projectResources(project: ProjectFile) {
-  const hasBackendRepo = resourceUrl(project.meta.backendRepo) !== null;
-  return [
-    {
-      label: 'Video',
-      modalLabel: 'Watch Walkthrough',
-      url: resourceUrl(project.meta.youtube),
-      Icon: PlayCircle,
-    },
-    {
-      label: 'Slides',
-      modalLabel: 'View Slides',
-      url: resourceUrl(project.meta.presentation),
-      Icon: Presentation,
-    },
-    {
-      label: 'Demo',
-      modalLabel: 'Live Demo',
-      url: resourceUrl(project.meta.demo),
-      Icon: ArrowSquareOut,
-    },
-    {
-      label: hasBackendRepo ? 'Frontend' : 'Source',
-      modalLabel: hasBackendRepo ? 'Frontend Repo' : 'View Source Code',
-      url: resourceUrl(project.meta.repo),
-      Icon: GithubLogo,
-    },
-    {
-      label: 'Backend',
-      modalLabel: 'Backend Repo',
-      url: resourceUrl(project.meta.backendRepo),
-      Icon: GithubLogo,
-    },
-  ].filter((resource) => resource.url !== null);
-}
-
-function parseProjectNotes(markdown: string): {
-  overview: string;
-  highlights: string[];
-  extraMarkdown: string;
-} {
-  const highlightsMatch = markdown.match(/##\s+Highlights\s*\n([\s\S]*)/i);
-  if (!highlightsMatch || highlightsMatch.index === undefined) {
-    return { overview: '', highlights: [], extraMarkdown: markdown };
-  }
-
-  const overview = markdown.slice(0, highlightsMatch.index).trim();
-  const sectionBody = highlightsMatch[1].trim();
-  const nextHeading = sectionBody.search(/^##\s+/m);
-  const bulletsBlock = nextHeading >= 0 ? sectionBody.slice(0, nextHeading) : sectionBody;
-  const extraMarkdown = nextHeading >= 0 ? sectionBody.slice(nextHeading).trim() : '';
-
-  const highlights = bulletsBlock
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => /^[-*]\s+/.test(line))
-    .map((line) => line.replace(/^[-*]\s+/, '').trim());
-
-  return { overview, highlights, extraMarkdown };
-}
-
-const PROJECT_CATEGORIES = ['Web & AI', 'Desktop', 'Mobile'] as const;
-type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
-
-function getProjectCategory(project: ProjectFile): ProjectCategory {
-  const raw = typeof project.meta.category === 'string' ? project.meta.category.trim() : '';
-  if ((PROJECT_CATEGORIES as readonly string[]).includes(raw)) {
-    return raw as ProjectCategory;
-  }
-  return 'Web & AI';
-}
+  PROJECT_CATEGORIES,
+  getProjectCategory,
+  getProjectTone,
+  projectResources,
+} from '@/lib/projects';
 
 export function ProjectsSection() {
+  const navigate = useNavigate();
   const projects = getProjects();
   const [activeCategory, setActiveCategory] = useState<string>('All');
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [modalTone, setModalTone] = useState<ProjectTone>(() => pickRandomTone(null));
-  const [activeTab, setActiveTab] = useState<ModalTab>('overview');
-  const [mediaIndex, setMediaIndex] = useState(0);
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [isFiltering, setIsFiltering] = useState(false);
   const [lockedGridHeight, setLockedGridHeight] = useState<number | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const filterTimerRef = useRef<number | null>(null);
-
-  const openProjectModal = (idx: number) => {
-    setSelectedIndex(idx);
-    setModalTone((prev) => pickRandomTone(prev));
-    setActiveTab('overview');
-    setMediaIndex(0);
-    setVideoPlaying(false);
-    setLightboxOpen(false);
-  };
-
-  const closeProjectModal = () => {
-    setSelectedIndex(null);
-    setVideoPlaying(false);
-    setLightboxOpen(false);
-  };
 
   const categoryTabs = (() => {
     const counts = new Map<string, number>(PROJECT_CATEGORIES.map((cat) => [cat, 0]));
@@ -269,7 +60,6 @@ export function ProjectsSection() {
 
   const handleCategoryChange = (label: string) => {
     if (label === activeCategory) return;
-    setSelectedIndex(null);
     setActiveCategory(label);
 
     const prefersReducedMotion = window.matchMedia(
@@ -283,90 +73,6 @@ export function ProjectsSection() {
       setIsFiltering(false);
     }, 180);
   };
-
-  const selected =
-    selectedIndex !== null ? visibleProjects[selectedIndex] ?? null : null;
-  const selectedGlobalIndex = selected
-    ? projects.findIndex((p) => p.slug === selected.slug)
-    : -1;
-  const selectedTags = Array.isArray(selected?.meta.tags)
-    ? (selected.meta.tags as string[])
-    : [];
-  const selectedResources = selected ? projectResources(selected) : [];
-  const selectedNotes = selected ? parseProjectNotes(selected.content) : null;
-  const selectedMedia = selected ? getProjectMedia(selected) : [];
-  const activeMedia =
-    selectedMedia.length > 0
-      ? selectedMedia[Math.min(mediaIndex, selectedMedia.length - 1)]
-      : null;
-  const imageMediaIndices = selectedMedia.reduce<number[]>((acc, item, idx) => {
-    if (item.type === 'image') acc.push(idx);
-    return acc;
-  }, []);
-  const lightboxPos = imageMediaIndices.indexOf(mediaIndex);
-
-  const availableTabs: { id: ModalTab; label: string }[] = selected && selectedNotes
-    ? [
-        { id: 'overview', label: 'Overview' },
-        ...(selectedNotes.highlights.length > 0
-          ? [{ id: 'highlights' as const, label: `Highlights (${selectedNotes.highlights.length})` }]
-          : []),
-        ...(selectedTags.length > 0
-          ? [{ id: 'stack' as const, label: `Tech Stack (${selectedTags.length})` }]
-          : []),
-      ]
-    : [];
-  const currentTab: ModalTab = availableTabs.some((t) => t.id === activeTab)
-    ? activeTab
-    : 'overview';
-
-  const stepProject = (delta: number) => {
-    if (selectedIndex === null || visibleProjects.length === 0) return;
-    const nextIdx = (selectedIndex + delta + visibleProjects.length) % visibleProjects.length;
-    openProjectModal(nextIdx);
-  };
-
-  const stepMedia = (delta: number) => {
-    if (selectedMedia.length <= 1) return;
-    setMediaIndex((prev) => (prev + delta + selectedMedia.length) % selectedMedia.length);
-    setVideoPlaying(false);
-  };
-
-  const stepLightbox = (delta: number) => {
-    if (imageMediaIndices.length <= 1) return;
-    const currentPos = imageMediaIndices.indexOf(mediaIndex);
-    const start = currentPos >= 0 ? currentPos : 0;
-    const nextPos = (start + delta + imageMediaIndices.length) % imageMediaIndices.length;
-    setMediaIndex(imageMediaIndices[nextPos]);
-  };
-
-  useEffect(() => {
-    if (selectedIndex === null) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (lightboxOpen) {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          setLightboxOpen(false);
-        } else if (event.key === 'ArrowLeft') {
-          event.preventDefault();
-          stepLightbox(-1);
-        } else if (event.key === 'ArrowRight') {
-          event.preventDefault();
-          stepLightbox(1);
-        }
-        return;
-      }
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        stepProject(-1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        stepProject(1);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedIndex, visibleProjects.length, lightboxOpen, mediaIndex, imageMediaIndices.length]);
 
   return (
     <section
@@ -456,457 +162,94 @@ export function ProjectsSection() {
                   No {activeCategory} projects published yet — check back soon.
                 </div>
               ) : visibleProjects.map((project, index) => {
-            const title = String(project.meta.title || project.slug);
-            const globalIndex = projects.findIndex((p) => p.slug === project.slug);
-            const tone = getProjectTone(project.meta.tone, globalIndex >= 0 ? globalIndex : index);
-            const resources = projectResources(project);
-            const tags = Array.isArray(project.meta.tags)
-              ? (project.meta.tags as string[])
-              : [];
-            const entryNumber = String((globalIndex >= 0 ? globalIndex : index) + 1).padStart(2, '0');
+                const title = String(project.meta.title || project.slug);
+                const globalIndex = projects.findIndex((p) => p.slug === project.slug);
+                const tone = getProjectTone(project.meta.tone, globalIndex >= 0 ? globalIndex : index);
+                const resources = projectResources(project);
+                const tags = Array.isArray(project.meta.tags)
+                  ? (project.meta.tags as string[])
+                  : [];
+                const entryNumber = String((globalIndex >= 0 ? globalIndex : index) + 1).padStart(2, '0');
+                const detailPath = `/projects/${project.slug}`;
 
-            return (
-              <article
-                key={project.slug}
-                className="project-journal-card"
-                data-tone={tone}
-                onClick={(event) => {
-                  if ((event.target as HTMLElement).closest('a')) return;
-                  openProjectModal(index);
-                }}
-              >
-                <div className="project-card-meta">
-                  <span className="project-card-badge">
-                    <span className="project-card-badge-dot" aria-hidden="true" />
-                    {String(project.meta.badge || 'Project')}
-                  </span>
-                  <span className="project-card-index">
-                    No. {entryNumber}
-                  </span>
-                </div>
-
-                <h3 className="project-card-title">
-                  <button
-                    type="button"
+                return (
+                  <article
+                    key={project.slug}
+                    className="project-journal-card"
+                    data-tone={tone}
                     onClick={(event) => {
-                      event.stopPropagation();
-                      openProjectModal(index);
+                      if ((event.target as HTMLElement).closest('a')) return;
+                      navigate(detailPath);
                     }}
                   >
-                    {title}
-                  </button>
-                </h3>
-
-                <p className="project-card-summary">
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={{ p: ({ children }) => <>{children}</> }}
-                  >
-                    {String(project.meta.summary || project.content.trim().split('\n')[0])}
-                  </ReactMarkdown>
-                </p>
-
-                {tags.length > 0 && (
-                  <div className="project-card-tags">
-                    {tags.map((tag) => (
-                      <span key={tag} className="project-card-tag">
-                        {tag}
+                    <div className="project-card-meta">
+                      <span className="project-card-badge">
+                        <span className="project-card-badge-dot" aria-hidden="true" />
+                        {String(project.meta.badge || 'Project')}
                       </span>
-                    ))}
-                  </div>
-                )}
-
-                <div className="project-card-footer">
-                  <div className="project-card-links">
-                    {resources.map(({ label, url, Icon }) => (
-                      <a
-                        key={label}
-                        href={url!}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-card-link"
-                      >
-                        <Icon weight="duotone" className="size-4" aria-hidden="true" />
-                        <span>{label}</span>
-                      </a>
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    className="project-card-open"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      openProjectModal(index);
-                    }}
-                  >
-                    <span>Field notes</span>
-                    <ArrowRight weight="bold" className="size-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Warm Parchment Tabbed-Journal Project Dialog */}
-      <Dialog
-        open={selected !== null}
-        onOpenChange={(open) => {
-          if (!open) closeProjectModal();
-        }}
-      >
-        <DialogContent
-          showCloseButton={false}
-          data-tone={modalTone}
-          onEscapeKeyDown={(event) => {
-            if (lightboxOpen) {
-              event.preventDefault();
-              setLightboxOpen(false);
-            }
-          }}
-          className="project-modal-sheet max-h-[92svh] gap-0 overflow-hidden p-0 sm:max-w-[920px]"
-        >
-          {selected && selectedIndex !== null && selectedNotes && (
-            <>
-              <header className="project-modal-header">
-                <div className="project-modal-header-main">
-                  <div className="project-modal-meta-row">
-                    <span className="project-modal-kicker">
-                      {String(selected.meta.kicker || 'Featured Project')}
-                    </span>
-                    <span className="project-modal-entry">
-                      · No.{' '}
-                      {String(
-                        (selectedGlobalIndex >= 0 ? selectedGlobalIndex : selectedIndex) + 1,
-                      ).padStart(2, '0')}
-                    </span>
-                  </div>
-
-                  <div className="project-modal-title-row">
-                    <DialogTitle className="project-modal-title">
-                      {String(selected.meta.title || selected.slug)}
-                    </DialogTitle>
-                    {Boolean(selected.meta.badge) && (
-                      <span className="project-modal-badge">
-                        {String(selected.meta.badge)}
+                      <span className="project-card-index">
+                        No. {entryNumber}
                       </span>
-                    )}
-                  </div>
-                  <DialogDescription className="sr-only">
-                    Detailed project media, notes, and links for{' '}
-                    {String(selected.meta.title || selected.slug)}
-                  </DialogDescription>
-                </div>
-
-                <DialogClose asChild>
-                  <button
-                    type="button"
-                    className="project-modal-close"
-                    aria-label="Close project details"
-                  >
-                    <X weight="bold" className="size-4" aria-hidden="true" />
-                  </button>
-                </DialogClose>
-              </header>
-
-              <div className="project-modal-body">
-                {activeMedia && (
-                  <figure className="project-modal-media">
-                    <div className="project-modal-stage">
-                      {activeMedia.type === 'video' && activeMedia.ytId ? (
-                        videoPlaying ? (
-                          <iframe
-                            src={`https://www.youtube.com/embed/${activeMedia.ytId}?autoplay=1&rel=0`}
-                            title={`${String(selected.meta.title || selected.slug)} YouTube walkthrough`}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          />
-                        ) : (
-                          <button
-                            type="button"
-                            className="project-modal-video-trigger"
-                            onClick={() => setVideoPlaying(true)}
-                            aria-label={`Play ${String(selected.meta.title || selected.slug)} walkthrough`}
-                          >
-                            <img
-                              src={activeMedia.thumb}
-                              alt={`${String(selected.meta.title || selected.slug)} walkthrough thumbnail`}
-                            />
-                            <span className="project-modal-play-center" aria-hidden="true">
-                              <Play weight="fill" className="size-6 translate-x-[1px]" />
-                            </span>
-                            <span className="project-modal-play-badge">
-                              <Play weight="fill" className="size-3.5" aria-hidden="true" />
-                              <span>Play YouTube walkthrough</span>
-                            </span>
-                          </button>
-                        )
-                      ) : (
-                        <>
-                          <img src={activeMedia.src} alt={activeMedia.caption} decoding="async" />
-                          <button
-                            type="button"
-                            className="project-modal-expand-btn"
-                            onClick={() => setLightboxOpen(true)}
-                          >
-                            <ArrowsOutSimple weight="bold" className="size-3.5" aria-hidden="true" />
-                            <span>Expand</span>
-                          </button>
-                        </>
-                      )}
-
-                      {selectedMedia.length > 1 && (
-                        <>
-                          <button
-                            type="button"
-                            className="project-modal-media-nav project-modal-media-prev"
-                            onClick={() => stepMedia(-1)}
-                            aria-label="Previous project media"
-                          >
-                            <CaretLeft weight="bold" className="size-4" aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            className="project-modal-media-nav project-modal-media-next"
-                            onClick={() => stepMedia(1)}
-                            aria-label="Next project media"
-                          >
-                            <CaretRight weight="bold" className="size-4" aria-hidden="true" />
-                          </button>
-                        </>
-                      )}
                     </div>
 
-                    <div className="project-modal-media-footer">
-                      {selectedMedia.length > 1 && (
-                        <div
-                          className="project-modal-thumbs"
-                          role="group"
-                          aria-label="Project media gallery"
-                        >
-                          {selectedMedia.map((item, idx) => (
-                            <button
-                              key={`${item.type}-${item.src}-${idx}`}
-                              type="button"
-                              className="project-modal-thumb"
-                              aria-current={idx === mediaIndex ? 'true' : undefined}
-                              aria-label={
-                                item.type === 'video'
-                                  ? 'Show YouTube video'
-                                  : `Show screenshot ${idx + 1}`
-                              }
-                              onClick={() => {
-                                setMediaIndex(idx);
-                                setVideoPlaying(false);
-                              }}
-                            >
-                              <img src={item.thumb} alt="" loading="lazy" decoding="async" />
-                              {item.type === 'video' && (
-                                <span className="project-modal-thumb-tag">VID</span>
-                              )}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-
-                      <figcaption className="project-modal-caption">
-                        {activeMedia.caption}
-                        {selectedMedia.length > 1
-                          ? ` (${mediaIndex + 1}/${selectedMedia.length})`
-                          : ''}
-                      </figcaption>
-                    </div>
-                  </figure>
-                )}
-
-                <section className="project-modal-info" aria-label="Project notes">
-                  <div
-                    className="project-modal-tabs"
-                    role="tablist"
-                    aria-label="Project info sections"
-                  >
-                    {availableTabs.map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={currentTab === tab.id}
-                        className="project-modal-tab"
-                        onClick={() => setActiveTab(tab.id)}
+                    <h3 className="project-card-title">
+                      <Link
+                        to={detailPath}
+                        onClick={(event) => event.stopPropagation()}
                       >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
+                        {title}
+                      </Link>
+                    </h3>
 
-                  <div className="project-modal-tabpanel" role="tabpanel">
-                    {currentTab === 'overview' && (
-                      <>
-                        {typeof selected.meta.summary === 'string' &&
-                          selected.meta.summary.trim() &&
-                          selected.meta.summary.trim() !== selectedNotes.overview.trim() && (
-                            <blockquote className="project-modal-hook">
-                              <ReactMarkdown
-                                remarkPlugins={[remarkGfm]}
-                                components={{ p: ({ children }) => <>{children}</> }}
-                              >
-                                {selected.meta.summary.trim()}
-                              </ReactMarkdown>
-                            </blockquote>
-                          )}
+                    <p className="project-card-summary">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{ p: ({ children }) => <>{children}</> }}
+                      >
+                        {String(project.meta.summary || project.content.trim().split('\n')[0])}
+                      </ReactMarkdown>
+                    </p>
 
-                        {selectedNotes.overview && (
-                          <div className="project-modal-overview">
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                              {selectedNotes.overview}
-                            </ReactMarkdown>
-                          </div>
-                        )}
-
-                        {selectedNotes.extraMarkdown && (
-                          <div className="prose prose-sm max-w-none text-ink-soft prose-headings:font-serif prose-headings:text-ink prose-strong:font-bold prose-strong:text-ink prose-li:marker:text-moss">
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                              {selectedNotes.extraMarkdown}
-                            </ReactMarkdown>
-                          </div>
-                        )}
-                      </>
-                    )}
-
-                    {currentTab === 'highlights' && selectedNotes.highlights.length > 0 && (
-                      <ul className="project-modal-highlight-list">
-                        {selectedNotes.highlights.map((item) => (
-                          <li key={item}>
-                            <ReactMarkdown
-                              remarkPlugins={[remarkGfm]}
-                              components={{ p: ({ children }) => <>{children}</> }}
-                            >
-                              {item}
-                            </ReactMarkdown>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {currentTab === 'stack' && selectedTags.length > 0 && (
-                      <div className="project-modal-tags">
-                        {selectedTags.map((tag) => (
-                          <span key={tag} className="project-modal-tag">
+                    {tags.length > 0 && (
+                      <div className="project-card-tags">
+                        {tags.map((tag) => (
+                          <span key={tag} className="project-card-tag">
                             {tag}
                           </span>
                         ))}
                       </div>
                     )}
-                  </div>
-                </section>
-              </div>
 
-              <footer className="project-modal-footer">
-                <div className="project-modal-actions">
-                  {selectedResources.map(({ modalLabel, url, Icon }, idx) => (
-                    <a
-                      key={modalLabel}
-                      href={url!}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={
-                        idx === 0
-                          ? 'project-modal-btn project-modal-btn-primary'
-                          : 'project-modal-btn project-modal-btn-secondary'
-                      }
-                    >
-                      <Icon weight="bold" className="size-4" aria-hidden="true" />
-                      <span>{modalLabel}</span>
-                    </a>
-                  ))}
-                </div>
+                    <div className="project-card-footer">
+                      <div className="project-card-links">
+                        {resources.map(({ label, url, Icon }) => (
+                          <a
+                            key={label}
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-card-link"
+                          >
+                            <Icon weight="duotone" className="size-4" aria-hidden="true" />
+                            <span>{label}</span>
+                          </a>
+                        ))}
+                      </div>
 
-                {visibleProjects.length > 1 && (
-                  <div className="project-modal-pager" aria-label="Browse projects">
-                    <button
-                      type="button"
-                      className="project-modal-pager-btn"
-                      onClick={() => stepProject(-1)}
-                      aria-label="Previous project"
-                    >
-                      <CaretLeft weight="bold" className="size-3.5" aria-hidden="true" />
-                    </button>
-                    <span className="project-modal-pager-label">
-                      {selectedIndex + 1} / {visibleProjects.length}
-                    </span>
-                    <button
-                      type="button"
-                      className="project-modal-pager-btn"
-                      onClick={() => stepProject(1)}
-                      aria-label="Next project"
-                    >
-                      <CaretRight weight="bold" className="size-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
-              </footer>
-
-              {lightboxOpen && activeMedia && activeMedia.type === 'image' && (
-                <div
-                  className="project-modal-lightbox"
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label="Expanded project screenshot"
-                  onClick={(event) => {
-                    if (event.target === event.currentTarget) setLightboxOpen(false);
-                  }}
-                >
-                  <div className="project-modal-lightbox-bar">
-                    <span>
-                      {activeMedia.caption}
-                      {imageMediaIndices.length > 1 && lightboxPos >= 0
-                        ? ` (${lightboxPos + 1} / ${imageMediaIndices.length})`
-                        : ''}
-                    </span>
-                    <button
-                      type="button"
-                      className="project-modal-lightbox-close"
-                      onClick={() => setLightboxOpen(false)}
-                    >
-                      Close (Esc)
-                    </button>
-                  </div>
-                  <div
-                    className="project-modal-lightbox-stage"
-                    onClick={(event) => {
-                      if (event.target === event.currentTarget) setLightboxOpen(false);
-                    }}
-                  >
-                    {imageMediaIndices.length > 1 && (
-                      <button
-                        type="button"
-                        className="project-modal-lightbox-nav project-modal-lightbox-prev"
-                        onClick={() => stepLightbox(-1)}
-                        aria-label="Previous screenshot"
+                      <Link
+                        to={detailPath}
+                        className="project-card-open"
+                        onClick={(event) => event.stopPropagation()}
                       >
-                        <CaretLeft weight="bold" className="size-5" aria-hidden="true" />
-                      </button>
-                    )}
-                    <img src={activeMedia.src} alt={activeMedia.caption} decoding="async" />
-                    {imageMediaIndices.length > 1 && (
-                      <button
-                        type="button"
-                        className="project-modal-lightbox-nav project-modal-lightbox-next"
-                        onClick={() => stepLightbox(1)}
-                        aria-label="Next screenshot"
-                      >
-                        <CaretRight weight="bold" className="size-5" aria-hidden="true" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+                        <span>Field notes</span>
+                        <ArrowRight weight="bold" className="size-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+        </div>
+      </div>
     </section>
   );
 }

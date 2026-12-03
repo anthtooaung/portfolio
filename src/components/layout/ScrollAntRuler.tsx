@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState, type ElementType } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
+  ArrowRight,
+  BookOpen,
+  Compass,
   EnvelopeSimple,
   FolderSimple,
   House,
+  Images,
   MoonStars,
   User,
 } from '@phosphor-icons/react';
@@ -14,12 +18,19 @@ interface SectionNode {
   icon: ElementType;
 }
 
-const TRACKED_SECTIONS: SectionNode[] = [
+const HOME_SECTIONS: SectionNode[] = [
   { id: 'home', label: 'Home', icon: House },
   { id: 'about', label: 'About', icon: User },
   { id: 'projects', label: 'Projects', icon: FolderSimple },
   { id: 'contact', label: 'Contact', icon: EnvelopeSimple },
   { id: 'footer', label: 'Footer', icon: MoonStars },
+];
+
+const PROJECT_SECTIONS: SectionNode[] = [
+  { id: 'sec-snapshots', label: 'Snapshots', icon: Images },
+  { id: 'sec-overview', label: 'Overview', icon: BookOpen },
+  { id: 'sec-highlights', label: 'Highlights', icon: Compass },
+  { id: 'sec-next', label: 'More', icon: ArrowRight },
 ];
 
 type DrawFn = (
@@ -366,8 +377,16 @@ export function ScrollAntRuler() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reachedIndex, setReachedIndex] = useState<number | null>(0);
 
+  const trackedSections =
+    pathname === '/'
+      ? HOME_SECTIONS
+      : pathname.startsWith('/projects/')
+        ? PROJECT_SECTIONS
+        : null;
+
   useEffect(() => {
-    if (pathname !== '/') return;
+    if (!trackedSections) return;
+    const activeSections = trackedSections;
 
     const root = document.documentElement;
     const pathEl = pathRef.current;
@@ -383,8 +402,8 @@ export function ScrollAntRuler() {
     pathEl.hidden = false;
 
     let pageStops: number[] = [];
-    const stopFractions: number[] = TRACKED_SECTIONS.map(
-      (_, idx) => idx / Math.max(1, TRACKED_SECTIONS.length - 1),
+    const stopFractions: number[] = activeSections.map(
+      (_, idx) => idx / Math.max(1, activeSections.length - 1),
     );
     let maxScroll = 0;
     let span = 0;
@@ -441,11 +460,11 @@ export function ScrollAntRuler() {
       // Match `scroll-padding-top: 69px` so landing on any section centers Mr.Ant on its node
       const startsAt = headerHeight + 1;
 
-      const rawStops = TRACKED_SECTIONS.map(({ id }, index) => {
+      const rawStops = activeSections.map(({ id }, index) => {
         if (index === 0) return 0;
-        if (index === TRACKED_SECTIONS.length - 1) return maxScroll;
+        if (index === activeSections.length - 1) return maxScroll;
         const section = document.getElementById(id);
-        if (!section) return (index / (TRACKED_SECTIONS.length - 1)) * maxScroll;
+        if (!section) return (index / (activeSections.length - 1)) * maxScroll;
         return Math.min(
           maxScroll,
           Math.max(
@@ -482,7 +501,7 @@ export function ScrollAntRuler() {
         if (window.scrollY + 12 >= pageStops[i]) sectionIndex = i;
       }
       if (window.scrollY + 8 >= maxScroll && maxScroll > 0) {
-        sectionIndex = TRACKED_SECTIONS.length - 1;
+        sectionIndex = activeSections.length - 1;
       }
       // Keep the active label in sync whenever Mr.Ant is blooming on a milestone node
       for (let i = 0; i < stopFractions.length; i++) {
@@ -674,7 +693,7 @@ export function ScrollAntRuler() {
     };
   }, [pathname]);
 
-  if (pathname !== '/') return null;
+  if (!trackedSections) return null;
 
   const scrollToSection = (id: string) => {
     if (id === 'footer') {
@@ -697,7 +716,7 @@ export function ScrollAntRuler() {
       <div ref={walkedLineRef} className="footprint-walked-line" />
 
       {/* Woodland milestone checkpoints along the trail */}
-      {TRACKED_SECTIONS.map(({ id, label, icon: Icon }, idx) => {
+      {trackedSections.map(({ id, label, icon: Icon }, idx) => {
         const isBlooming = reachedIndex === idx;
         const isActive = activeIndex === idx;
         return (

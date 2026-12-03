@@ -3,10 +3,12 @@ title: "SiteSphere"
 badge: "Open Source"
 category: "Web & AI"
 kicker: "Open Source · Full-Stack Platform"
+team: "Open Source"
 tone: "stream"
 date: "2025-04-01"
 summary: "Cut through noisy, unverified web recommendations with a community-driven, moderated website review platform."
 tags: ["PHP", "Laravel", "MySQL"]
+highlightTabs: ["Trust & OTP", "Reviews Hub", "Tailored UI"]
 repo: "https://github.com/anthtooaung/SiteSphere"
 youtube: "https://youtu.be/_VOox6ymRWA"
 images:

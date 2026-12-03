@@ -3,10 +3,12 @@ title: "My Diary"
 badge: "AI Product"
 category: "Web & AI"
 kicker: "AI Product · Full-Stack Web App"
+team: "Solo Build"
 tone: "moss"
 date: "2025-07-01"
 summary: "Turn daily journal entries into personalized AI goal coaching, emotion insights, and visual mood analytics."
 tags: ["React", "Express", "SQLite", "OpenAI API"]
+highlightTabs: ["AI Coaching", "Mood Stats", "Architecture"]
 repo: "https://github.com/anthtooaung/my-diary"
 images:
   - src: "/projects/my-diary/01-login.webp"

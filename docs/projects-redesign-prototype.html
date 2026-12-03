@@ -850,6 +850,8 @@ body {
     transition: none;
   }
 }
+.journal-card { color: inherit; text-decoration: none; }
+.journal-card:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -1063,7 +1065,7 @@ function renderCards() {
     : PROJECTS.filter((p) => p.category === activeFilter);
 
   gridEl.innerHTML = visibleProjects.map((project, idx) => `
-    <article class="journal-card" data-tone="${project.tone}" data-idx="${idx}">
+    <a href="project-detail-prototype.html?project=${project.slug}" class="journal-card" data-tone="${project.tone}" data-idx="${idx}">
       <div class="card-meta-row">
         <span class="card-badge">
           <span class="card-badge-dot" aria-hidden="true"></span>
@@ -1073,7 +1075,7 @@ function renderCards() {
       </div>
 
       <h3 class="card-title">
-        <button type="button" data-open="${idx}">${project.title}</button>
+        ${project.title}
       </h3>
       <p class="card-summary">${project.summary}</p>
 
@@ -1082,86 +1084,11 @@ function renderCards() {
       </div>
 
       <div class="card-footer">
-        <div class="card-quick-links">
-          ${project.youtube ? `<a class="card-link" href="${project.youtube}" target="_blank" rel="noopener noreferrer">${ICONS.play} Video</a>` : ''}
-          ${project.repo ? `<a class="card-link" href="${project.repo}" target="_blank" rel="noopener noreferrer">${ICONS.github} Source</a>` : ''}
-        </div>
-        <button type="button" class="card-open-btn" data-open="${idx}">
-          Field notes ${ICONS.arrow}
-        </button>
+        <span class="card-open-btn">View project ${ICONS.arrow}</span>
       </div>
-    </article>
+    </a>
   `).join('');
 }
-
-function renderModal(idx) {
-  const project = visibleProjects[idx];
-  if (!project) return;
-  activeIndex = idx;
-
-  sheetEl.dataset.tone = project.tone;
-  kickerEl.textContent = project.kicker;
-  titleEl.textContent = project.title;
-  metaLineEl.innerHTML = `<span>Entry No. ${project.index}</span><span>·</span><span>${project.date}</span>`;
-  overviewEl.textContent = project.overview;
-  highlightsEl.innerHTML = project.highlights.map((item) => `<li>${item}</li>`).join('');
-  tagsEl.innerHTML = project.tags.map((tag) => `<span class="modal-tag">${tag}</span>`).join('');
-
-  const buttons = [];
-  if (project.youtube) {
-    buttons.push(`<a class="modal-btn modal-btn-primary" href="${project.youtube}" target="_blank" rel="noopener noreferrer">${ICONS.play} Watch Walkthrough</a>`);
-  }
-  if (project.repo) {
-    const cls = buttons.length === 0 ? 'modal-btn modal-btn-primary' : 'modal-btn modal-btn-secondary';
-    buttons.push(`<a class="${cls}" href="${project.repo}" target="_blank" rel="noopener noreferrer">${ICONS.github} View Source Code</a>`);
-  }
-  actionsEl.innerHTML = buttons.join('');
-  pagerLabelEl.textContent = `${idx + 1} / ${visibleProjects.length}`;
-}
-
-function openModal(idx) {
-  renderModal(idx);
-  backdropEl.dataset.open = 'true';
-  backdropEl.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  closeBtn.focus();
-}
-
-function closeModal() {
-  backdropEl.dataset.open = 'false';
-  backdropEl.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  activeIndex = -1;
-}
-
-gridEl.addEventListener('click', (event) => {
-  if (event.target.closest('a')) return;
-  const card = event.target.closest('.journal-card');
-  if (!card) return;
-  openModal(Number(card.dataset.idx));
-});
-
-closeBtn.addEventListener('click', closeModal);
-backdropEl.addEventListener('click', (event) => {
-  if (event.target === backdropEl) closeModal();
-});
-
-prevBtn.addEventListener('click', () => {
-  if (activeIndex < 0) return;
-  renderModal((activeIndex - 1 + visibleProjects.length) % visibleProjects.length);
-});
-
-nextBtn.addEventListener('click', () => {
-  if (activeIndex < 0) return;
-  renderModal((activeIndex + 1) % visibleProjects.length);
-});
-
-document.addEventListener('keydown', (event) => {
-  if (backdropEl.dataset.open !== 'true') return;
-  if (event.key === 'Escape') closeModal();
-  if (event.key === 'ArrowLeft') prevBtn.click();
-  if (event.key === 'ArrowRight') nextBtn.click();
-});
 
 document.querySelectorAll('.filter-tab').forEach((btn) => {
   btn.addEventListener('click', () => {

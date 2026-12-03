@@ -3,9 +3,11 @@ title: "Mhat Tan"
 badge: "Team Project"
 category: "Mobile"
 kicker: "Mhat Tan · Team 09"
+team: "Team 09"
 tone: "clay"
 summary: "Capture fleeting thoughts by voice or text and turn messy notes into instant AI summaries on mobile."
 tags: ["React Native", "TypeScript", "ElevenLab"]
+highlightTabs: ["Voice & Text", "AI Summary", "Search & Edit"]
 youtube: "https://youtu.be/KDyi62aT0LM"
 repo: "https://github.com/vibe-code-tours/team-09-app"
 images:

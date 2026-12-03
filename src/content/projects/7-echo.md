@@ -3,10 +3,12 @@ title: "7 Echo"
 badge: "NASA Space Apps"
 category: "Web & AI"
 kicker: "NASA Space Apps Challenge · Team DevVerse"
+team: "Team DevVerse"
 tone: "clay"
 date: "2025-10-01"
 summary: "Turning raw satellite data into an accessible, bilingual (EN/MY) earthquake impact explorer for Myanmar."
 tags: ["React", "TypeScript", "Python"]
+highlightTabs: ["Bilingual UX", "SAR Visuals", "Data Pipeline"]
 repo: "https://github.com/Nasa-Space-Hackathon"
 youtube: "https://youtu.be/lc3jdcmTCck"
 images:
