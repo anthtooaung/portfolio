@@ -1,64 +1,55 @@
 # Mr.Ant Portfolio
 
-A React + TypeScript portfolio built with Vite, Tailwind CSS v4, shadcn/ui, and Phosphor icons. Content lives in Markdown and JSON.
+I'm Ant Htoo Aung (Mr.Ant), a full-stack developer. I built this portfolio to introduce myself, share my skills, and showcase my web and desktop projects. The site includes an about section, a filterable project gallery, and a contact section.
 
-## Development
+The design follows a watercolor sky from day to night as you scroll. I reuse one sky image across the page and give each section its own look with CSS gradients, masks, and animation. A canvas-rendered ant follows the scroll position.
+
+## Languages, skills, and tools
+
+| Area | Used in this project |
+| --- | --- |
+| Languages and content | TypeScript, HTML, CSS, and Markdown. React components are written in TSX. |
+| Frontend | React, React Router, Tailwind CSS v4, shadcn/ui, Radix UI, and Phosphor Icons |
+| Skills demonstrated | Responsive layout, reusable React components, Markdown-driven content, CSS and Canvas animation, and accessible icon controls |
+| Development and deployment | Vite, npm, ESLint, Git, and Vercel configuration |
+
+## Portfolio screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Homepage</strong><br /><br />
+      <img src="docs/screenshots/home.png" alt="Portfolio homepage with a watercolor sky and an illustration of Mr.Ant" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>About</strong><br /><br />
+      <img src="docs/screenshots/about.png" alt="Portfolio about section with storybook field notes and certificate links" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Project Gallery</strong><br /><br />
+      <img src="docs/screenshots/projects.png" alt="Portfolio project gallery with category filters and project cards" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Contact &amp; Night Sky</strong><br /><br />
+      <img src="docs/screenshots/contact.png" alt="Portfolio contact section with the night sky and sleeping ant illustration" width="100%" />
+    </td>
+  </tr>
+</table>
+
+## Run locally
 
 ```sh
 npm ci
 npm run dev
-npm run build
-npm run lint
 ```
 
-## UI conventions
+Use `npm run build` to create a production build, `npm run preview` to preview that build, and `npm run lint` to check the code.
 
-- Use **shadcn/ui** primitives in `src/components/ui/` for interface controls.
-- Use **Tailwind CSS utilities** for component styling. Keep `src/index.css` for Tailwind imports, theme tokens, global accessibility/print rules, and shared keyframes.
-- Use **icons instead of visible text links** for navigation, social links, and actions. Compose `IconButton` with an anchor or React Router `Link`; it supplies an accessible label, keyboard/hover tooltip, and a 44px target. Hide decorative icons from assistive technology.
-- Keep meaningful page titles, content, and descriptions as readable text. Do not remove accessibility labels to make a control visually icon-only.
-- Keep the existing Phosphor icon library; avoid mixing icon packs.
+Edit homepage copy in `src/content/home/`, including contact links in `src/content/home/contact.md`. UI components live in `src/components/`, and the shared styles and sky effects live in `src/index.css`.
 
-## Structure
-
-```text
-src/
-  components/
-    layout/       # Header, footer, route layout, scroll handling
-    sections/     # Home-page sections
-    shared/       # Portfolio components, icon controls, PDF viewer
-    ui/           # shadcn/ui primitives
-  content/        # Home/project Markdown, résumé, certificate JSON
-  hooks/          # Scroll tracking
-  lib/            # Content access, shared contact data, class utilities
-  pages/          # Home, résumé, certificates, not-found routes
-public/
-  certificates/   # Actual certificate PDFs
-  profile.jpg
-  favicon.svg
-docs/
-  cartoon-prototype.html
-  assets/         # Six ant illustrations
-```
-
-## Cartoon design reference
-
-Open `docs/cartoon-prototype.html` directly in a browser. It is a standalone HTML prototype with embedded styles, SVG icons, and JavaScript. Keep the `docs/assets/` folder beside it for the illustrations. No React, TSX, Vite server, package installation, or build step is needed to view it.
-
-The prototype preserves the woodland design and icon-based controls. The production application continues to use shadcn/ui and Tailwind; its source is separate from this HTML design reference.
-
-## Content
-
-- Edit copy in `src/content/home/`, project entries in `src/content/projects/`, and résumé content in `src/content/resume.md`.
-- Register project Markdown files in `src/lib/markdown.ts` when adding projects.
-- Update contact links in `src/content/home/contact.md`; the contact section and footer share this source.
-- Certificate records in `src/content/certificates.json` point to files in `public/certificates/`.
-- Add a résumé PDF and its `pdf` frontmatter field only when the file exists. Likewise, add project `image` fields only for available images.
-- The current frontmatter parser supports a limited YAML subset; it does not fully support nested résumé sections. Review that parser before expanding structured content.
-
-Local AI tooling, planning state, credentials, dependencies, and build/test output are ignored by Git. Obsolete planning documents and unused starter files have been removed; committed versions remain available in Git history.
-
-### Project gallery media
+## Updating the project gallery
 
 The project gallery supports any number of entries, with three cards per row on
 large screens, two on tablets, and one on phones. Each project Markdown file in

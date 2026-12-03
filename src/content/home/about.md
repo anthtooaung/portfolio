@@ -3,19 +3,19 @@
   "title": "About Me",
   "cards": [
     {
-      "title": "Full-Stack Craft & Clean Architecture",
-      "description": "Whether structuring an MVC desktop system in Java or building RESTful web platforms with React and Laravel, I care about writing maintainable code and designing interfaces that are simple, intuitive, and genuinely useful."
+      "title": "Thoughtful Design & Clean Structure",
+      "description": "Whether building for web, desktop, or mobile, I focus on clear architecture, maintainable code, and interfaces that feel calm, intuitive, and genuinely useful to the people using them."
     },
     {
-      "title": "From Curious Ideas to Shipped Products",
-      "description": "From mapping satellite earthquake data for the NASA Space Apps Challenge to engineering AI-powered journaling and open-source review platforms, I enjoy taking ideas from rough sketches to deployed, working applications."
+      "title": "Turning Ideas into Working Software",
+      "description": "From rapid hackathon builds to collaborative applications and everyday tools, I enjoy taking rough concepts all the way to reliable, real-world releases—iterating steadily from feedback."
     },
     {
-      "title": "Bilingual Collaboration & Steady Growth",
-      "description": "With technical roots in software engineering, Japanese language proficiency (JLPT N3), and a passion for clear technical communication, I’m looking to contribute to meaningful projects and grow alongside thoughtful engineering teams."
+      "title": "Continuous Learning & Clear Communication",
+      "description": "Grounded in core IT fundamentals, Japanese language proficiency (JLPT N3), and everyday curiosity, I adapt quickly to new tools, domains, and collaborative environments wherever I can add value."
     }
   ]
 }
 ---
 
-I’m **Ant Htoo Aung**, a full-stack developer and IT graduate from Metro IT & Japanese Language Centre (Yangon). Holding an **ITPEC Fundamental Information Technology Engineer (FE)** certification and **JLPT N3** proficiency, I love bridging backend logic, AI capabilities, and intuitive interfaces to make complex information clear for everyone.
+I’m [**Ant Htoo Aung**](/Ant-Htoo-Aung-CV.pdf), a software developer and IT graduate from [**Metro IT & Japanese Language Centre**](/certificates/metro-system-creator.pdf) (Yangon). Holding an [**ITPEC Fundamental Information Technology Engineer (FE)**](/certificates/itpec-fe.pdf) certification and [**JLPT N3**](/certificates/jlpt-n3.pdf) proficiency, I enjoy turning complex problems into clear, dependable software across web, desktop, and mobile.

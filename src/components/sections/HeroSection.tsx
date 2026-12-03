@@ -1,10 +1,19 @@
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
 import { SkeletonImage } from '@/components/shared/SkeletonImage';
-import { Leaf, Code, SealCheck, Translate, Plant } from '@phosphor-icons/react';
+import { Leaf, Code, SealCheck, Translate, GraduationCap } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, type CardTone } from '@/components/ui/card';
 import { getSection } from '@/lib/markdown';
+
+const CREDENTIALS: { value: string; label: string; icon: typeof Code; tone: CardTone; pdf?: string; documentName?: string }[] = [
+  { value: 'Full-Stack & AI', label: 'Focus', icon: Code, tone: 'moss' },
+  { value: 'ITPEC FE', label: 'Certified', icon: SealCheck, tone: 'gold', pdf: 'itpec-fe.pdf' },
+  { value: 'JLPT N3', label: 'Proficient', icon: Translate, tone: 'blue', pdf: 'jlpt-n3.pdf' },
+  { value: 'Education', label: 'View diploma', icon: GraduationCap, tone: 'clay', pdf: 'metro-system-creator.pdf', documentName: 'Metro System Creator Diploma' },
+];
+
+const cardActionClass = 'rounded-sm underline decoration-current/40 underline-offset-4 hover:decoration-current after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:outline-2 focus-visible:after:outline-offset-2';
 
 export function HeroSection() {
   const hero = getSection('home/hero.md');
@@ -81,22 +90,27 @@ export function HeroSection() {
         </div>
         <div className="hero-notes">
             <dl className="hero-credentials grid grid-cols-2 gap-3">
-              {(
-                [
-                  { value: 'Full-Stack & AI', label: 'Focus', icon: Code, tone: 'moss' },
-                  { value: 'ITPEC FE', label: 'Certified', icon: SealCheck, tone: 'gold' },
-                  { value: 'JLPT N3', label: 'Proficient', icon: Translate, tone: 'blue' },
-                  { value: '2024 — Present', label: 'Building', icon: Plant, tone: 'clay' },
-                ] as { value: string; label: string; icon: typeof Code; tone: CardTone }[]
-              ).map(({ value, label, icon: Icon, tone }) => (
-                <Card key={label} tone={tone} size="compact" interactive={false} className="hero-credential">
+              {CREDENTIALS.map(({ value, label, icon: Icon, tone, pdf, documentName }) => (
+                <Card key={value} tone={tone} size="compact" interactive={Boolean(pdf)} className="hero-credential relative">
                   <dt className="flex items-center gap-2 text-[0.875rem] font-bold leading-snug text-ink">
                     <span className="hero-credential-icon" aria-hidden="true">
                       <Icon weight="duotone" className="size-[19px]" />
                     </span>
                     {value}
                   </dt>
-                  <dd className="mt-0.5 pl-10 text-[0.875rem] leading-snug text-ink-soft">{label}</dd>
+                  <dd className="mt-0.5 pl-10 text-[0.875rem] leading-snug text-ink-soft">
+                    {pdf ? (
+                      <a
+                        href={`/certificates/${pdf}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cardActionClass}
+                        aria-label={`View ${documentName ?? `${value} certificate`} (PDF, opens in a new tab)`}
+                      >
+                        {label}
+                      </a>
+                    ) : label}
+                  </dd>
                 </Card>
               ))}
             </dl>

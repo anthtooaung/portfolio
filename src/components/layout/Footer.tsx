@@ -212,15 +212,24 @@ export function Footer() {
                 Full-stack developer crafting clean web platforms, AI tools, and maintainable desktop software.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[0.7rem] text-stream">
-                <span className="rounded-full border border-border-soft/70 bg-paper-card/65 px-2.5 py-0.5">
-                  ITPEC FE Certified
-                </span>
-                <span className="rounded-full border border-border-soft/70 bg-paper-card/65 px-2.5 py-0.5">
-                  JLPT N3
-                </span>
-                <span className="rounded-full border border-border-soft/70 bg-paper-card/65 px-2.5 py-0.5">
-                  UTC+6:30
-                </span>
+                <a
+                  href="/certificates/itpec-fe.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-border-soft/70 bg-paper-card/65 px-2.5 py-0.5 transition-colors hover:border-stream hover:bg-paper-card hover:text-ink"
+                >
+                  <span>ITPEC FE Certified</span>
+                  <ArrowUpRight weight="bold" className="size-3" aria-hidden="true" />
+                </a>
+                <a
+                  href="/certificates/jlpt-n3.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-border-soft/70 bg-paper-card/65 px-2.5 py-0.5 transition-colors hover:border-stream hover:bg-paper-card hover:text-ink"
+                >
+                  <span>JLPT N3</span>
+                  <ArrowUpRight weight="bold" className="size-3" aria-hidden="true" />
+                </a>
               </div>
             </div>
 

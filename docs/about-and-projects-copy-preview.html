@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About & Projects Copy Preview — Problem / Hook / Solution</title>
+<style>
+@font-face {
+  font-family: "Journal";
+  src: url("../public/fonts/journal-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Journal";
+  src: url("../public/fonts/journal-400-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Body";
+  src: url("../public/fonts/body-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Body";
+  src: url("../public/fonts/body-700.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-serif: "Journal", Georgia, serif;
+  --font-sans: "Body", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+
+  --paper: #f3ead5;
+  --paper-warm: #ebe0c4;
+  --paper-card: #fbf5e6;
+  --ink: #34271b;
+  --ink-soft: #5f4e3c;
+  --ink-muted: #7f6c56;
+
+  --moss: #4d673f;
+  --moss-dark: #384e2d;
+  --moss-pale: #e3ead5;
+  --terracotta: #b55d35;
+  --terracotta-pale: #f6e4d9;
+  --dandelion: #9a6e1d;
+  --dandelion-dark: #805914;
+  --dandelion-pale: #fbf0cf;
+  --stream: #4e6e7d;
+  --stream-pale: #dfeaee;
+
+  --border-soft: #cfc2a4;
+  --border-strong: #b3a27e;
+  --shadow-ink: 0 26px 76px rgba(47, 36, 24, 0.28);
+  --card-shadow: 3px 3px 0 rgba(140, 114, 72, 0.24);
+}
+
+[data-tone="clay"] { --tone-accent: var(--terracotta); --tone-wash: var(--terracotta-pale); --tone-text: var(--terracotta); }
+[data-tone="moss"] { --tone-accent: var(--moss); --tone-wash: var(--moss-pale); --tone-text: var(--moss-dark); }
+[data-tone="stream"] { --tone-accent: var(--stream); --tone-wash: var(--stream-pale); --tone-text: var(--stream); }
+[data-tone="gold"] { --tone-accent: var(--dandelion); --tone-wash: var(--dandelion-pale); --tone-text: var(--dandelion-dark); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100svh;
+  font: 15.5px/1.65 var(--font-sans);
+  color: var(--ink);
+  background:
+    linear-gradient(145deg, rgba(243, 234, 213, 0.9), rgba(235, 224, 196, 0.84)),
+    url("../public/assets/watercolor-sky.png") center / cover fixed;
+  padding: clamp(22px, 4vw, 48px) clamp(16px, 4vw, 32px) 64px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--tone-accent, var(--moss)); outline-offset: 2px; }
+
+.page {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: grid;
+  gap: 48px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 8px;
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.section-heading {
+  margin: 0;
+  font: 700 clamp(1.75rem, 3.4vw, 2.35rem)/1.12 var(--font-serif);
+  letter-spacing: -0.025em;
+}
+.section-heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--terracotta);
+}
+
+.section-card {
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: 14px 26px 16px 14px;
+  border: 1px solid var(--border-soft);
+  background: color-mix(in srgb, var(--paper-card) 92%, transparent);
+  box-shadow: var(--card-shadow);
+  display: grid;
+  gap: 22px;
+}
+
+/* ==========================================================================
+   1. ABOUT SECTION PREVIEW
+   ========================================================================== */
+.intro-box {
+  padding: 18px 22px;
+  border-radius: 12px 20px 14px 12px;
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(150deg, var(--paper), var(--paper-card));
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+.intro-box p { margin: 0; }
+
+/* Bold clickable links inside About intro */
+.doc-link {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--terracotta) 60%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color 150ms ease, text-decoration-color 150ms ease, background-color 150ms ease;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.doc-link::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 0.78em;
+  color: var(--terracotta);
+  vertical-align: top;
+}
+.doc-link:hover {
+  color: var(--terracotta);
+  text-decoration-color: var(--terracotta);
+  background: color-mix(in srgb, var(--terracotta-pale) 70%, transparent);
+}
+
+.hint-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font: 500 0.73rem/1.3 var(--font-mono);
+  color: var(--ink-muted);
+}
+.hint-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--paper-card);
+}
+
+/* About Field Notes (Craft / Shipping / Growth) */
+.about-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.about-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: all 150ms ease;
+}
+.about-tab:hover { border-color: var(--border-strong); color: var(--ink); }
+.about-tab[aria-selected="true"] {
+  background: color-mix(in srgb, var(--tone-wash) 90%, var(--paper-card));
+  border-color: var(--tone-accent);
+  color: var(--tone-text);
+}
+
+.about-note-card {
+  padding: 20px 22px;
+  border-radius: 12px 22px 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 32%, var(--border-soft));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--tone-wash) 50%, var(--paper-card)), var(--paper-card) 75%);
+}
+.about-note-kicker {
+  font: 600 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tone-text);
+  margin-bottom: 8px;
+}
+.about-note-title {
+  margin: 0 0 8px;
+  font: 700 1.35rem/1.2 var(--font-serif);
+  color: var(--ink);
+}
+.about-note-desc {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+/* All 3 notes side-by-side summary for quick proofreading */
+.all-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.mini-note {
+  padding: 15px 16px;
+  border-radius: 10px 18px 12px 10px;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 26%, var(--border-soft));
+  background: var(--paper);
+}
+.mini-note h4 {
+  margin: 4px 0 6px;
+  font: 700 1.05rem/1.25 var(--font-serif);
+  color: var(--ink);
+}
+.mini-note p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   2. PROJECTS SECTION PREVIEW (Problem / Hook / Solution)
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.filter-tab[aria-pressed="true"] {
+  background: var(--paper-card);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+.filter-count {
+  font: 600 0.72rem/1 var(--font-mono);
+  opacity: 0.8;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: 12px 22px 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 30%, var(--border-soft));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tone-wash) 44%, var(--paper-card)), var(--paper-card) 70%);
+  box-shadow: var(--card-shadow);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.project-card:hover { transform: translateY(-3px); border-color: var(--tone-accent); }
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 0.69rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tone-text);
+}
+.card-title { margin: 0; font: 700 1.28rem/1.18 var(--font-serif); color: var(--ink); }
+.card-hook {
+  margin: 0;
+  font: italic 400 0.94rem/1.48 var(--font-serif);
+  color: var(--ink);
+}
+.card-phs {
+  display: grid;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-soft);
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  flex: 1;
+}
+.card-phs strong {
+  font: 700 0.68rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tone-text);
+  margin-right: 6px;
+}
+.card-cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tone-text);
+}
+
+/* ==========================================================================
+   3. MODAL (Warm Parchment + Random Tone + Problem / Hook / Solution)
+   ========================================================================== */
+dialog#detail {
+  width: min(900px, calc(100% - 1.5rem));
+  max-height: 92dvh;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 38%, var(--border-strong));
+  border-radius: 14px 28px 16px 14px;
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: var(--shadow-ink);
+  overflow: hidden;
+}
+dialog#detail[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+dialog#detail::backdrop {
+  background: rgba(44, 34, 24, 0.48);
+  backdrop-filter: blur(5px);
+}
+.modal-header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 22px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--tone-accent) 26%, var(--border-soft));
+  background: linear-gradient(125deg, color-mix(in srgb, var(--tone-wash) 72%, var(--paper-card)), var(--paper-card) 72%);
+}
+.modal-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../public/assets/watercolor-sky.png") center 34% / cover no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.26;
+}
+.header-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font: 600 0.69rem/1.1 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.modal-kicker { color: var(--tone-text); }
+.header-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 4px; }
+.modal-title { margin: 0; font: 700 clamp(1.32rem, 2.5vw, 1.65rem)/1.12 var(--font-serif); }
+.meta-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone-wash) 78%, var(--paper-card));
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 30%, var(--border-soft));
+  color: var(--tone-text);
+  font: 600 0.68rem/1.2 var(--font-mono);
+  text-transform: uppercase;
+}
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-card);
+  color: var(--ink-soft);
+  font-size: 1.2rem;
+}
+
+.modal-body {
+  overflow-y: auto;
+  padding: 18px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 18px;
+  border-radius: 12px 20px 14px 12px;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 22%, var(--border-soft));
+  background: color-mix(in srgb, var(--paper) 68%, var(--paper-card));
+}
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 10px;
+}
+.tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.tab-btn[aria-selected="true"] {
+  background: color-mix(in srgb, var(--tone-wash) 88%, var(--paper-card));
+  border-color: color-mix(in srgb, var(--tone-accent) 36%, var(--border-soft));
+  color: var(--tone-text);
+}
+
+/* Problem · Hook · Solution Storybook Cards */
+.phs-hook {
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 3px solid var(--tone-accent);
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--tone-wash) 46%, var(--paper-card));
+  font: italic 400 1.06rem/1.5 var(--font-serif);
+  color: var(--ink);
+}
+.phs-hook-label {
+  display: block;
+  font: 700 0.65rem/1 var(--font-mono);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tone-text);
+  margin-bottom: 5px;
+}
+.phs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.phs-card {
+  padding: 14px 16px;
+  border-radius: 10px 16px 12px 10px;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 20%, var(--border-soft));
+  background: var(--paper-card);
+}
+.phs-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font: 700 0.69rem/1 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--tone-text);
+}
+.phs-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-accent);
+}
+.phs-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag-pill {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--tone-accent) 28%, var(--border-soft));
+  background: color-mix(in srgb, var(--tone-wash) 46%, var(--paper-card));
+  font: 600 0.78rem/1.2 var(--font-mono);
+  color: var(--ink-soft);
+}
+.highlight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.highlight-list li { position: relative; padding-left: 20px; font-size: 0.93rem; line-height: 1.56; }
+.highlight-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone-accent);
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px 14px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--paper);
+}
+.pager { display: inline-flex; align-items: center; gap: 7px; }
+.pager-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-card);
+}
+.pager-count { font: 500 0.74rem/1 var(--font-mono); color: var(--ink-muted); min-width: 44px; text-align: center; }
+
+/* ==========================================================================
+   4. HOW TO ADD IMAGES GUIDE
+   ========================================================================== */
+.guide-code {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px 16px 12px 10px;
+  border: 1px solid var(--border-soft);
+  background: #2b231b;
+  color: #f3ead5;
+  font: 500 0.82rem/1.6 var(--font-mono);
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .phs-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ==================== 1. ABOUT SECTION PREVIEW ==================== -->
+    <section class="section-card" aria-labelledby="about-preview-title">
+      <div>
+        <div class="eyebrow">Preview 01 · About Section Copy & Links</div>
+        <h1 class="section-heading" id="about-preview-title">Curiosity is my <em>compass</em>.</h1>
+      </div>
+
+      <!-- Intro box with clickable bold links -->
+      <div class="intro-box">
+        <p>
+          I’m <a class="doc-link" href="../public/Ant-Htoo-Aung-CV.pdf" target="_blank" rel="noopener">Ant Htoo Aung</a>,
+          a software developer and IT graduate from
+          <a class="doc-link" href="../public/certificates/metro-system-creator.pdf" target="_blank" rel="noopener">Metro IT &amp; Japanese Language Centre</a> (Yangon).
+          Holding an <a class="doc-link" href="../public/certificates/itpec-fe.pdf" target="_blank" rel="noopener">ITPEC Fundamental Information Technology Engineer (FE)</a>
+          certification and <a class="doc-link" href="../public/certificates/jlpt-n3.pdf" target="_blank" rel="noopener">JLPT N3</a> proficiency,
+          I enjoy turning complex problems into clear, dependable software across web, desktop, and mobile.
+        </p>
+        <div class="hint-strip">
+          <span class="hint-chip">Name → CV PDF</span>
+          <span class="hint-chip">Metro IT → Metro System Creator PDF</span>
+          <span class="hint-chip">ITPEC FE → ITPEC FE PDF</span>
+          <span class="hint-chip">JLPT N3 → JLPT N3 PDF</span>
+        </div>
+      </div>
+
+      <!-- Interactive Craft / Shipping / Growth (General, Department-Neutral) -->
+      <div style="display:grid;gap:14px">
+        <div class="about-tabs" role="tablist" aria-label="About field notes">
+          <button class="about-tab" type="button" role="tab" data-about-tab="0" data-tone="clay" aria-selected="true">01 · Craft</button>
+          <button class="about-tab" type="button" role="tab" data-about-tab="1" data-tone="moss" aria-selected="false">02 · Shipping</button>
+          <button class="about-tab" type="button" role="tab" data-about-tab="2" data-tone="stream" aria-selected="false">03 · Growth</button>
+        </div>
+
+        <article class="about-note-card" id="about-note-card" data-tone="clay"></article>
+
+        <!-- Quick all-3-at-once view for proofreading -->
+        <div class="all-notes-grid" aria-label="All three rewritten notes">
+          <div class="mini-note" data-tone="clay">
+            <div class="about-note-kicker">01 · Craft (General)</div>
+            <h4>Thoughtful Design &amp; Clean Structure</h4>
+            <p>Whether building for web, desktop, or mobile, I focus on clear architecture, maintainable code, and interfaces that feel calm, intuitive, and genuinely useful to the people using them.</p>
+          </div>
+          <div class="mini-note" data-tone="moss">
+            <div class="about-note-kicker">02 · Shipping (General)</div>
+            <h4>Turning Ideas into Working Software</h4>
+            <p>From rapid hackathon builds to collaborative applications and everyday tools, I enjoy taking rough concepts all the way to reliable, real-world releases—iterating steadily from feedback.</p>
+          </div>
+          <div class="mini-note" data-tone="stream">
+            <div class="about-note-kicker">03 · Growth (General)</div>
+            <h4>Continuous Learning &amp; Clear Communication</h4>
+            <p>Grounded in core IT fundamentals, Japanese language proficiency (JLPT N3), and everyday curiosity, I adapt quickly to new tools, domains, and collaborative environments wherever I can add value.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PROJECTS SECTION PREVIEW ==================== -->
+    <section class="section-card" aria-labelledby="projects-preview-title">
+      <div>
+        <div class="eyebrow">Preview 02 · Projects Copy (Problem · Hook · Solution)</div>
+        <h2 class="section-heading" id="projects-preview-title">Things I’ve <em>built</em> with care.</h2>
+        <p style="margin:8px 0 0;color:var(--ink-soft);font-size:0.94rem">
+          Click any project card to preview how the <strong>Problem · Hook · Solution</strong> format looks inside the Warm Parchment Tabbed Journal popup.
+        </p>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter projects"></div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <!-- ==================== 3. HOW TO ADD IMAGES GUIDE ==================== -->
+    <section class="section-card" aria-labelledby="images-guide-title">
+      <div>
+        <div class="eyebrow">Guide · Adding Your Project Screenshots</div>
+        <h2 class="section-heading" id="images-guide-title">How to add <em>your images</em> to each project.</h2>
+      </div>
+      <p style="margin:0;color:var(--ink-soft);font-size:0.94rem">
+        <strong>Step 1:</strong> Create a folder <code>public/projects/</code> and drop your screenshots inside (PNG or WebP, ideally 16:9 like <code>1280×720</code>).<br>
+        <strong>Step 2:</strong> Open any project file in <code>src/content/projects/*.md</code> and add an <code>images:</code> list to the top frontmatter (it automatically combines with <code>youtube:</code> if the project also has a video):
+      </p>
+<pre class="guide-code">---
+title: "QuizClash"
+category: "Web & AI"
+youtube: "https://youtu.be/..."   # optional — appears first with ▶ Play button
+images:
+  - src: "/projects/quizclash-lobby.png"
+    caption: "Live 6-digit PIN multiplayer lobby"
+  - src: "/projects/quizclash-studio.png"
+    caption: "Document-to-quiz generator &amp; bilingual export"
+---</pre>
+    </section>
+  </div>
+
+  <!-- Interactive Popup Preview -->
+  <dialog id="detail" aria-labelledby="modal-title">
+    <header class="modal-header">
+      <div>
+        <div class="header-meta-row">
+          <span class="modal-kicker" id="modal-kicker"></span>
+          <span id="modal-entry"></span>
+        </div>
+        <div class="header-title-row">
+          <h2 class="modal-title" id="modal-title"></h2>
+          <span class="meta-badge" id="modal-badge"></span>
+        </div>
+      </div>
+      <button class="close-btn" type="button" id="close-btn" aria-label="Close">×</button>
+    </header>
+
+    <div class="modal-body" id="modal-body"></div>
+
+    <footer class="modal-footer">
+      <span style="font:500 0.75rem/1 var(--font-mono);color:var(--ink-muted)">Warm Parchment · Random Tone · Problem / Hook / Solution</span>
+      <nav class="pager" aria-label="Browse projects">
+        <button class="pager-btn" type="button" id="prev-btn" aria-label="Previous">←</button>
+        <span class="pager-count" id="pager-count"></span>
+        <button class="pager-btn" type="button" id="next-btn" aria-label="Next">→</button>
+      </nav>
+    </footer>
+  </dialog>
+
+<script>
+const aboutNotes = [
+  {
+    tone: "clay",
+    kicker: "Field Note 01 / 03 · Craft",
+    title: "Thoughtful Design & Clean Structure",
+    description: "Whether building for web, desktop, or mobile, I focus on clear architecture, maintainable code, and interfaces that feel calm, intuitive, and genuinely useful to the people using them."
+  },
+  {
+    tone: "moss",
+    kicker: "Field Note 02 / 03 · Shipping",
+    title: "Turning Ideas into Working Software",
+    description: "From rapid hackathon builds to collaborative applications and everyday tools, I enjoy taking rough concepts all the way to reliable, real-world releases—iterating steadily from feedback."
+  },
+  {
+    tone: "stream",
+    kicker: "Field Note 03 / 03 · Growth",
+    title: "Continuous Learning & Clear Communication",
+    description: "Grounded in core IT fundamentals, Japanese language proficiency (JLPT N3), and everyday curiosity, I adapt quickly to new tools, domains, and collaborative environments wherever I can add value."
+  }
+];
+
+const projects = [
+  {
+    title: "QuizClash",
+    category: "Web & AI",
+    badge: "Full-Stack",
+    kicker: "QuizClash · Ctrl Alt Defeat",
+    date: "Nov 2026",
+    problem: "Study groups spend too much time manually turning shared PDFs, slides, and notes into practice quizzes before exams.",
+    hook: "Drop one set of study notes and turn it into a live multiplayer quiz classmates join with a 6-digit PIN.",
+    solution: "Built a full-stack platform with FastAPI, PostgreSQL, and WebSockets that parses multi-format files, generates questions with rule-based and Gemini AI engines, syncs real-time rooms, and exports bilingual EN/MY worksheets.",
+    highlights: [
+      "Multi-format study file parsing (.csv, .txt, .pdf, .docx) with rule-based and Gemini AI quiz generation",
+      "Real-time WebSocket multiplayer rooms with 6-digit PIN lobbies, live scoring, and match history",
+      "Bilingual English & Myanmar PDF/Word worksheet exports with Argon2, JWT cookies, and Google OAuth 2.0"
+    ],
+    tags: ["FastAPI", "Python", "PostgreSQL", "WebSockets", "Docker"]
+  },
+  {
+    title: "7 Echo",
+    category: "Web & AI",
+    badge: "NASA Space Apps",
+    kicker: "NASA Space Apps Challenge · Team DevVerse",
+    date: "Oct 2025",
+    problem: "Raw satellite imagery after a major earthquake is hard for local communities and responders to interpret quickly.",
+    hook: "Compare the exact same location before and after the 2025 Myanmar earthquake on one bilingual EN/MY map.",
+    solution: "Engineered an interactive English and Burmese mapping platform with React, TypeScript, and Python that pairs before-and-after satellite passes with clear seismic impact overlays.",
+    highlights: [
+      "Bilingual English and Burmese interface for broad local accessibility",
+      "Before-and-after satellite imagery comparison and seismic impact overlays",
+      "Rapid data-processing pipeline built for the NASA Space Apps Challenge"
+    ],
+    tags: ["React", "TypeScript", "Python"]
+  },
+  {
+    title: "My Diary",
+    category: "Web & AI",
+    badge: "AI Product",
+    kicker: "AI Product · Full-Stack Web App",
+    date: "Jul 2025",
+    problem: "Isolated daily journal entries make it hard to notice long-term emotional patterns or stay consistent with personal goals.",
+    hook: "See how a quiet daily reflection fits into your wider mood trend—with gentle AI coaching along the way.",
+    solution: "Built a fast personal journal using React 19, Express 5, SQLite, and the OpenAI API that pairs daily writing with emotion tracking, visual mood analytics, and personalized reflection prompts.",
+    highlights: [
+      "OpenAI-assisted reflection prompts and personalized goal coaching",
+      "Emotion tracking paired with visual mood trend charts",
+      "Lightweight, fast full-stack architecture with Express 5 and SQLite"
+    ],
+    tags: ["React 19", "Express 5", "SQLite", "OpenAI API"]
+  },
+  {
+    title: "SiteSphere",
+    category: "Web & AI",
+    badge: "Open Source",
+    kicker: "Open Source · Full-Stack Platform",
+    date: "Apr 2025",
+    problem: "Visitors often struggle to find honest, structured community feedback about websites in one trustworthy place.",
+    hook: "Browse community ratings and structured reviews together for every site in a clean, open-source directory.",
+    solution: "Developed an open-source Laravel and MySQL review platform with user authentication, role-aware moderation workflows, and a responsive interface built for clarity.",
+    highlights: [
+      "Full authentication and role-aware review workflows in Laravel",
+      "Relational MySQL schema for sites, ratings, and community reviews",
+      "Responsive, accessible frontend designed for clarity"
+    ],
+    tags: ["PHP", "Laravel", "MySQL"]
+  },
+  {
+    title: "Porsche Management System",
+    category: "Desktop",
+    badge: "Desktop MVC",
+    kicker: "Academic Systems · Desktop MVC",
+    date: "Nov 2024",
+    problem: "Dealership staff need a reliable way to keep vehicle inventory, customer orders, and staff access synchronized without spreadsheets.",
+    hook: "Manage stock, customer orders, OTP-verified staff logins, and analytics from one clean desktop dashboard.",
+    solution: "Created a JavaFX and MySQL desktop system structured around clean MVC architecture, uniting live inventory tracking, order workflows, OTP authentication, and dashboard reporting.",
+    highlights: [
+      "Clean Model-View-Controller separation for maintainable desktop software",
+      "Real-time inventory, customer order tracking, and dashboard analytics",
+      "OTP-verified authentication integrated with MySQL persistence"
+    ],
+    tags: ["Java", "JavaFX", "MySQL", "MVC"]
+  },
+  {
+    title: "Mhat Tan",
+    category: "Mobile",
+    badge: "Team Project",
+    kicker: "Mhat Tan · Team 09",
+    date: "",
+    problem: "Everyday notes and records are easy to lose when scattered across chats and paper instead of one focused mobile companion.",
+    hook: "A lightweight mobile app built with Team 09—watch the recorded walkthrough or explore the open repository.",
+    solution: "Collaborated with Team 09 to design and ship a mobile application focused on quick everyday capture, paired with a full walkthrough video and public GitHub repository.",
+    highlights: [
+      "Collaborative mobile app built with Team 09",
+      "Recorded video walkthrough showcasing the core user flow",
+      "Open GitHub repository available for code exploration"
+    ],
+    tags: ["Mobile", "Team Build"]
+  }
+];
+
+const TONES = ["clay", "moss", "stream", "gold"];
+const CATEGORIES = ["All", "Web & AI", "Desktop", "Mobile"];
+
+let activeCategory = "All";
+let currentIndex = 0;
+let currentTone = "clay";
+let activeModalTab = "overview";
+
+function pickRandomTone(prev) {
+  const pool = TONES.filter(t => t !== prev);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// About note tabs
+const noteCard = document.getElementById("about-note-card");
+function renderAboutNote(idx) {
+  const note = aboutNotes[idx];
+  noteCard.dataset.tone = note.tone;
+  noteCard.innerHTML = `
+    <div class="about-note-kicker">${note.kicker}</div>
+    <h3 class="about-note-title">${note.title}</h3>
+    <p class="about-note-desc">${note.description}</p>
+  `;
+  document.querySelectorAll("[data-about-tab]").forEach((btn, i) => {
+    btn.setAttribute("aria-selected", String(i === idx));
+  });
+}
+document.querySelectorAll("[data-about-tab]").forEach(btn => {
+  btn.addEventListener("click", () => renderAboutNote(Number(btn.dataset.aboutTab)));
+});
+renderAboutNote(0);
+
+// Projects filter + grid
+const filterBar = document.getElementById("filter-bar");
+const projectGrid = document.getElementById("project-grid");
+
+function getVisibleProjects() {
+  return activeCategory === "All" ? projects : projects.filter(p => p.category === activeCategory);
+}
+
+function renderProjects() {
+  filterBar.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const count = cat === "All" ? projects.length : projects.filter(p => p.category === cat).length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-tab";
+    btn.setAttribute("aria-pressed", String(cat === activeCategory));
+    btn.innerHTML = `<span>${cat}</span><span class="filter-count">${String(count).padStart(2, "0")}</span>`;
+    btn.onclick = () => { activeCategory = cat; renderProjects(); };
+    filterBar.append(btn);
+  });
+
+  const visible = getVisibleProjects();
+  projectGrid.innerHTML = "";
+  visible.forEach((p, idx) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "project-card";
+    card.dataset.tone = TONES[idx % TONES.length];
+    card.innerHTML = `
+      <div class="card-top"><span>${p.badge}</span><span>${p.category}</span></div>
+      <h3 class="card-title">${p.title}</h3>
+      <p class="card-hook">“${p.hook}”</p>
+      <div class="card-phs">
+        <div><strong>Problem</strong>${p.problem}</div>
+        <div><strong>Solution</strong>${p.solution}</div>
+      </div>
+      <span class="card-cta">Preview in popup →</span>
+    `;
+    card.onclick = () => openModal(idx);
+    projectGrid.append(card);
+  });
+}
+
+// Modal
+const dialog = document.getElementById("detail");
+const modalBody = document.getElementById("modal-body");
+
+function renderModal() {
+  const visible = getVisibleProjects();
+  const p = visible[currentIndex];
+  if (!p) return;
+
+  dialog.dataset.tone = currentTone;
+  document.getElementById("modal-kicker").textContent = p.kicker;
+  document.getElementById("modal-entry").textContent = `· No. ${String(currentIndex + 1).padStart(2, "0")}${p.date ? " · " + p.date : ""}`;
+  document.getElementById("modal-title").textContent = p.title;
+  document.getElementById("modal-badge").textContent = p.badge;
+  document.getElementById("pager-count").textContent = `${currentIndex + 1} / ${visible.length}`;
+
+  const tabs = [
+    { id: "overview", label: "Problem · Hook · Solution" },
+    ...(p.highlights.length ? [{ id: "highlights", label: `Highlights (${p.highlights.length})` }] : []),
+    ...(p.tags.length ? [{ id: "stack", label: `Tech Stack (${p.tags.length})` }] : [])
+  ];
+  if (!tabs.some(t => t.id === activeModalTab)) activeModalTab = "overview";
+
+  modalBody.innerHTML = `
+    <section class="info-section">
+      <div class="tab-list" role="tablist">
+        ${tabs.map(t => `<button type="button" class="tab-btn" role="tab" data-mtab="${t.id}" aria-selected="${t.id === activeModalTab}">${t.label}</button>`).join("")}
+      </div>
+      <div id="mtab-panel"></div>
+    </section>
+  `;
+
+  const panel = document.getElementById("mtab-panel");
+  if (activeModalTab === "overview") {
+    panel.innerHTML = `
+      <div style="display:grid;gap:12px">
+        <blockquote class="phs-hook">
+          <span class="phs-hook-label">The Hook</span>
+          ${p.hook}
+        </blockquote>
+        <div class="phs-grid">
+          <div class="phs-card">
+            <div class="phs-label">Problem</div>
+            <p>${p.problem}</p>
+          </div>
+          <div class="phs-card">
+            <div class="phs-label">Solution</div>
+            <p>${p.solution}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (activeModalTab === "highlights") {
+    panel.innerHTML = `<ul class="highlight-list">${p.highlights.map(h => `<li>${h}</li>`).join("")}</ul>`;
+  } else {
+    panel.innerHTML = `<div class="tag-list">${p.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}</div>`;
+  }
+
+  modalBody.querySelectorAll("[data-mtab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeModalTab = btn.dataset.mtab;
+      renderModal();
+    });
+  });
+}
+
+function openModal(idx) {
+  const visible = getVisibleProjects();
+  currentIndex = (idx + visible.length) % visible.length;
+  currentTone = pickRandomTone(currentTone);
+  activeModalTab = "overview";
+  renderModal();
+  if (!dialog.open) dialog.showModal();
+}
+
+document.getElementById("close-btn").onclick = () => dialog.close();
+document.getElementById("prev-btn").onclick = () => openModal(currentIndex - 1);
+document.getElementById("next-btn").onclick = () => openModal(currentIndex + 1);
+dialog.addEventListener("click", e => {
+  if (e.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+});
+
+renderProjects();
+</script>
+</body>
+</html>

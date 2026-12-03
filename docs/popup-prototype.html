@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio popup prototype</title>
+<style>
+@font-face { font-family: Journal; src: url('../public/fonts/journal-700.woff'); font-weight: 700 }
+@font-face { font-family: Body; src: url('../public/fonts/body-400.woff') }
+* { box-sizing: border-box }
+:root { color-scheme: light; color: #302f26; font: 16px Body, system-ui, sans-serif }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: linear-gradient(125deg,#f5eddac9,#e5ebdcb8), url('../public/assets/watercolor-sky.png') center / cover fixed }
+button { font: inherit; cursor: pointer }
+#launch { border: 1px solid #354839; border-radius: 8px; padding: .85rem 1.6rem; background: #425b47; color: white; box-shadow: 0 3px 0 #2e4033 }
+#launch:hover { background: #344e3a }
+dialog { width: min(720px,calc(100% - 2rem)); max-height: 90dvh; padding: 0; overflow: auto; color: inherit; border: 1px solid #a69f88; border-radius: 12px 30px 14px 12px; background: #fffdf5; box-shadow: 0 24px 85px #30332440 }
+dialog[open] { animation: unfold .24s ease-out }
+dialog::backdrop { background: #32392e66; backdrop-filter: blur(5px) }
+header { position: relative; padding: clamp(24px,5vw,40px); border-bottom: 1px solid #c6c5ae; background: linear-gradient(90deg,#eaf0deef,#f9f4e8b8),url('../public/assets/watercolor-sky.png') center 42% / cover }
+h1 { margin: 0 40px 8px 0; font: 700 clamp(1.75rem,5vw,2.65rem)/1.1 Journal,Georgia,serif }
+header p { margin: 0; color: #4c5549; line-height: 1.5 }
+.close { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border: 1px solid #abae97; border-radius: 50%; background: #fffdf6; color: inherit; font: 24px/1 system-ui; transition: transform .16s ease, background .16s }
+.close:hover { transform: rotate(90deg); background: #e6ecd9 }
+.content { padding: clamp(16px,4vw,30px); }
+.gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.certificate { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid #cfcbb8; border-radius: 6px 14px 6px 6px; color: inherit; text-decoration: none; background: #fffef9 }
+.certificate:hover { border-color: #697c61; background: #f3f6ea }
+.mount { display: grid; place-items: center; padding: 18px; background: #e4e8da }
+.certificate:nth-child(2) .mount { background: #ede5d6 }
+.mount img { width: 100%; height: clamp(150px,24vh,225px); object-fit: contain; filter: drop-shadow(0 2px 3px #39362538) }
+.caption { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px; border-top: 1px solid #cdcbb7; font: 700 1.15rem/1.25 Journal,Georgia,serif }
+:focus-visible { outline: 3px solid #647a50; outline-offset: 2px }
+@keyframes unfold { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: translateY(0) } }
+@media (max-width: 490px) { .gallery { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none } .close { transition: none } .close:hover { transform: none } }
+</style>
+</head>
+<body>
+<button id="launch" type="button" aria-haspopup="dialog" aria-controls="detail">View education certificates</button>
+<dialog id="detail" aria-labelledby="title" aria-describedby="description">
+  <header>
+    <h1 id="title">Education certificates</h1>
+    <p id="description">Select a preview to open the full PDF in a new tab.</p>
+    <button class="close" type="button" aria-label="Close dialog" autofocus>×</button>
+  </header>
+  <!-- The shared dialog shell accepts project details or a certificate gallery here. -->
+  <div class="content">
+    <div class="gallery">
+      <a class="certificate" href="../public/certificates/metro-system-creator.pdf" target="_blank" rel="noopener">
+        <span class="mount"><img src="../public/certificates/metro-system-creator.webp" alt=""></span>
+        <span class="caption">Metro System Creator Diploma <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="certificate" href="../public/certificates/grade-12-graduation.pdf" target="_blank" rel="noopener">
+        <span class="mount"><img src="../public/certificates/grade-12-graduation.webp" alt=""></span>
+        <span class="caption">Grade 12 Graduation Certificate <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </div>
+</dialog>
+<script>
+const dialog = document.querySelector('#detail');
+document.querySelector('#launch').addEventListener('click', () => dialog.showModal());
+dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+</script>
+</body>
+</html>

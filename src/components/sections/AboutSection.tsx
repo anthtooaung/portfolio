@@ -72,8 +72,25 @@ export function AboutSection() {
             Curiosity is my{' '}
             <span className="hero-heading-emphasis">compass</span>.
           </h2>
-          <div className="about-story-intro prose max-w-none text-ink-soft prose-p:my-0 prose-p:text-ink-soft prose-strong:font-bold prose-strong:text-ink">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{aboutData.content}</ReactMarkdown>
+          <div className="about-story-intro prose max-w-none text-ink-soft prose-p:my-0 prose-p:text-ink-soft prose-strong:font-bold prose-strong:text-inherit">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                a: ({ href, children, ...props }) => (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about-doc-link"
+                    {...props}
+                  >
+                    {children}
+                  </a>
+                ),
+              }}
+            >
+              {aboutData.content}
+            </ReactMarkdown>
           </div>
 
           {cards.length > 0 && (

@@ -1,6 +1,7 @@
 ---
 title: "Mhat Tan"
 badge: "Team Project"
+category: "Mobile"
 kicker: "Mhat Tan · Team 09"
 tone: "clay"
 summary: "A team-built application. Watch the project walkthrough or explore the code on GitHub."
