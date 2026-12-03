@@ -1,5 +1,5 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
-import { CaretLeft, CaretRight, Compass, RocketLaunch, Translate } from '@phosphor-icons/react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { CaretLeft, CaretRight, Code, Compass, RocketLaunch, Translate } from '@phosphor-icons/react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { SectionAtmosphere } from '@/components/shared/SectionAtmosphere';
@@ -9,19 +9,31 @@ import { getSection } from '@/lib/markdown';
 
 interface AboutCard {
   title: string;
-  description: string;
+  description?: string;
+  groups?: { label: string; skills: string[] }[];
 }
 
 const NOTE_META: { label: string; tone: CardTone; icon: typeof Compass }[] = [
   { label: 'Craft', tone: 'clay', icon: Compass },
   { label: 'Shipping', tone: 'moss', icon: RocketLaunch },
   { label: 'Growth', tone: 'stream', icon: Translate },
+  { label: 'Skills', tone: 'gold', icon: Code },
 ];
 
 export function AboutSection() {
   const aboutData = getSection('home/about.md');
   const [activeIndex, setActiveIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    const openSkills = () => {
+      if (window.location.hash === '#skills') {
+        document.getElementById('skills')?.click();
+      }
+    };
+    openSkills();
+    window.addEventListener('hashchange', openSkills);
+    return () => window.removeEventListener('hashchange', openSkills);
+  }, []);
   if (!aboutData) return null;
   const cards = (aboutData.meta.cards as AboutCard[]) || [];
   const safeIndex = Math.min(activeIndex, Math.max(0, cards.length - 1));
@@ -103,7 +115,7 @@ export function AboutSection() {
                     <button
                       key={card.title}
                       ref={(element) => { tabs.current[index] = element; }}
-                      id={`about-tab-${index}`}
+                      id={card.groups ? 'skills' : `about-tab-${index}`}
                       type="button" role="tab"
                       aria-selected={index === safeIndex}
                       aria-controls={`about-panel-${index}`}
@@ -161,14 +173,26 @@ export function AboutSection() {
                       key={card.title}
                       role="tabpanel"
                       id={`about-panel-${index}`}
-                      aria-labelledby={`about-tab-${index}`}
+                      aria-labelledby={card.groups ? 'skills' : `about-tab-${index}`}
                       hidden={index !== safeIndex}
                       tabIndex={0}
                       className="about-story-panel"
+                      data-skills={Boolean(card.groups)}
                     >
                       <div className={index === safeIndex ? 'about-note-panel' : undefined}>
                         <h3 className="font-serif font-bold text-ink">{card.title}</h3>
-                        <p className="text-ink-soft">{card.description}</p>
+                        {card.groups ? (
+                          <dl className="flex flex-wrap gap-1.5">
+                            {card.groups.map(({ label, skills }) => (
+                              <div key={label} className="skill-category contents">
+                                <dt className="sr-only">{label}</dt>
+                                <dd className="contents">
+                                  {skills.map((skill) => <span key={skill} className="project-card-tag whitespace-nowrap">{skill}</span>)}
+                                </dd>
+                              </div>
+                            ))}
+                          </dl>
+                        ) : <p className="text-ink-soft">{card.description}</p>}
                       </div>
                     </div>
                   ))}

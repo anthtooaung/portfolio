@@ -7,7 +7,7 @@ import { Card, type CardTone } from '@/components/ui/card';
 import { getSection } from '@/lib/markdown';
 
 const CREDENTIALS: { value: string; label: string; icon: typeof Code; tone: CardTone; pdf?: string; documentName?: string }[] = [
-  { value: 'Full-Stack & AI', label: 'Focus', icon: Code, tone: 'moss' },
+  { value: 'Full-Stack & AI', label: 'View skills', icon: Code, tone: 'moss' },
   { value: 'ITPEC FE', label: 'Certified', icon: SealCheck, tone: 'gold', pdf: 'itpec-fe.pdf' },
   { value: 'JLPT N3', label: 'Proficient', icon: Translate, tone: 'blue', pdf: 'jlpt-n3.pdf' },
   { value: 'Education', label: 'View diploma', icon: GraduationCap, tone: 'clay', pdf: 'metro-system-creator.pdf', documentName: 'Metro System Creator Diploma' },
@@ -91,7 +91,7 @@ export function HeroSection() {
         <div className="hero-notes">
             <dl className="hero-credentials grid grid-cols-2 gap-3">
               {CREDENTIALS.map(({ value, label, icon: Icon, tone, pdf, documentName }) => (
-                <Card key={value} tone={tone} size="compact" interactive={Boolean(pdf)} className="hero-credential relative">
+                <Card key={value} tone={tone} size="compact" className="hero-credential relative">
                   <dt className="flex items-center gap-2 text-[0.875rem] font-bold leading-snug text-ink">
                     <span className="hero-credential-icon" aria-hidden="true">
                       <Icon weight="duotone" className="size-[19px]" />
@@ -109,7 +109,9 @@ export function HeroSection() {
                       >
                         {label}
                       </a>
-                    ) : label}
+                    ) : (
+                      <a href="#skills" onClick={() => document.getElementById('skills')?.click()} className={cardActionClass}>{label}</a>
+                    )}
                   </dd>
                 </Card>
               ))}

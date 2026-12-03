@@ -1494,6 +1494,14 @@ header, .carry-path, .trail-section-node {
 .about-story-panel { grid-area: 1 / 1; }
 /* Invisible panels reserve the tallest note's space without exposing it to AT. */
 .about-story-panel[hidden] { display: block; visibility: hidden; pointer-events: none; }
+.about-story-panel[data-skills="true"][hidden] { display: none; }
+.skill-category .project-card-tag { background: var(--moss-pale); }
+.skill-category:nth-child(2) .project-card-tag { background: var(--terracotta-pale); }
+.skill-category:nth-child(3) .project-card-tag { background: var(--stream-pale); }
+.skill-category:nth-child(4) .project-card-tag { background: var(--dandelion-pale); }
+.skill-category:nth-child(5) .project-card-tag { background: #eae2ef; }
+.skill-category:nth-child(6) .project-card-tag { background: #dcebe5; }
+#skills { scroll-margin-top: 6rem; }
 .about-story-panel h3 { font-size: 1.28rem; line-height: 1.25; margin-bottom: 8px; }
 .about-story-panel p { font-size: 0.92rem; line-height: 1.62; }
 .about-note-dots { display: flex; align-items: center; gap: 7px; margin-top: 16px; }
@@ -1529,7 +1537,7 @@ header, .carry-path, .trail-section-node {
   .about-story-art img { width: min(100%, 300px, 42svh); }
   .about-story-copy h2 { font-size: 2rem; }
   .about-story-card { padding: 18px 20px 16px; }
-  .about-tabs { flex-wrap: nowrap; gap: 6px; }
+  .about-tabs { flex-wrap: wrap; gap: 6px; }
   .about-tab {
     flex: 1 1 auto;
     min-width: 0;

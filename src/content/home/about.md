@@ -13,6 +13,17 @@
     {
       "title": "Continuous Learning & Clear Communication",
       "description": "Grounded in core IT fundamentals, Japanese language proficiency (JLPT N3), and everyday curiosity, I adapt quickly to new tools, domains, and collaborative environments wherever I can add value."
+    },
+    {
+      "title": "Skills & technologies",
+      "groups": [
+        { "label": "Languages", "skills": ["TypeScript", "Python", "PHP", "Java"] },
+        { "label": "UI libraries & frameworks", "skills": ["React", "React Native", "JavaFX"] },
+        { "label": "Backend frameworks", "skills": ["FastAPI", "Laravel", "Express"] },
+        { "label": "Databases", "skills": ["PostgreSQL", "MySQL", "SQLite"] },
+        { "label": "AI tools & integrations", "skills": ["OpenAI API", "Gemini", "Codex", "Claude", "ElevenLabs"] },
+        { "label": "Tools", "skills": ["Docker", "Vite", "ESLint"] }
+      ]
     }
   ]
 }
