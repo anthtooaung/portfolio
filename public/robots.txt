@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cartoon.anthtooaung.site/sitemap.xml

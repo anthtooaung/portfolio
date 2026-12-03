@@ -40,12 +40,12 @@ export function HeroSection() {
             </Badge>
 
             <h1 className="hero-heading font-serif font-bold tracking-[-0.035em] text-ink">
-              Tiny Details.
+              Tiny Details
               <br />
               <span className="hero-heading-emphasis">
                 Solid
               </span>{' '}
-              systems.
+              systems
             </h1>
 
             <p className="hero-identity text-[0.875rem] text-terracotta">
@@ -73,7 +73,7 @@ export function HeroSection() {
           <figure className="hero-figure animate-fade-up animation-delay-100">
             <div className="hero-art-wrap">
               <SkeletonImage
-                src="/assets/ant-bridge.png"
+                src="/assets/ant-bridge.webp"
                 alt="Illustration of an adventurous ant crossing a woodland stream on a fallen branch"
                 width={1024}
                 height={1024}

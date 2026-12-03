@@ -53,7 +53,7 @@ export function AboutSection() {
       <div className="about-story-layout mx-auto w-full max-w-[1120px] px-6 md:pl-10 md:pr-20">
         <figure className="about-story-art">
           <SkeletonImage
-            src="/assets/ant-mushroom.png"
+            src="/assets/ant-mushroom.webp"
             alt="Illustration of the ant resting beneath a terracotta mushroom in the rain beside a friendly snail"
             width={1024}
             height={1024}
@@ -70,7 +70,7 @@ export function AboutSection() {
           <span className="eyebrow-label mb-3">About the Explorer</span>
           <h2 className="font-serif font-bold text-ink">
             Curiosity is my{' '}
-            <span className="hero-heading-emphasis">compass</span>.
+            <span className="hero-heading-emphasis">compass</span>
           </h2>
           <div className="about-story-intro prose max-w-none text-ink-soft prose-p:my-0 prose-p:text-ink-soft prose-strong:font-bold prose-strong:text-inherit">
             <ReactMarkdown

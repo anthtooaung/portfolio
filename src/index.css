@@ -78,7 +78,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("/assets/watercolor-sky.png") center top / cover no-repeat;
+  background: url("/assets/watercolor-sky.webp") center top / cover no-repeat;
   mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
   mix-blend-mode: multiply;
   opacity: 0.72;
@@ -184,7 +184,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("/assets/watercolor-sky.png") center 20% / cover no-repeat;
+  background: url("/assets/watercolor-sky.webp") center 20% / cover no-repeat;
 }
 
 .sky-navigation::before {
@@ -227,7 +227,7 @@
   pointer-events: none;
   /* Reuse the sky painting so the pigment has the same paper grain. */
   background:
-    url("/assets/watercolor-sky.png") 42% 32% / 240% auto,
+    url("/assets/watercolor-sky.webp") 42% 32% / 240% auto,
     linear-gradient(175deg, var(--paper-card), color-mix(in srgb, var(--moss) 28%, var(--paper-card)));
   background-blend-mode: soft-light, normal;
   mask: url("/assets/nav-cloud-mask.svg") center / 100% 100% no-repeat;
@@ -1203,7 +1203,7 @@ header, .carry-path, .trail-section-node {
   pointer-events: none;
   background:
     radial-gradient(ellipse at 100% 0, var(--card-wash), transparent 60%),
-    url('/assets/watercolor-sky.png') center / cover;
+    url('/assets/watercolor-sky.webp') center / cover;
   mix-blend-mode: multiply;
   opacity: 0.24;
 }
@@ -1831,7 +1831,7 @@ header, .carry-path, .trail-section-node {
   pointer-events: none;
   background:
     radial-gradient(ellipse 68% 58% at 100% 0%, var(--card-wash), transparent 70%),
-    url('/assets/watercolor-sky.png') center / cover no-repeat;
+    url('/assets/watercolor-sky.webp') center / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.24;
   transition: opacity 240ms ease;
@@ -2102,7 +2102,7 @@ header, .carry-path, .trail-section-node {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('/assets/watercolor-sky.png') center 34% / cover no-repeat;
+  background: url('/assets/watercolor-sky.webp') center 34% / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.26;
 }
@@ -2477,15 +2477,15 @@ header, .carry-path, .trail-section-node {
 
 .project-modal-hook {
   margin: 0;
-  padding: 10px 14px;
-  border-left: 3px solid var(--modal-accent);
+  padding: 12px 16px;
+  border-left: 3.5px solid var(--modal-accent);
   border-radius: 0 10px 10px 0;
-  background: color-mix(in srgb, var(--modal-wash) 44%, var(--paper-card));
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.03rem;
-  line-height: 1.48;
+  background: color-mix(in srgb, var(--modal-wash) 52%, var(--paper-card));
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.55;
   color: var(--ink);
 }
 
@@ -2494,6 +2494,32 @@ header, .carry-path, .trail-section-node {
   font-size: 0.96rem;
   line-height: 1.7;
   color: var(--ink-soft);
+}
+
+.project-modal-overview p {
+  margin: 0;
+}
+
+.project-modal-overview p + p {
+  margin-top: 0.8rem;
+}
+
+.project-modal-overview strong,
+.project-modal-highlight-list strong,
+.project-card-summary strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.project-modal-overview code,
+.project-modal-highlight-list code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.1em 0.38em;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--modal-accent) 24%, var(--border-soft));
+  background: color-mix(in srgb, var(--modal-wash) 48%, var(--paper-card));
+  color: var(--ink);
 }
 
 .project-modal-highlight-list {
@@ -2668,13 +2694,54 @@ header, .carry-path, .trail-section-node {
   cursor: pointer;
 }
 
+.project-modal-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(1040px, 100%);
+}
+
 .project-modal-lightbox img {
-  max-width: min(1040px, 100%);
+  max-width: 100%;
   max-height: calc(90dvh - 76px);
   border-radius: 10px 16px 12px 10px;
   border: 1px solid rgba(251, 245, 230, 0.25);
   object-fit: contain;
   background: var(--paper);
+}
+
+.project-modal-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 245, 230, 0.42);
+  background: rgba(18, 15, 11, 0.68);
+  color: #fbf5e6;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.project-modal-lightbox-nav:hover {
+  background: rgba(251, 245, 230, 0.22);
+  border-color: rgba(251, 245, 230, 0.75);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.project-modal-lightbox-prev {
+  left: 12px;
+}
+
+.project-modal-lightbox-next {
+  right: 12px;
 }
 
 @media (max-width: 899px) {

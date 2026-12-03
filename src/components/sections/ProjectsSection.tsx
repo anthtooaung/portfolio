@@ -166,13 +166,6 @@ function projectResources(project: ProjectFile) {
   ].filter((resource) => resource.url !== null);
 }
 
-function formatProjectDate(raw: unknown): string {
-  if (typeof raw !== 'string' || !raw.trim()) return '';
-  const parsed = new Date(raw);
-  if (Number.isNaN(parsed.getTime())) return raw;
-  return parsed.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-}
-
 function parseProjectNotes(markdown: string): {
   overview: string;
   highlights: string[];
@@ -217,7 +210,7 @@ export function ProjectsSection() {
   const [activeTab, setActiveTab] = useState<ModalTab>('overview');
   const [mediaIndex, setMediaIndex] = useState(0);
   const [videoPlaying, setVideoPlaying] = useState(false);
-  const [lightboxItem, setLightboxItem] = useState<{ src: string; caption: string } | null>(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [isFiltering, setIsFiltering] = useState(false);
   const [lockedGridHeight, setLockedGridHeight] = useState<number | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -229,13 +222,13 @@ export function ProjectsSection() {
     setActiveTab('overview');
     setMediaIndex(0);
     setVideoPlaying(false);
-    setLightboxItem(null);
+    setLightboxOpen(false);
   };
 
   const closeProjectModal = () => {
     setSelectedIndex(null);
     setVideoPlaying(false);
-    setLightboxItem(null);
+    setLightboxOpen(false);
   };
 
   const categoryTabs = (() => {
@@ -301,12 +294,16 @@ export function ProjectsSection() {
     : [];
   const selectedResources = selected ? projectResources(selected) : [];
   const selectedNotes = selected ? parseProjectNotes(selected.content) : null;
-  const selectedDate = selected ? formatProjectDate(selected.meta.date) : '';
   const selectedMedia = selected ? getProjectMedia(selected) : [];
   const activeMedia =
     selectedMedia.length > 0
       ? selectedMedia[Math.min(mediaIndex, selectedMedia.length - 1)]
       : null;
+  const imageMediaIndices = selectedMedia.reduce<number[]>((acc, item, idx) => {
+    if (item.type === 'image') acc.push(idx);
+    return acc;
+  }, []);
+  const lightboxPos = imageMediaIndices.indexOf(mediaIndex);
 
   const availableTabs: { id: ModalTab; label: string }[] = selected && selectedNotes
     ? [
@@ -335,13 +332,27 @@ export function ProjectsSection() {
     setVideoPlaying(false);
   };
 
+  const stepLightbox = (delta: number) => {
+    if (imageMediaIndices.length <= 1) return;
+    const currentPos = imageMediaIndices.indexOf(mediaIndex);
+    const start = currentPos >= 0 ? currentPos : 0;
+    const nextPos = (start + delta + imageMediaIndices.length) % imageMediaIndices.length;
+    setMediaIndex(imageMediaIndices[nextPos]);
+  };
+
   useEffect(() => {
     if (selectedIndex === null) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (lightboxItem) {
+      if (lightboxOpen) {
         if (event.key === 'Escape') {
           event.preventDefault();
-          setLightboxItem(null);
+          setLightboxOpen(false);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stepLightbox(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepLightbox(1);
         }
         return;
       }
@@ -355,7 +366,7 @@ export function ProjectsSection() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [selectedIndex, visibleProjects.length, lightboxItem]);
+  }, [selectedIndex, visibleProjects.length, lightboxOpen, mediaIndex, imageMediaIndices.length]);
 
   return (
     <section
@@ -371,7 +382,7 @@ export function ProjectsSection() {
             Projects · Built Along the Trail
           </span>
           <h2 className="font-serif text-[clamp(1.95rem,3.2vw,2.65rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
-            Things I&apos;ve <span className="projects-heading-emphasis">built</span> with care.
+            Things I&apos;ve <span className="projects-heading-emphasis">built</span> with care
           </h2>
           <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-soft">
             A collection of web platforms, AI experiments, and desktop systems.
@@ -453,7 +464,6 @@ export function ProjectsSection() {
               ? (project.meta.tags as string[])
               : [];
             const entryNumber = String((globalIndex >= 0 ? globalIndex : index) + 1).padStart(2, '0');
-            const dateLabel = formatProjectDate(project.meta.date);
 
             return (
               <article
@@ -472,7 +482,6 @@ export function ProjectsSection() {
                   </span>
                   <span className="project-card-index">
                     No. {entryNumber}
-                    {dateLabel ? ` · ${dateLabel}` : ''}
                   </span>
                 </div>
 
@@ -489,7 +498,12 @@ export function ProjectsSection() {
                 </h3>
 
                 <p className="project-card-summary">
-                  {String(project.meta.summary || project.content.trim().split('\n')[0])}
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
+                    components={{ p: ({ children }) => <>{children}</> }}
+                  >
+                    {String(project.meta.summary || project.content.trim().split('\n')[0])}
+                  </ReactMarkdown>
                 </p>
 
                 {tags.length > 0 && (
@@ -547,9 +561,9 @@ export function ProjectsSection() {
           showCloseButton={false}
           data-tone={modalTone}
           onEscapeKeyDown={(event) => {
-            if (lightboxItem) {
+            if (lightboxOpen) {
               event.preventDefault();
-              setLightboxItem(null);
+              setLightboxOpen(false);
             }
           }}
           className="project-modal-sheet max-h-[92svh] gap-0 overflow-hidden p-0 sm:max-w-[920px]"
@@ -567,7 +581,6 @@ export function ProjectsSection() {
                       {String(
                         (selectedGlobalIndex >= 0 ? selectedGlobalIndex : selectedIndex) + 1,
                       ).padStart(2, '0')}
-                      {selectedDate ? ` · ${selectedDate}` : ''}
                     </span>
                   </div>
 
@@ -632,16 +645,11 @@ export function ProjectsSection() {
                         )
                       ) : (
                         <>
-                          <img src={activeMedia.src} alt={activeMedia.caption} />
+                          <img src={activeMedia.src} alt={activeMedia.caption} decoding="async" />
                           <button
                             type="button"
                             className="project-modal-expand-btn"
-                            onClick={() =>
-                              setLightboxItem({
-                                src: activeMedia.src,
-                                caption: activeMedia.caption,
-                              })
-                            }
+                            onClick={() => setLightboxOpen(true)}
                           >
                             <ArrowsOutSimple weight="bold" className="size-3.5" aria-hidden="true" />
                             <span>Expand</span>
@@ -694,7 +702,7 @@ export function ProjectsSection() {
                                 setVideoPlaying(false);
                               }}
                             >
-                              <img src={item.thumb} alt="" />
+                              <img src={item.thumb} alt="" loading="lazy" decoding="async" />
                               {item.type === 'video' && (
                                 <span className="project-modal-thumb-tag">VID</span>
                               )}
@@ -740,16 +748,25 @@ export function ProjectsSection() {
                           selected.meta.summary.trim() &&
                           selected.meta.summary.trim() !== selectedNotes.overview.trim() && (
                             <blockquote className="project-modal-hook">
-                              {selected.meta.summary.trim()}
+                              <ReactMarkdown
+                                remarkPlugins={[remarkGfm]}
+                                components={{ p: ({ children }) => <>{children}</> }}
+                              >
+                                {selected.meta.summary.trim()}
+                              </ReactMarkdown>
                             </blockquote>
                           )}
 
                         {selectedNotes.overview && (
-                          <p className="project-modal-overview">{selectedNotes.overview}</p>
+                          <div className="project-modal-overview">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                              {selectedNotes.overview}
+                            </ReactMarkdown>
+                          </div>
                         )}
 
                         {selectedNotes.extraMarkdown && (
-                          <div className="prose prose-sm max-w-none text-ink-soft prose-headings:font-serif prose-headings:text-ink prose-li:marker:text-moss">
+                          <div className="prose prose-sm max-w-none text-ink-soft prose-headings:font-serif prose-headings:text-ink prose-strong:font-bold prose-strong:text-ink prose-li:marker:text-moss">
                             <ReactMarkdown remarkPlugins={[remarkGfm]}>
                               {selectedNotes.extraMarkdown}
                             </ReactMarkdown>
@@ -761,7 +778,14 @@ export function ProjectsSection() {
                     {currentTab === 'highlights' && selectedNotes.highlights.length > 0 && (
                       <ul className="project-modal-highlight-list">
                         {selectedNotes.highlights.map((item) => (
-                          <li key={item}>{item}</li>
+                          <li key={item}>
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm]}
+                              components={{ p: ({ children }) => <>{children}</> }}
+                            >
+                              {item}
+                            </ReactMarkdown>
+                          </li>
                         ))}
                       </ul>
                     )}
@@ -824,27 +848,59 @@ export function ProjectsSection() {
                 )}
               </footer>
 
-              {lightboxItem && (
+              {lightboxOpen && activeMedia && activeMedia.type === 'image' && (
                 <div
                   className="project-modal-lightbox"
                   role="dialog"
                   aria-modal="true"
                   aria-label="Expanded project screenshot"
                   onClick={(event) => {
-                    if (event.target === event.currentTarget) setLightboxItem(null);
+                    if (event.target === event.currentTarget) setLightboxOpen(false);
                   }}
                 >
                   <div className="project-modal-lightbox-bar">
-                    <span>{lightboxItem.caption}</span>
+                    <span>
+                      {activeMedia.caption}
+                      {imageMediaIndices.length > 1 && lightboxPos >= 0
+                        ? ` (${lightboxPos + 1} / ${imageMediaIndices.length})`
+                        : ''}
+                    </span>
                     <button
                       type="button"
                       className="project-modal-lightbox-close"
-                      onClick={() => setLightboxItem(null)}
+                      onClick={() => setLightboxOpen(false)}
                     >
                       Close (Esc)
                     </button>
                   </div>
-                  <img src={lightboxItem.src} alt={lightboxItem.caption} />
+                  <div
+                    className="project-modal-lightbox-stage"
+                    onClick={(event) => {
+                      if (event.target === event.currentTarget) setLightboxOpen(false);
+                    }}
+                  >
+                    {imageMediaIndices.length > 1 && (
+                      <button
+                        type="button"
+                        className="project-modal-lightbox-nav project-modal-lightbox-prev"
+                        onClick={() => stepLightbox(-1)}
+                        aria-label="Previous screenshot"
+                      >
+                        <CaretLeft weight="bold" className="size-5" aria-hidden="true" />
+                      </button>
+                    )}
+                    <img src={activeMedia.src} alt={activeMedia.caption} decoding="async" />
+                    {imageMediaIndices.length > 1 && (
+                      <button
+                        type="button"
+                        className="project-modal-lightbox-nav project-modal-lightbox-next"
+                        onClick={() => stepLightbox(1)}
+                        aria-label="Next screenshot"
+                      >
+                        <CaretRight weight="bold" className="size-5" aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
             </>

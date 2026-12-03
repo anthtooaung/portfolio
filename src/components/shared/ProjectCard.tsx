@@ -113,7 +113,7 @@ export function ProjectCard({
                     <span className="mt-2.5 inline-block h-2.5 w-14 rounded bg-moss" />
                   </div>
                   <img
-                    src="/assets/ant-explorer.png"
+                    src="/assets/ant-explorer.webp"
                     alt=""
                     width={512}
                     height={512}

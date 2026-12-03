@@ -9,7 +9,7 @@ export function NotFound() {
       <Card interactive={false} className="max-w-md text-center">
         <CardContent className="p-9">
           <img
-            src="/assets/ant-mushroom.png"
+            src="/assets/ant-mushroom.webp"
             alt=""
             aria-hidden="true"
             className="illustration mx-auto mb-4 w-36"

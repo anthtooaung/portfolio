@@ -74,7 +74,7 @@ export function Footer() {
               {/* Left: Sleeping Acorn Illustration + Italic Quote */}
               <figure className="contact-footer-art mx-auto flex flex-col items-center text-center">
                 <SkeletonImage
-                  src="/assets/ant-dreaming.png"
+                  src="/assets/ant-dreaming.webp"
                   alt="Illustration of the ant sleeping peacefully in an acorn bed beneath a starry crescent moon sky"
                   width={1024}
                   height={1024}
@@ -94,7 +94,7 @@ export function Footer() {
                 </span>
                 <h2 className="font-serif text-[clamp(1.9rem,3.1vw,2.6rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
                   Every great build starts with a{' '}
-                  <span className="contact-heading-emphasis">conversation</span>.
+                  <span className="contact-heading-emphasis">conversation</span>
                 </h2>
                 <p className="mt-2.5 max-w-[490px] text-[0.95rem] leading-[1.6] text-ink-soft">
                   Have an idea worth building, a team looking for a dedicated engineer, or simply a thought to share? My inbox is always open.
