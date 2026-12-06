@@ -1475,6 +1475,27 @@ header, .carry-path, .trail-section-node {
   font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted);
 }
+/* The certificate mount follows the paper and watercolor palette of its section. */
+.certificate-preview {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--paper-card) 88%, transparent),
+      color-mix(in srgb, var(--paper) 93%, transparent)),
+    url("/assets/watercolor-sky.webp") center / cover,
+    var(--paper-card);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-preview [data-slot="dialog-close"] svg {
+    transition: transform 180ms ease;
+  }
+  .certificate-preview [data-slot="dialog-close"]:is(:hover, :focus-visible) svg {
+    transform: rotate(90deg);
+  }
+  .certificate-preview [data-slot="dialog-close"]:active svg {
+    transform: rotate(90deg) scale(.85);
+  }
+}
+
 .about-note-arrows { display: inline-flex; align-items: center; gap: 6px; }
 .about-note-arrow {
   width: 30px; height: 30px; border-radius: 50%;

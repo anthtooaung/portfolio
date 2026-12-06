@@ -29,4 +29,4 @@
 }
 ---
 
-I’m [**Ant Htoo Aung**](/Ant-Htoo-Aung-CV.pdf), a software developer and IT graduate from [**Metro IT & Japanese Language Centre**](/certificates/metro-system-creator.pdf) (Yangon). Holding an [**ITPEC Fundamental Information Technology Engineer (FE)**](/certificates/itpec-fe.pdf) certification and [**JLPT N3**](/certificates/jlpt-n3.pdf) proficiency, I enjoy turning complex problems into clear, dependable software across web, desktop, and mobile.
+I’m [**Ant Htoo Aung**](/Ant-Htoo-Aung-CV.pdf), a software developer and IT graduate from [**Metro IT & Japanese Language Centre**](/certificates/metro-system-creator.webp) (Yangon). Holding an [**ITPEC Fundamental Information Technology Engineer (FE)**](/certificates/itpec-fe.webp) certification and [**JLPT N3**](/certificates/jlpt-n3.webp) proficiency, I enjoy turning complex problems into clear, dependable software across web, desktop, and mobile.

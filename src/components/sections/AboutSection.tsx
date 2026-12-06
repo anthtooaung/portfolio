@@ -1,3 +1,5 @@
+import { certificateFromPath } from '@/lib/certificates';
+import { CertificatePreview } from '@/components/shared/CertificatePreview';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { CaretLeft, CaretRight, Code, Compass, RocketLaunch, Translate } from '@phosphor-icons/react';
 import ReactMarkdown from 'react-markdown';
@@ -88,17 +90,20 @@ export function AboutSection() {
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
-                a: ({ href, children, ...props }) => (
+                a: ({ href, children }) => {
+                  const id = certificateFromPath(href);
+                  if (id) return <CertificatePreview id={id} className="about-doc-link">{children}</CertificatePreview>;
+                  return (
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="about-doc-link"
-                    {...props}
                   >
                     {children}
                   </a>
-                ),
+                  );
+                },
               }}
             >
               {aboutData.content}
