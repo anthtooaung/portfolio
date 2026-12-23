@@ -1,0 +1,121 @@
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+.page-dots {
+  position: fixed;
+  right: max(6px, 2vw);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+.page-dots a {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+  position: relative;
+}
+.page-dots a::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe3ce66;
+  transition: background .2s, box-shadow .2s;
+}
+.page-dots :is([aria-current], a:hover)::after {
+  background: var(--primary);
+  box-shadow: 0 0 0 4px #ffbc8329;
+}
+.page-dots span {
+  display: none;
+  position: absolute;
+  right: 100%;
+  padding: 4px 10px;
+  white-space: nowrap;
+  font-size: .8rem;
+  background: var(--card);
+  border-radius: 8px;
+}
+.page-dots a:is(:hover, :focus-visible) span {
+  display: block;
+}
+@media (max-width: 850px) {
+  .page-dots { display: none; }
+}
+.heading-word {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.page-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 .85rem/1.5 var(--font-mono);
+  letter-spacing: .06em;
+  color: var(--foreground);
+  pointer-events: none;
+}
+.portfolio-pages .section-name {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + clamp(18px, 4vh, 42px));
+  text-shadow: 0 1px 6px var(--background);
+  right: max(6vw, (100vw - 1140px) / 2);
+  z-index: 4;
+}
+@media (max-width: 740px) {
+  .section-name { font-size: .75rem; }
+  .portfolio-pages .section-name {
+    top: calc(env(safe-area-inset-top) + 10px);
+    text-shadow: 0 1px 4px var(--background);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-name span { animation: section-name-in .35s ease-out; }
+  @keyframes section-name-in {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+}
+@media print {
+  .section-name { display: none; }
+}
+
+/* Keep wheel and touch scrolling native. Short reveals follow each item's
+   viewport entry, independent of the height of the enclosing section. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.portfolio-pages) { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline-name: --intro; }
+    .hero :is(.heading-word, .hero-portrait, .hero-identity, p, .actions) {
+      animation: leave-hero linear both;
+      animation-timeline: --intro;
+      animation-range: exit 0% exit 80%;
+    }
+    .hero .hero-portrait { --shift: 5vw; }
+    .hero .heading-word { --shift: calc((var(--order) - .5) * 1em); }
+    .portfolio-pages :is(h2, .about-intro > div, .certificate-badges button,
+      .project, .services > a, #request-form) {
+      animation: reveal-item linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry-crossing 22vh;
+    }
+    .portfolio-pages :focus-within { animation: none; }
+  }
+}
+@keyframes leave-hero {
+  to { translate: var(--shift, 0) -32px; opacity: .2; }
+}
+@keyframes reveal-item {
+  from { opacity: 0; translate: 0 26px; }
+  to { opacity: 1; translate: 0 0; }
+}

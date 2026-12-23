@@ -11,23 +11,20 @@ export interface ProjectFile extends MarkdownFile {
   slug: string;
 }
 
-// Individual raw imports (Vite 8 / rolldown doesn't support import.meta.glob with .md)
 import heroRaw from '../content/home/hero.md?raw';
 import aboutRaw from '../content/home/about.md?raw';
 import skillsRaw from '../content/home/skills.md?raw';
 import contactRaw from '../content/home/contact.md?raw';
-import portfolioRaw from '../content/projects/portfolio.md?raw';
-import dashboardRaw from '../content/projects/dashboard.md?raw';
-import resumeRaw from '../content/resume.md?raw';
+const projectFiles = import.meta.glob<string>('../content/projects/*.md', {
+  query: '?raw', import: 'default', eager: true,
+});
 
 const modules: Record<string, string> = {
   './content/home/hero.md': heroRaw,
   './content/home/about.md': aboutRaw,
   './content/home/skills.md': skillsRaw,
   './content/home/contact.md': contactRaw,
-  './content/projects/portfolio.md': portfolioRaw,
-  './content/projects/dashboard.md': dashboardRaw,
-  './content/resume.md': resumeRaw,
+
 };
 
 /**
@@ -148,9 +145,9 @@ export function getProjects(): ProjectFile[] {
 
   const projects: ProjectFile[] = [];
 
-  for (const [key, raw] of Object.entries(modules)) {
-    if (key.startsWith('./content/projects/') && key !== './content/projects/_index.md') {
-      const slug = key.replace('./content/projects/', '').replace('.md', '');
+  for (const [key, raw] of Object.entries(projectFiles)) {
+    if (!key.endsWith('/_index.md')) {
+      const slug = key.replace('../content/projects/', '').replace('.md', '');
       const { meta, content } = parseFrontmatter(raw as string);
       projects.push({ meta, content, slug });
     }

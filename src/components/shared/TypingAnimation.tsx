@@ -47,7 +47,15 @@ export function TypingAnimation({
     }
 
     return () => clearTimeout(timeout);
-  }, [text, wordIndex, isDeleting, words, typingSpeed, deletingSpeed, pauseDuration]);
+  }, [
+    text,
+    wordIndex,
+    isDeleting,
+    words,
+    typingSpeed,
+    deletingSpeed,
+    pauseDuration,
+  ]);
 
   return (
     <>

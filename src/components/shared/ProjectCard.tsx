@@ -1,51 +1,34 @@
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { ArrowSquareOut, GithubLogo, Code } from '@phosphor-icons/react';
-import { Card, CardContent } from '@/components/ui/card';
-import { IconButton } from '@/components/shared/IconButton';
-
-interface ProjectCardProps {
-  title: string;
-  tags?: string[];
-  image?: string;
-  description: string;
-  demo?: string;
-  repo?: string;
-}
-
-export function ProjectCard({ title, tags = [], image, description, demo, repo }: ProjectCardProps) {
+import { useSite } from '@/lib/business';
+import { ProjectPreview } from './ProjectPreview';
+import { ArrowUpRight, GithubLogo } from '@phosphor-icons/react';
+import type { ProjectFile } from '@/lib/markdown';
+export function ProjectCard({ project }: { project: ProjectFile }) {
+  const { meta, slug, content } = project;
+  const {
+    site: { projects },
+  } = useSite();
+  const copy = projects[slug as keyof typeof projects];
   return (
-    <Card className="group overflow-hidden transition-colors hover:border-primary/30">
-      <div className="flex aspect-video items-center justify-center overflow-hidden bg-muted">
-        {image ? (
-          <img src={image} alt={title} loading="lazy" className="size-full object-cover" />
-        ) : (
-          <Code aria-hidden="true" className="size-16 text-primary/40" />
+    <article className="project">
+      <ProjectPreview slug={slug} />
+      <h3>{copy?.title ?? String(meta.title)}</h3>
+      <p>{copy?.description ?? content.trim().split('\n')[0]}</p>
+      <div className="tags">
+        {(Array.isArray(meta.tags) ? meta.tags : []).map((tag) => (
+          <span key={tag}>{tag}</span>
+        ))}
+      </div>
+      <div className="actions">
+        {!!meta.repo && <a href={String(meta.repo)}>
+          <GithubLogo />
+          Source code
+        </a>}
+        {!!meta.demo && (
+          <a href={String(meta.demo)}>
+            Live demo <ArrowUpRight />
+          </a>
         )}
       </div>
-      <CardContent>
-        <h3 className="mb-2 text-lg font-semibold">{title}</h3>
-        <div className="mb-3 flex flex-wrap gap-2">
-          {tags.map((tag) => <span key={tag} className="rounded-full bg-primary/10 px-2 py-1 text-xs text-primary">{tag}</span>)}
-        </div>
-        <div className="prose prose-sm mb-4 text-muted-foreground dark:prose-invert">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{description}</ReactMarkdown>
-        </div>
-        {(demo || repo) && (
-          <div className="flex items-center gap-2 border-t pt-3">
-            {demo && (
-              <IconButton label={`Open ${title} demo (new tab)`} asChild>
-                <a href={demo} target="_blank" rel="noopener noreferrer"><ArrowSquareOut aria-hidden="true" /></a>
-              </IconButton>
-            )}
-            {repo && (
-              <IconButton label={`View ${title} source on GitHub (new tab)`} asChild>
-                <a href={repo} target="_blank" rel="noopener noreferrer"><GithubLogo aria-hidden="true" /></a>
-              </IconButton>
-            )}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+    </article>
   );
 }

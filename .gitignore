@@ -60,3 +60,6 @@ Desktop.ini
 
 # Standalone design preview build
 dist-prototype/
+
+# Private business database
+*.sqlite*

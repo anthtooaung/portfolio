@@ -1,0 +1,188 @@
+.wrap {
+  width: min(1140px, 88%);
+  margin-inline: auto;
+}
+.bar,
+.brand,
+.actions,
+.pill,
+.actions > a,
+.actions > button,
+.label,
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar {
+  justify-content: space-between;
+  min-height: 80px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.brand {
+  font-size: 1.4rem;
+  letter-spacing: -0.06em;
+  color: var(--foreground);
+  font-weight: 750;
+}
+.brand {
+  width: fit-content;
+}
+.page-brand {
+  padding-top: 32px;
+}
+.portrait-logo {
+  display: block;
+  width: 48px;
+  flex-shrink: 0;
+  height: auto;
+  border-radius: 50%;
+}
+.portrait-photo {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  mask: url('/portrait-mask.svg') center / contain no-repeat;
+}
+.portrait-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+/* Only the raised hand comes from the matching alternate exposure. */
+.portrait-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/ant-original.webp') center 58% / cover;
+  clip-path: polygon(16% 14%, 35% 14%, 32% 28%, 31% 40%, 21% 40%, 22% 30%);
+}
+.pill {
+  display: inline-flex;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 0;
+  padding: 13px 21px;
+  font-size: 0.92rem;
+  font-weight: 620;
+  border: 1px solid transparent;
+  justify-content: center;
+}
+.pill svg,
+.actions svg {
+  font-size: 1.2rem;
+}
+.pill:hover {
+  background: #ffcca5;
+  color: var(--primary-foreground);
+}
+.outline-btn,
+.filters .pill:not([aria-current]) {
+  background: transparent;
+  color: var(--foreground);
+  border-color: var(--border);
+}
+.bar .pill {
+  padding: 10px 18px;
+  background: var(--foreground);
+}
+.outline-btn:hover,
+.filters .pill:not([aria-current]):hover {
+  background: var(--secondary);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.actions {
+  margin-top: 26px;
+  gap: 20px;
+  font-weight: 550;
+  font-size: 0.92rem;
+  flex-wrap: wrap;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.project,
+.credential {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  overflow: hidden;
+}
+.label {
+  font: 500 0.85rem var(--font-mono);
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+@media (max-width: 740px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+  .bar {
+    min-height: 70px;
+    gap: 8px;
+  }
+  .pill,
+  .actions {
+    font-size: 0.85rem;
+  }
+  .pill,
+  .bar .pill {
+    padding: 11px 13px;
+  }
+  footer.bar {
+    flex-wrap: wrap;
+    padding-block: 18px;
+    font-size: 0.8rem;
+  }
+  footer span {
+    width: 100%;
+  }
+}
+.bar .pill:hover {
+  background: var(--primary);
+}
+.credential .actions {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.credential .actions a {
+  margin-left: auto;
+}
+
+/* Slanted ends without skewing the text or the focus outline. */
+#main-content .pill {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  align-items: center;
+  padding-inline: clamp(15px, 2vw, 26px);
+}
+#main-content .pill::before {
+  content: '';
+  position: absolute;
+  inset: 0 6px;
+  transform: skewX(-14deg);
+  background: var(--primary);
+  z-index: -1;
+  transition: background .2s, border-color .2s;
+}
+#main-content .pill:hover::before { background: #ffcca5; }
+#main-content :is(.outline-btn, .filters .pill:not([aria-current]))::before {
+  background: var(--card);
+  border: 1px solid var(--input);
+}
+#main-content :is(.outline-btn, .filters .pill:not([aria-current])):hover::before {
+  background: var(--secondary);
+  border-color: var(--primary);
+}
+@media (max-width: 380px) {
+  #main-content .hero .pill { padding-inline: 12px; gap: 5px; }
+}

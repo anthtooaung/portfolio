@@ -1,56 +1,46 @@
-import { Card } from '@/components/ui/card';
-import { getSection } from '@/lib/markdown';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { User, Lightbulb, ChartBar, TrendUp } from '@phosphor-icons/react';
-
-interface AboutCard {
-  title: string;
-  description: string;
-}
-
-const CARD_ICONS = [Lightbulb, ChartBar, TrendUp];
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, FileText, SealCheck } from '@phosphor-icons/react';
+import { HeadingWords } from '@/components/shared/HeadingWords';
+import { PdfViewer } from '@/components/shared/PdfViewer';
+import { useSite } from '@/lib/business';
+import { getCertificates, getSkills, type Certificate } from '@/lib/certs';
+import { SkillsSection } from './SkillsSection';
 
 export function AboutSection() {
-  const aboutData = getSection('home/about.md');
-  if (!aboutData) return null;
-
-  const cards: AboutCard[] = (aboutData.meta.cards as AboutCard[]) || [];
-
+  const { site: { about, certificates } } = useSite();
+  const [selected, setSelected] = useState<Certificate | null>(null);
   return (
-    <section id="about" className="py-20 md:py-28">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="flex items-center gap-2 mb-2">
-          <User weight="bold" className="size-5 text-primary" />
-          <h2 className="text-3xl font-bold tracking-tight">{String(aboutData.meta.title || 'About Me')}</h2>
+    <section id="about">
+      <div className="split about-intro">
+        <div>
+          <h2><HeadingWords text={about.heading} /></h2>
+          <p>{about.description}</p>
+          <div className="actions">
+            <Link to="/resume"><FileText /> View résumé <ArrowUpRight /></Link>
+          </div>
         </div>
-
-        <div className="prose prose-lg dark:prose-invert text-muted-foreground mb-10 max-w-2xl mx-auto text-center">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {aboutData.content}
-          </ReactMarkdown>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {cards.map((card, i) => {
-            const Icon = CARD_ICONS[i] || User;
-            return (
-              <Card
-                key={card.title}
-                className="group p-6 rounded-xl border bg-card hover:shadow-md hover:border-primary/20 transition-all duration-300"
-              >
-                <Icon weight="bold" className="size-8 text-primary mb-4" />
-                <h3 className="text-base font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
-                  {card.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {card.description}
-                </p>
-              </Card>
-            );
-          })}
-        </div>
+        <SkillsSection />
       </div>
+      <div className="credentials-heading">
+        <h3>Certificates &amp; badges</h3>
+        <Link to="/certificates">View all <ArrowUpRight /></Link>
+      </div>
+      <div className="certificate-badges">
+        {getCertificates().map((record, index) => {
+          const entry = { ...record, ...certificates[index] };
+          const issuer = getSkills().find(({ slug }) => slug === entry.skill);
+          return (
+            <button key={entry.id} onClick={() => setSelected(entry)}>
+              <SealCheck weight="duotone" />
+              <span><small>{issuer?.name}</small>{entry.title}</span>
+              <ArrowUpRight />
+            </button>
+          );
+        })}
+      </div>
+      <PdfViewer title={selected?.title ?? ''} src={selected?.pdf ?? ''}
+        open={!!selected} onOpenChange={(open) => { if (!open) setSelected(null); }} />
     </section>
   );
 }

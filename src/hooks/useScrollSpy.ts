@@ -1,37 +1,29 @@
 import { useEffect, useState } from 'react';
 
-/**
- * Tracks which section (by ID) is in the viewport using IntersectionObserver.
- * The rootMargin shrinks the observation band so sections only become
- * "active" when they're roughly centered in the viewport.
- */
 export function useScrollSpy(sectionIds: string[], pathname: string) {
   const [activeId, setActiveId] = useState(sectionIds[0]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const intersecting = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((element) => element !== null);
+    if (!sections.length) return;
 
-        if (intersecting.length > 0) {
-          setActiveId(intersecting[0].target.id);
-        }
-      },
-      {
-        root: null,
-        rootMargin: '-40% 0px -40% 0px',
-        threshold: [0],
-      },
-    );
+    function updateSection() {
+      const marker = window.innerHeight * 0.35;
+      const current = sections
+        .filter((section) => section.getBoundingClientRect().top <= marker)
+        .at(-1);
+      setActiveId(current?.id ?? sectionIds[0]);
+    }
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    updateSection();
+    window.addEventListener('scroll', updateSection, { passive: true });
+    window.addEventListener('resize', updateSection);
+    return () => {
+      window.removeEventListener('scroll', updateSection);
+      window.removeEventListener('resize', updateSection);
+    };
   }, [sectionIds, pathname]);
 
   return activeId;

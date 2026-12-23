@@ -6,11 +6,11 @@ featured: true
 repo: "https://github.com/mrant/portfolio"
 ---
 
-This portfolio website you're looking at! Built with a markdown-driven approach for easy content management.
+A developer portfolio with Markdown project entries, a printable résumé, and a certificate viewer.
 
 ## Features
 
 - Markdown-driven content
-- Dark/light mode
+- Dark theme
 - Responsive design
 - Fast builds with Vite

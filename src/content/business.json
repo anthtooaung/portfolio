@@ -1,0 +1,46 @@
+{
+  "home": {
+    "brand": "Mr.Ant",
+    "headline": "Ant Htoo Aung",
+    "introduction": "I’m a full-stack developer building websites, dashboards and web apps for small businesses.",
+    "availability": "Taking new projects",
+    "servicesHeading": "How I can help",
+    "projectsHeading": "Projects"
+  },
+  "about": {
+    "heading": "About me",
+    "description": "I work directly with business owners to turn everyday tasks into simple web tools. I handle everything from the first layout to the database and deployment.",
+    "planning": "We’ll map out your customers’ needs, agree on the scope, and identify what to build first.",
+    "development": "I build responsive layouts and working features in stages so you can review them as we go.",
+    "launch": "I test the site across screen sizes, deploy it and walk you through managing the content."
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "description": "Send a brief or request a 30-minute consultation. I’ll follow up by email to confirm the next step.",
+    "email": "anthtooaung2792005@gmail.com"
+  },
+  "services": [
+    {
+      "title": "Business websites",
+      "description": "Responsive service pages, landing pages and inquiry forms that turn visits into conversations."
+    },
+    {
+      "title": "Custom web apps",
+      "description": "Booking systems, dashboards and admin tools built around your workflow."
+    },
+    {
+      "title": "Website improvements",
+      "description": "Performance tuning, accessible interfaces and upgrades for existing websites."
+    }
+  ],
+  "projects": {
+    "portfolio": {
+      "title": "Portfolio Website",
+      "description": "A developer portfolio with Markdown project entries, a printable résumé, and a certificate viewer."
+    },
+    "dashboard": {
+      "title": "Analytics Dashboard",
+      "description": "A real-time analytics dashboard with interactive charts and data visualization."
+    }
+  }
+}
