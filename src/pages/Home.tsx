@@ -1,5 +1,5 @@
+import { usePortfolioMotion } from '@/hooks/usePortfolioMotion';
 import { Link } from 'react-router-dom';
-import { useScrollSpy } from '@/hooks/useScrollSpy';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { FeaturedProjects } from '@/components/sections/FeaturedProjects';
@@ -11,10 +11,9 @@ const sections = [
   { id: 'projects', label: 'Projects', Content: FeaturedProjects },
   { id: 'contact', label: 'Get in touch', Content: ContactSection },
 ];
-const ids = sections.map(({ id }) => id);
 
 export function Home() {
-  const active = useScrollSpy(ids, '/');
+  const active = usePortfolioMotion();
   return (
     <div className="portfolio-pages">
       {sections.map(({ id, Content }) => <Content key={id} />)}

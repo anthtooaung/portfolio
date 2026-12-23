@@ -90,32 +90,88 @@ html::-webkit-scrollbar {
   .section-name { display: none; }
 }
 
-/* Keep wheel and touch scrolling native. Short reveals follow each item's
-   viewport entry, independent of the height of the enclosing section. */
+
 @media (prefers-reduced-motion: no-preference) {
   html:has(.portfolio-pages) { scroll-behavior: smooth; }
-  @supports (animation-timeline: view()) {
-    .hero { view-timeline-name: --intro; }
-    .hero :is(.heading-word, .hero-portrait, .hero-identity, p, .actions) {
-      animation: leave-hero linear both;
-      animation-timeline: --intro;
-      animation-range: exit 0% exit 80%;
-    }
-    .hero .hero-portrait { --shift: 5vw; }
-    .hero .heading-word { --shift: calc((var(--order) - .5) * 1em); }
-    .portfolio-pages :is(h2, .about-intro > div, .certificate-badges button,
-      .project, .services > a, #request-form) {
-      animation: reveal-item linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry-crossing 22vh;
-    }
-    .portfolio-pages :focus-within { animation: none; }
+
+  /* Positive motion enters from below, negative motion leaves above. */
+  .portfolio-pages [style*="--motion"]:not(:focus-within),
+  .portfolio-pages .section-switch [style*="--motion"] {
+    --distance: max(var(--motion), calc(-1 * var(--motion)));
+    --progress: clamp(0, (var(--distance) - var(--delay, 0)) / var(--span, 1), 1);
+    --phase: calc(var(--progress) * var(--progress) * (3 - 2 * var(--progress)));
+    --direction: clamp(-1, var(--motion) * 1000, 1);
+    opacity: calc(1 - var(--phase));
+    translate: calc(var(--phase) * var(--dx, 0px))
+      calc(var(--phase) * var(--direction) * var(--dy, 52px));
+    scale: calc(1 - var(--phase) * var(--shrink, 0));
+  }
+  .heading-word {
+    --delay: calc(var(--order) * .28);
+    --span: .72;
+    --dy: calc(.75em + var(--order) * .55em);
+    --dx: calc((var(--order) - .5) * 1.4em);
+  }
+  .hero .heading-word {
+    --delay: calc(var(--order) * .15);
+    --span: .43;
+  }
+  .hero-identity { --dy: 36px; --span: .5; }
+  .hero p { --delay: .06; --span: .5; }
+  .hero .actions { --delay: .1; --span: .5; }
+  .hero-portrait {
+    --dx: min(13vw, 180px);
+    --dy: 30px;
+    --span: .7;
+    --shrink: .16;
+  }
+  .portfolio-pages :is(.project, .certificate-badges button, .services > a, .skill-row) {
+    --dy: 66px;
+    --dx: -24px;
+    --span: .8;
+  }
+  .portfolio-pages :is(.project, .certificate-badges button, .services > a, .skill-row):nth-child(2n) {
+    --delay: .1;
+    --dx: 24px;
+  }
+  .portfolio-pages :is(.certificate-badges button, .services > a):nth-child(3n) {
+    --delay: .2;
+    --dx: 40px;
+  }
+  .project .preview {
+    --delay: 0;
+    --span: 1;
+    --dx: 0px;
+    --dy: 56px;
+    --shrink: .12;
   }
 }
-@keyframes leave-hero {
-  to { translate: var(--shift, 0) -32px; opacity: .2; }
-}
-@keyframes reveal-item {
-  from { opacity: 0; translate: 0 26px; }
-  to { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-pages .offstage {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .portfolio-pages .section-switch {
+    pointer-events: none;
+    border-color: transparent;
+  }
+  .section-switch.hero::before,
+  .section-switch.hero::after { opacity: var(--presence); }
+  .section-switch h2::before {
+    opacity: clamp(0, var(--presence) * 2 - 1, 1);
+  }
+  .section-switch .heading-word {
+    --delay: calc(var(--order) * .15);
+    --span: .43;
+  }
+  .portfolio-pages .section-switch :is(.about-intro p, .actions, .skills h3,
+    .skill-row, .credentials-heading, .certificate-badges button, .project,
+    .preview, .services > a, details, #request-form, a[href^="mailto"]),
+  .section-switch#contact > div > p {
+    --span: .52;
+  }
+  .section-switch .certificate-badges {
+    opacity: clamp(0, var(--presence) * 3 - .95, 1);
+  }
 }
