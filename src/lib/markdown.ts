@@ -11,21 +11,9 @@ export interface ProjectFile extends MarkdownFile {
   slug: string;
 }
 
-import heroRaw from '../content/home/hero.md?raw';
-import aboutRaw from '../content/home/about.md?raw';
-import skillsRaw from '../content/home/skills.md?raw';
-import contactRaw from '../content/home/contact.md?raw';
 const projectFiles = import.meta.glob<string>('../content/projects/*.md', {
   query: '?raw', import: 'default', eager: true,
 });
-
-const modules: Record<string, string> = {
-  './content/home/hero.md': heroRaw,
-  './content/home/about.md': aboutRaw,
-  './content/home/skills.md': skillsRaw,
-  './content/home/contact.md': contactRaw,
-
-};
 
 /**
  * Minimal frontmatter parser — browser-safe, no Node.js dependencies.
@@ -117,21 +105,6 @@ export function parseFrontmatter(raw: string): MarkdownFile {
   if (!match) return { meta: {}, content: raw };
   const [, yaml, content] = match;
   return { meta: parseYamlSimple(yaml), content };
-}
-
-/**
- * Get a singleton section by its content path (e.g., 'home/hero.md').
- * Returns null if the file does not exist. Results are cached after first parse.
- */
-const sectionCache = new Map<string, MarkdownFile | null>();
-
-export function getSection(path: string): MarkdownFile | null {
-  if (sectionCache.has(path)) return sectionCache.get(path)!;
-  const key = `./content/${path}`;
-  const raw = modules[key];
-  const result = raw ? parseFrontmatter(raw as string) : null;
-  sectionCache.set(path, result);
-  return result;
 }
 
 /**

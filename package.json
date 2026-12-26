@@ -4,14 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node --env-file-if-exists=.env.local server/index.mjs --dev",
+    "dev": "node shared/run.mjs --dev",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "npm start",
     "build:prototype": "vite build --config docs/vite.prototype.config.ts",
-    "start": "node --env-file-if-exists=.env.local server/index.mjs",
+    "start": "node shared/run.mjs",
     "admin:setup": "node server/setup.mjs",
-    "test:api": "node --test server/api.test.mjs"
+    "test:processes": "node --test server/processes.test.mjs",
+    "test:api": "node --test server/api.test.mjs",
+    "frontend": "node --env-file-if-exists=.env.local frontend/index.mjs --dev",
+    "backend": "node --env-file-if-exists=.env.local server/index.mjs",
+    "start:frontend": "node --env-file-if-exists=.env.local frontend/index.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

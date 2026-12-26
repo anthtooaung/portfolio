@@ -1,3 +1,6 @@
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -8,7 +11,10 @@ import { createApi } from './api.mjs';
 test('business API with a temporary database', async (t) => {
   const password = randomUUID();
   const app = express();
-  app.use('/api', createApi(':memory:', password));
+  const dir = mkdtempSync(join(tmpdir(), 'portfolio-'));
+  t.after(() => rmSync(dir, { recursive: true }));
+  const file = join(dir, 'site.json');
+  app.use('/api', createApi(':memory:', password, file));
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => server.close());
@@ -81,6 +87,7 @@ test('business API with a temporary database', async (t) => {
     for (const [key, data] of Object.entries(site))
       assert.equal((await call('pages/' + key, 'PUT', data)).status, 200);
     assert.deepEqual(await (await call('site')).json(), site);
+    assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), site);
     assert.equal((await call('pages/services', 'PUT', [])).status, 400);
   });
   await call('logout', 'POST', {});

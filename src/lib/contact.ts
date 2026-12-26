@@ -1,5 +1,6 @@
 import { GithubLogo, LinkedinLogo, Link as LinkIcon, TwitterLogo } from '@phosphor-icons/react';
-import { getSection } from '@/lib/markdown';
+import contactRaw from '@/content/home/contact.md?raw';
+import { parseFrontmatter } from '@/lib/markdown';
 
 interface Social {
   name: string;
@@ -7,7 +8,7 @@ interface Social {
 }
 
 const SOCIAL_ICONS = { GitHub: GithubLogo, LinkedIn: LinkedinLogo, Twitter: TwitterLogo };
-const section = getSection('home/contact.md');
+const section = parseFrontmatter(contactRaw);
 
 export const contact = {
   title: String(section?.meta.title || 'Get in touch'),

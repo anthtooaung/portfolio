@@ -1,3 +1,5 @@
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { DatabaseSync } from 'node:sqlite';
@@ -40,11 +42,27 @@ const limit = (count) =>
     message: { error: 'Too many attempts. Try again in 15 minutes.' },
   });
 
-export function createApi(filename, password) {
+export function createApi(filename, password, publication) {
   const api = express.Router();
   const db = new DatabaseSync(filename);
   db.exec(`CREATE TABLE IF NOT EXISTS pages (name TEXT PRIMARY KEY, data TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY,name TEXT,email TEXT,message TEXT,slot TEXT,status TEXT DEFAULT 'New',created TEXT DEFAULT CURRENT_TIMESTAMP);`);
+  function publish(site) {
+    const temp = publication + '.' + process.pid + '.tmp';
+    writeFileSync(temp, JSON.stringify(site, null, 2) + '\n');
+    renameSync(temp, publication);
+  }
+  function readSite() {
+    return JSON.parse(readFileSync(publication, 'utf8'));
+  }
+  if (!existsSync(publication)) {
+    mkdirSync(dirname(publication), { recursive: true });
+    const initial = { ...defaults };
+    for (const { name, data } of db.prepare('SELECT name, data FROM pages').all()) {
+      if (Object.hasOwn(defaults, name)) initial[name] = JSON.parse(data);
+    }
+    publish(initial);
+  }
   const sessions = new Map();
   api.use((_req, res, next) => {
     res.set('Cache-Control', 'no-store');
@@ -60,13 +78,7 @@ export function createApi(filename, password) {
     next();
   });
   api.get('/site', (_req, res) => {
-    const pages = Object.fromEntries(
-      db
-        .prepare('SELECT * FROM pages')
-        .all()
-        .map((row) => [row.name, JSON.parse(row.data)]),
-    );
-    res.json({ ...defaults, ...pages });
+    res.json(readSite());
   });
   api.post('/requests', limit(12), (req, res) => {
     const { name, email, message, slot } = req.body ?? {};
@@ -175,10 +187,7 @@ export function createApi(filename, password) {
       return res
         .status(400)
         .json({ error: 'Check all fields and use a valid email address.' });
-    db.prepare('INSERT OR REPLACE INTO pages VALUES (?,?)').run(
-      key,
-      JSON.stringify(data),
-    );
+    publish({ ...readSite(), [key]: data });
     res.json({ ok: true });
   });
   return api;

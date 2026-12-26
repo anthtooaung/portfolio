@@ -20,10 +20,6 @@ export function cancelSectionScroll() {
   onCancel = undefined;
 }
 
-export function isSectionScrolling() {
-  return frame !== 0;
-}
-
 export function scrollToSection(top: number) {
   cancelSectionScroll();
   const from = window.scrollY;

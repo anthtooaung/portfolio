@@ -1,0 +1,140 @@
+{
+  "home": {
+    "brand": "Mr.Ant",
+    "headline": "Ant Htoo Aung",
+    "introduction": "I’m a full-stack developer building websites, dashboards and web apps for small businesses.",
+    "availability": "Taking new projects",
+    "servicesHeading": "How I can help",
+    "projectsHeading": "Projects"
+  },
+  "about": {
+    "heading": "About me",
+    "description": "I work directly with business owners to turn everyday tasks into simple web tools. I handle everything from the first layout to the database and deployment.",
+    "planning": "We’ll map out your customers’ needs, agree on the scope, and identify what to build first.",
+    "development": "I build responsive layouts and working features in stages so you can review them as we go.",
+    "launch": "I test the site across screen sizes, deploy it and walk you through managing the content."
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "description": "Send a brief or request a 30-minute consultation. I’ll follow up by email to confirm the next step.",
+    "email": "anthtooaung2792005@gmail.com"
+  },
+  "services": [
+    {
+      "title": "Business websites",
+      "description": "Responsive service pages, landing pages and inquiry forms that turn visits into conversations."
+    },
+    {
+      "title": "Custom web apps",
+      "description": "Booking systems, dashboards and admin tools built around your workflow."
+    },
+    {
+      "title": "Website improvements",
+      "description": "Performance tuning, accessible interfaces and upgrades for existing websites."
+    }
+  ],
+  "projects": {
+    "portfolio": {
+      "title": "Portfolio Website",
+      "description": "A developer portfolio with Markdown project entries, a printable résumé, and a certificate viewer."
+    },
+    "dashboard": {
+      "title": "Analytics Dashboard",
+      "description": "A real-time analytics dashboard with interactive charts and data visualization."
+    }
+  },
+  "resume": {
+    "title": "Resume",
+    "subtitle": "Full-stack developer with a passion for building modern web experiences.",
+    "sections": [
+      {
+        "heading": "Experience",
+        "items": [
+          {
+            "title": "Full-Stack Developer",
+            "organization": "Freelance / Personal Projects",
+            "period": "2023 — Present",
+            "details": [
+              "Built and deployed multiple web applications using React, TypeScript, and Node.js",
+              "Designed responsive UIs with Tailwind CSS and shadcn/ui component libraries",
+              "Implemented REST APIs, database schemas, and authentication flows"
+            ]
+          },
+          {
+            "title": "Frontend Developer",
+            "organization": "Open Source Contributions",
+            "period": "2022 — Present",
+            "details": [
+              "Contributed to React-based projects and developer tooling",
+              "Built reusable component libraries with CVA variant patterns",
+              "Improved accessibility and performance in existing codebases"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Education",
+        "items": [
+          {
+            "title": "Bachelor's Degree",
+            "organization": "University",
+            "period": "2019 — 2023",
+            "details": [
+              "Computer Science / Software Engineering",
+              "Relevant coursework: Data Structures, Algorithms, Web Development"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Skills",
+        "items": [
+          {
+            "title": "Frontend",
+            "details": [
+              "React, TypeScript, Tailwind CSS, shadcn/ui, Vite"
+            ]
+          },
+          {
+            "title": "Backend",
+            "details": [
+              "Node.js, Express, PostgreSQL, REST APIs"
+            ]
+          },
+          {
+            "title": "Tools",
+            "details": [
+              "Git, GitHub, Linux, VS Code, Figma"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "certificates": [
+    {
+      "title": "Introduction to Model Context Protocol",
+      "issuedDate": "2024-01-15"
+    },
+    {
+      "title": "Introduction to agent skills",
+      "issuedDate": "2024-01-20"
+    },
+    {
+      "title": "Claude 101",
+      "issuedDate": "2024-02-01"
+    },
+    {
+      "title": "Introduction to subagents",
+      "issuedDate": "2024-02-10"
+    },
+    {
+      "title": "Claude Code 101",
+      "issuedDate": "2024-02-15"
+    },
+    {
+      "title": "Claude Code in Action",
+      "issuedDate": "2024-02-20"
+    }
+  ]
+}

@@ -156,6 +156,7 @@ html::-webkit-scrollbar {
     pointer-events: none;
     border-color: transparent;
   }
+  .portfolio-pages .section-switch.reading { pointer-events: auto; }
   .section-switch.hero::before,
   .section-switch.hero::after { opacity: var(--presence); }
   .section-switch h2::before {
@@ -170,6 +171,10 @@ html::-webkit-scrollbar {
     .preview, .services > a, details, #request-form, a[href^="mailto"]),
   .section-switch#contact > div > p {
     --span: .52;
+  }
+  /* Keep the paused midpoint visible while preserving the stagger. */
+  .portfolio-pages .section-switch.scroll-transition [style*="--motion"] {
+    --span: .72;
   }
   .section-switch .certificate-badges {
     opacity: clamp(0, var(--presence) * 3 - .95, 1);

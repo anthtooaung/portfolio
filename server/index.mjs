@@ -1,35 +1,20 @@
 import express from 'express';
-import path from 'node:path';
 import { createApi } from './api.mjs';
+import { serveSite } from '../shared/web.mjs';
 
-const dev = process.argv.includes('--dev');
-const port = Number(process.env.PORT || (dev ? 5173 : 4173));
 const app = express();
+const port = Number(process.env.BACKEND_PORT || 3000);
 app.disable('x-powered-by');
-app.use(
-  '/api',
-  createApi(
-    process.env.DB_PATH || 'business.sqlite',
-    process.env.ADMIN_PASSWORD,
-  ),
-);
-if (dev) {
-  const { createServer } = await import('vite');
-  const vite = await createServer({
-    server: {
-      middlewareMode: true,
-      fs: {
-        deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/*.sqlite*'],
-      },
-    },
-  });
-  app.use(vite.middlewares);
-} else {
-  app.use(express.static('dist'));
-  app.get('/{*path}', (_req, res) =>
-    res.sendFile(path.resolve('dist/index.html')),
-  );
-}
-app.listen(port, process.env.HOST || '127.0.0.1', () =>
-  console.log('Site listening on port ' + port),
+// Preserve per-visitor rate limits through the local frontend proxy.
+app.set('trust proxy', 'loopback');
+app.use('/api', createApi(
+  process.env.DB_PATH || 'business.sqlite',
+  process.env.ADMIN_PASSWORD,
+  'shared/data/site.json',
+));
+app.use('/api', (_req, res) => res.sendStatus(404));
+// The built dashboard also works when the frontend process is stopped.
+await serveSite(app);
+const server = app.listen(port, process.env.BACKEND_HOST || '127.0.0.1', () =>
+  console.log('Backend listening on port ' + server.address().port),
 );
