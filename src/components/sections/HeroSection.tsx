@@ -1,5 +1,6 @@
 import { HeadingWords } from '@/components/shared/HeadingWords';
 import { ArrowDown, ArrowUpRight } from '@phosphor-icons/react';
+import { AnimatedCta } from '@/components/shared/AnimatedCta';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useSite } from '@/lib/business';
@@ -62,11 +63,11 @@ export function HeroSection() {
         <h1><HeadingWords text={headline} /></h1>
         <p>{home.introduction}</p>
         <div className="actions">
-          <Link to="/#projects" className="pill">
-            View projects <ArrowDown />
+          <Link to="/#projects" className="pill sliding-cta">
+            <AnimatedCta icon={ArrowDown}>View projects</AnimatedCta>
           </Link>
-          <Link className="pill outline-btn" to="/#contact">
-            Get in touch <ArrowUpRight />
+          <Link className="pill outline-btn sliding-cta" to="/#contact">
+            <AnimatedCta icon={ArrowUpRight}>Get in touch</AnimatedCta>
           </Link>
         </div>
       </div>

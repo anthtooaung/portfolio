@@ -3,6 +3,7 @@ import { HeadingWords } from '@/components/shared/HeadingWords';
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { PaperPlaneTilt } from '@phosphor-icons/react';
+import { AnimatedCta } from '@/components/shared/AnimatedCta';
 import { api, useSite } from '@/lib/business';
 
 function RequestForm() {
@@ -86,9 +87,10 @@ function RequestForm() {
           }
         />
       </label>
-      <button disabled={busy} className="pill">
-        {busy ? 'Sending…' : booking ? 'Request booking' : 'Send inquiry'}{' '}
-        <PaperPlaneTilt />
+      <button type="submit" disabled={busy} className="pill sliding-cta">
+        <AnimatedCta icon={PaperPlaneTilt}>
+          {busy ? 'Sending…' : booking ? 'Request booking' : 'Send inquiry'}
+        </AnimatedCta>
       </button>
       <div role="status">{result}</div>
     </form>
